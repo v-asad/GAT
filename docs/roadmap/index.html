@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAT roadmap</title>
+<meta name="claude:search" content="A roadmap.sh-style visual roadmap for building a gamified GAT exam trainer, from release v0.1.0 to v0.9.0. Each release sits on a central spine with its tasks branching off as nodes coloured by status. Clicking a node opens its details: acceptance criteria, linked GitHub issue and pull requests, and dates. Styled as bold pixel art with a rubber duck mascot.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffdf7,#15131f);--card:light-dark(#ffffff,#211e30);--ink:light-dark(#14121f,#f4f1ff);--mute:light-dark(#5b5870,#aaa6c2);
+--line:light-dark(#14121f,#05040a);--zone:light-dark(#eef1ff,#1c1a2b);--dot:light-dark(#e6e2d6,#262338);
+--blue:#2f5bff;--red:#ff5a3c;--lime:#b6f04a;--sun:#ffd23f;--lilac:#c8b6ff;--orange:#ff8a1f;--sky:#4cc3ff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);background-image:radial-gradient(var(--dot) 1.5px,transparent 1.5px);background-size:16px 16px;color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.px{font-family:"Pixelify Sans",Inter,sans-serif;line-height:1.05;margin:0}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+a{color:inherit}
+.band{padding-inline:max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+/* header */
+header.top{background:var(--blue);color:#fff;border-bottom:4px solid var(--line);padding-block:clamp(22px,4vw,44px)}
+header.top .wrap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px 28px;align-items:center}
+@media(max-width:760px){header.top .wrap{grid-template-columns:auto minmax(0,1fr)}.stats{grid-column:1/-1}}
+header h1{font-size:clamp(34px,6vw,56px);font-weight:700}
+header p{margin:6px 0 0;color:#dfe5ff;max-width:60ch}
+header p a{color:#fff;font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stat{background:var(--card);color:var(--ink);border:3px solid var(--line);box-shadow:4px 4px 0 var(--line);padding:10px 14px;min-width:110px}
+.stat b{display:block;font:700 30px/1 "Pixelify Sans",sans-serif}
+.stat span{font-size:13px;color:var(--mute)}
+.pbar{grid-column:1/-1;height:24px;border:3px solid var(--line);background:var(--zone);position:relative;box-shadow:4px 4px 0 var(--line)}
+.pbar i{position:absolute;inset:0 auto 0 0;background:repeating-linear-gradient(90deg,var(--lime) 0 14px,#9bd636 14px 16px);border-right:3px solid var(--line)}
+.pbar span{position:relative;font:700 13px/18px "JetBrains Mono",monospace;padding-left:8px;color:#14121f}
+/* toolbar */
+.bar{position:sticky;top:0;z-index:4;background:var(--bg);border-bottom:3px solid var(--line);padding-block:10px}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border:2.5px solid var(--line);background:var(--card);color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer;box-shadow:2px 2px 0 var(--line)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.chip:active{transform:translate(2px,2px);box-shadow:none}
+.bar input,.bar select{min-height:40px;border:2.5px solid var(--line);background:var(--card);color:var(--ink);font:16px Inter,sans-serif;padding:0 10px}
+.bar input{flex:1 1 180px}
+.filters{display:flex;gap:6px;overflow-x:auto;padding:2px 4px 6px 2px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+/* legend */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);padding-block:18px 0}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sq{width:16px;height:16px;border:2.5px solid var(--line);display:inline-block;flex:none}
+/* roadmap */
+.map{position:relative;padding-block:28px 60px}
+.rel{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px) minmax(0,1fr);gap:0 40px;padding-block:22px}
+.rel::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:8px;margin-left:-4px;background:repeating-linear-gradient(180deg,var(--blue) 0 12px,#1d43d8 12px 16px);border-inline:3px solid var(--line)}
+.rel:first-child::before{top:40px}.rel:last-child::before{bottom:auto;height:60px}
+.side{display:flex;flex-direction:column;gap:12px;justify-content:center;position:relative;z-index:1}
+.side.l{align-items:flex-end}.side.r{align-items:flex-start}
+.hub{position:relative;z-index:2;align-self:center;background:var(--sun);color:#14121f;border:4px solid var(--line);box-shadow:6px 6px 0 var(--line);padding:16px;text-align:center;cursor:pointer;font:inherit;width:100%}
+.hub.shipped{background:var(--lime)}.hub.active{background:var(--sun)}.hub.planned{background:var(--card);color:var(--ink)}
+.hub h2{font-size:28px;font-weight:700}
+.hub .nm{font:700 17px Inter,sans-serif;margin-top:2px}
+.hub .mini{height:12px;border:2.5px solid var(--line);background:#ffffffaa;margin:10px 0 6px;position:relative}
+.hub .mini i{position:absolute;inset:0 auto 0 0;background:var(--blue)}
+.hub small{font:700 13px "JetBrains Mono",monospace}
+.node{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center;text-align:left;width:min(100%,360px);min-height:52px;padding:8px 12px;border:3px solid var(--line);background:var(--card);color:var(--ink);box-shadow:4px 4px 0 var(--line);font:500 15px/1.3 Inter,sans-serif;cursor:pointer}
+.node:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--line)}
+.node:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--line)}
+.side.l .node::after,.side.r .node::after{content:"";position:absolute;top:50%;width:40px;border-top:3px dashed var(--line)}
+.side.l .node::after{left:100%}.side.r .node::after{right:100%}
+.node .id{font:700 12px "JetBrains Mono",monospace;color:var(--mute);display:block}
+.node .pr{font:700 12px "JetBrains Mono",monospace}
+.node.done{background:var(--lime);color:#14121f}.node.done .id{color:#2c3a12}
+.node.in_progress{background:var(--sun);color:#14121f}.node.in_progress .id{color:#5a4a00}
+.node.in_review{background:var(--sky);color:#14121f}.node.in_review .id{color:#0b3d57}
+.node.blocked{background:var(--red);color:#14121f}.node.blocked .id{color:#4a1208}
+.node.dim{opacity:.22}
+.ico{width:22px;height:22px;flex:none}
+@media(max-width:760px){
+  .rel{grid-template-columns:minmax(0,1fr);padding-left:28px;gap:12px}
+  .rel::before{left:10px}
+  .side.l,.side.r{align-items:stretch}
+  .hub{order:-1;text-align:left}
+  .node{width:100%}
+  .side.l .node::after,.side.r .node::after{left:auto;right:100%;width:18px}
+}
+/* drawer */
+.scrim{position:fixed;inset:0;background:#14121f88;z-index:9;display:none}
+.drawer{position:fixed;z-index:10;top:0;right:0;bottom:0;width:min(520px,100%);background:var(--bg);border-left:4px solid var(--line);box-shadow:-8px 0 0 #14121f33;overflow-y:auto;transform:translateX(105%);visibility:hidden}
+.open .scrim{display:block}.open .drawer{transform:none;visibility:visible}
+@media(prefers-reduced-motion:no-preference){.drawer{transition:transform .22s steps(6),visibility .22s}}
+@media(max-width:600px){.drawer{top:auto;height:88%;width:100%;border-left:0;border-top:4px solid var(--line);transform:translateY(105%)}}
+.dh{padding:18px 20px;border-bottom:4px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:start}
+.dh h2{font-size:26px;margin-top:4px}
+.x{width:44px;height:44px;border:3px solid var(--line);background:var(--card);color:var(--ink);font:700 20px "Pixelify Sans",sans-serif;cursor:pointer;box-shadow:3px 3px 0 var(--line)}
+.db{padding:18px 20px;display:grid;gap:18px}
+.db h3{font-size:18px;margin-bottom:8px}
+.tagrow{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font:700 12.5px "JetBrains Mono",monospace;padding:4px 8px;border:2px solid var(--line);background:var(--card)}
+.box{border:3px solid var(--line);background:var(--card);box-shadow:4px 4px 0 var(--line);padding:12px 14px}
+.ac{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.ac li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;align-items:start}
+.prl{display:grid;gap:8px}
+.pri{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;border:2.5px solid var(--line);padding:8px 10px;background:var(--card)}
+.pri a{font-weight:600;text-decoration:none}.pri a:hover{text-decoration:underline}
+.pri small{grid-column:1/-1;font:500 12.5px "JetBrains Mono",monospace;color:var(--mute);overflow-wrap:anywhere}
+.st{font:700 12px "JetBrains Mono",monospace;padding:3px 8px;border:2px solid var(--line);color:#14121f}
+.tl{display:grid;gap:0}
+.tl div{display:grid;grid-template-columns:16px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px;padding:6px 0;border-left:3px solid var(--line);margin-left:6px;padding-left:12px;position:relative}
+.tl div::before{content:"";position:absolute;left:-8.5px;width:14px;height:14px;background:var(--card);border:3px solid var(--line)}
+.tl div.on::before{background:var(--lime)}
+.tl span:first-child{display:none}
+.tl small{font:500 12.5px "JetBrains Mono",monospace;color:var(--mute)}
+.empty{padding:60px 0;text-align:center;color:var(--mute)}
+.empty svg{display:block;margin:0 auto 16px}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.btn{display:inline-flex;align-items:center;min-height:42px;padding:0 14px;border:3px solid var(--line);background:var(--blue);color:#fff;font:700 14px Inter,sans-serif;text-decoration:none;box-shadow:3px 3px 0 var(--line)}
+.btn.s{background:var(--card);color:var(--ink)}
+footer{border-top:3px solid var(--line);padding-block:20px;color:var(--mute);font-size:14px}
+</style>
+</head>
+<body>
+<header class="top band"><div class="wrap">
+  <svg id="duck" width="84" height="84" viewBox="0 0 12 12" aria-label="Pixel duck mascot" shape-rendering="crispEdges"></svg>
+  <div><h1>GAT roadmap</h1><p>Every task from v0.1.0 to v0.9.0, with its issue, pull requests and status, built in the open at <a href="https://github.com/v-asad/GAT">github.com/v-asad/GAT</a>.</p></div>
+  <div class="stats">
+    <div class="stat"><b id="sTasks">–</b><span>tasks done</span></div>
+    <div class="stat"><b id="sRel">–</b><span>releases shipped</span></div>
+    <div class="stat"><b id="sPr">–</b><span>PRs merged</span></div>
+    <div class="pbar"><i id="pFill" style="width:0"></i><span id="pTxt">loading…</span></div>
+  </div>
+</div></header>
+
+<div class="bar band"><div class="wrap">
+  <div class="filters" role="group" aria-label="Filter by status" id="fStatus"></div>
+  <select id="fArea" aria-label="Filter by area"><option value="">All areas</option></select>
+  <input id="fq" type="search" placeholder="Search tasks, ids or PR numbers" aria-label="Search tasks">
+</div></div>
+
+<main class="band"><div class="wrap">
+  <div class="legend" id="legend"></div>
+  <div class="map" id="map"><div class="empty" id="empty"><svg class="duckE" width="96" height="96" viewBox="0 0 12 12" shape-rendering="crispEdges"></svg><span id="emptyTxt">Loading the roadmap…</span></div></div>
+</div></main>
+<footer class="band"><div class="wrap" id="foot">Updated as pull requests land. Click any node for its details.</div></footer>
+
+<div id="dw"><div class="scrim" id="scrim"></div><aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dTitle"></aside></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl=u=>typeof u==='string'&&u.startsWith('https://')?esc(u):'#';
+// ----- pixel art -----
+const PAL={Y:'#ffd23f',O:'#ff8a1f',K:'#14121f',W:'#f0b400',S:'#2f5bff',G:'#3a8a12',R:'#ff5a3c',B:'#2f5bff',I:'#14121f',L:'#b6f04a',P:'#ffffff'};
+const DUCK=['....YYYY....','...YYYYYY...','...YYKYYYOO.','...YYYYYYOOO','....YYYYOO..','.YY.YYYYY...','YYYYYYYYYYY.','YYYYYYYYYYYY','YYYYWYYYYYYY','.YYYYWWYYYY.','..YYYYYYYY..','....OO.OO...'];
+const sprite=(map,extra=[])=>{const g=map.map(r=>r.split(''));for(const [r,c,v] of extra)g[r][c]=v;return g.flatMap((row,y)=>row.map((v,x)=>v==='.'?'':`<rect x="${x}" y="${y}" width="1.03" height="1.03" fill="${PAL[v]}"/>`)).join('')};
+const ICON={
+  done:['........','......II','.....II.','I...II..','II.II...','.III....','..I.....','........'],
+  in_progress:['.IIIIII.','.I....I.','..I..I..','...II...','...II...','..I..I..','.I.II.I.','.IIIIII.'],
+  in_review:['........','..IIII..','.I....I.','I..II..I','I..II..I','.I....I.','..IIII..','........'],
+  blocked:['I......I','.I....I.','..I..I..','...II...','...II...','..I..I..','.I....I.','I......I'],
+  todo:['........','.IIIIII.','.I....I.','.I....I.','.I....I.','.I....I.','.IIIIII.','........']};
+const icon=s=>`<svg class="ico" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true">${sprite(ICON[s]||ICON.todo)}</svg>`;
+$('#duck').innerHTML=sprite(DUCK,[[2,5,'S'],[1,5,'S'],[3,5,'S'],[2,4,'S'],[2,6,'S']]);
+document.querySelector('.duckE').innerHTML=sprite(DUCK);
+// ----- state -----
+const ST=[['all','All'],['todo','To do'],['in_progress','In progress'],['in_review','In review'],['done','Done'],['blocked','Blocked']];
+const STC={todo:'var(--card)',in_progress:'var(--sun)',in_review:'var(--sky)',done:'var(--lime)',blocked:'var(--red)'};
+const STL=Object.fromEntries(ST);
+let tasks=[],rels=[],meta={},fS='all',fA='',fQ='';
+try{const v=JSON.parse(localStorage.getItem('rm.f')||'{}');fS=v.s||'all';fA=v.a||''}catch(e){}
+$('#fStatus').innerHTML=ST.map(([k,l])=>`<button class="chip" data-s="${k}" aria-pressed="${k===fS}">${k==='all'?'':`<i class="sq" style="background:${STC[k]}"></i>`}${l}</button>`).join('');
+$('#legend').innerHTML=ST.slice(1).map(([k,l])=>`<span><i class="sq" style="background:${STC[k]}"></i>${l}</span>`).join('')+'<span>Yellow hub: current release · Green hub: shipped</span>';
+const fmt=d=>{if(!d)return'';const x=new Date(d);return isNaN(x)?esc(d):x.toLocaleString(undefined,{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'})};
+function match(t){
+  if(fS!=='all'&&t.status!==fS)return false;
+  if(fA&&t.area!==fA)return false;
+  if(fQ){const h=[t.id,t.title,t.desc,t.area,...(t.prs||[]).map(p=>'#'+p.num+' '+(p.title||'')),t.issue?'#'+t.issue.num:''].join(' ').toLowerCase();if(!h.includes(fQ))return false}
+  return true;
+}
+function render(){
+  if(!rels.length){$('#emptyTxt').textContent='No roadmap data yet. It appears here once tasks are synced.';return}
+  const done=tasks.filter(t=>t.status==='done').length,shipped=rels.filter(r=>r.status==='shipped').length;
+  const merged=tasks.reduce((a,t)=>a+(t.prs||[]).filter(p=>p.state==='merged').length,0)+rels.filter(r=>r.pr&&r.pr.state==='merged').length;
+  $('#sTasks').textContent=`${done}/${tasks.length}`;$('#sRel').textContent=`${shipped}/${rels.length}`;$('#sPr').textContent=merged;
+  const pct=tasks.length?Math.round(100*done/tasks.length):0;$('#pFill').style.width=pct+'%';
+  const cur=rels.find(r=>r.status==='active');$('#pTxt').textContent=`${pct}% built${cur?' · now: v'+cur.v+' '+cur.name:''}`;
+  const areas=[...new Set(tasks.map(t=>t.area))].sort();const sel=$('#fArea');
+  if(sel.options.length!==areas.length+1){sel.innerHTML='<option value="">All areas</option>'+areas.map(a=>`<option value="${esc(a)}">${esc(a)}</option>`).join('');}
+  sel.value=fA;
+  $('#map').innerHTML=rels.map(r=>{
+    const ts=tasks.filter(t=>t.r===r.v).sort((a,b)=>a.n-b.n);
+    const d=ts.filter(t=>t.status==='done').length;
+    const node=t=>{const pr=(t.prs||[]).slice(-1)[0];return `<button class="node ${esc(t.status)} ${match(t)?'':'dim'}" data-t="${esc(t.id)}" aria-label="${esc(t.id)} ${esc(t.title)}, ${esc(STL[t.status]||t.status)}">${icon(t.status)}<span><span class="id">${esc(t.id)} · ${esc(t.area)}${pr?` · <span class="pr">PR #${esc(pr.num)}</span>`:''}</span>${esc(t.title)}</span></button>`};
+    const half=Math.ceil(ts.length/2);
+    return `<section class="rel" id="v${esc(r.v.replace(/\./g,'-'))}"><div class="side l">${ts.slice(0,half).map(node).join('')}</div>
+      <button class="hub ${esc(r.status)}" data-r="${esc(r.v)}"><h2>v${esc(r.v)}</h2><div class="nm">${esc(r.name)}</div><div class="mini"><i style="width:${ts.length?100*d/ts.length:0}%"></i></div><small>${d}/${ts.length} tasks · ${esc(r.status)}${r.tag?' · tag '+esc(r.tag):''}</small></button>
+      <div class="side r">${ts.slice(half).map(node).join('')}</div></section>`}).join('');
+  $('#foot').textContent=meta.updated?`Last synced ${fmt(meta.updated)}. Click any node for its details.`:'Click any node for its details.';
+  openFromHash();
+}
+function timeline(items){return `<div class="tl">${items.map(([l,d])=>`<div class="${d?'on':''}"><span></span>${esc(l)}<small>${d?fmt(d):'—'}</small></div>`).join('')}</div>`}
+function prList(prs){if(!prs||!prs.length)return '<p class="mono" style="margin:0;color:var(--mute)">No pull requests yet.</p>';
+  return `<div class="prl">${prs.map(p=>`<div class="pri"><a href="${safeUrl(p.url)}" target="_blank" rel="noopener">#${esc(p.num)} ${esc(p.title||'')}</a><span class="st" style="background:${p.state==='merged'?'var(--lilac)':p.state==='open'?'var(--lime)':'var(--red)'}">${esc(p.state)}</span><small>${esc(p.branch||'')}${p.base?' → '+esc(p.base):''}${p.merged?' · merged '+fmt(p.merged):''}${p.sha?' · '+esc(String(p.sha).slice(0,7)):''}</small></div>`).join('')}</div>`}
+function showTask(id){
+  const t=tasks.find(x=>x.id===id);if(!t)return;const r=rels.find(x=>x.v===t.r)||{};
+  $('#drawer').innerHTML=`<div class="dh"><div><div class="tagrow"><span class="tag">${esc(t.id)}</span><span class="tag" style="background:${STC[t.status]||'var(--card)'};color:#14121f">${esc(STL[t.status]||t.status)}</span><span class="tag">${esc(t.area)}</span><span class="tag">v${esc(t.r)} ${esc(r.name||'')}</span></div><h2 id="dTitle">${esc(t.title)}</h2></div><button class="x" id="cl" aria-label="Close">X</button></div>
+  <div class="db"><p style="margin:0">${esc(t.desc)}</p>
+  <div><h3>Acceptance criteria</h3><div class="box"><ul class="ac">${(t.ac||[]).map(a=>`<li>${icon(t.status==='done'?'done':'todo')}<span>${esc(a)}</span></li>`).join('')}</ul></div></div>
+  <div><h3>Pull requests</h3>${prList(t.prs)}</div>
+  <div><h3>Tracking</h3><div class="box">${timeline([['Planned',t.created],['Started',t.started],['In review',t.reviewed],['Merged into dev',t.done],['Released on main',r.released]])}</div></div>
+  ${t.notes?`<div><h3>Notes</h3><div class="box">${esc(t.notes)}</div></div>`:''}
+  <div class="links">${t.issue?`<a class="btn" href="${safeUrl(t.issue.url)}" target="_blank" rel="noopener">Issue #${esc(t.issue.num)}</a>`:''}${r.milestone?`<a class="btn s" href="${safeUrl(r.milestone)}" target="_blank" rel="noopener">Milestone v${esc(r.v)}</a>`:''}</div></div>`;
+  openD('T'+id.slice(1));
+}
+function showRel(v){
+  const r=rels.find(x=>x.v===v);if(!r)return;const ts=tasks.filter(t=>t.r===v).sort((a,b)=>a.n-b.n);
+  const c=s=>ts.filter(t=>t.status===s).length;
+  $('#drawer').innerHTML=`<div class="dh"><div><div class="tagrow"><span class="tag" style="background:${r.status==='shipped'?'var(--lime)':r.status==='active'?'var(--sun)':'var(--card)'};color:#14121f">${esc(r.status)}</span>${r.tag?`<span class="tag">tag ${esc(r.tag)}</span>`:''}</div><h2 id="dTitle">v${esc(r.v)} · ${esc(r.name)}</h2></div><button class="x" id="cl" aria-label="Close">X</button></div>
+  <div class="db"><p style="margin:0">${esc(r.goal)}</p>
+  <div class="box mono" style="font-size:14px">✓ ${c('done')} done · ${c('in_review')} in review · ${c('in_progress')} in progress · ${c('todo')} to do${c('blocked')?' · '+c('blocked')+' blocked':''}</div>
+  <div><h3>Release PR</h3>${prList(r.pr?[r.pr]:[])}</div>
+  <div><h3>Tasks</h3><div class="prl">${ts.map(t=>`<button class="node ${esc(t.status)}" style="width:100%" data-t="${esc(t.id)}">${icon(t.status)}<span><span class="id">${esc(t.id)}${t.issue?' · #'+esc(t.issue.num):''}</span>${esc(t.title)}</span></button>`).join('')}</div></div>
+  <div class="links">${r.url?`<a class="btn" href="${safeUrl(r.url)}" target="_blank" rel="noopener">GitHub release</a>`:''}${r.milestone?`<a class="btn s" href="${safeUrl(r.milestone)}" target="_blank" rel="noopener">Milestone</a>`:''}</div></div>`;
+  openD('v'+v.replace(/\./g,'-'));
+}
+let lastFocus=null;
+function openD(hash){lastFocus=document.activeElement;document.body.classList.add('open');$('#dw').classList.add('open');if(location.hash!=='#'+hash)history.replaceState(null,'','#'+hash);setTimeout(()=>{const c=$('#cl');c&&c.focus()},30)}
+function closeD(){$('#dw').classList.remove('open');history.replaceState(null,'',location.pathname+location.search);lastFocus&&lastFocus.focus&&lastFocus.focus()}
+function openFromHash(){const h=location.hash.slice(1);if(/^T\d+$/.test(h)&&!$('#dw').classList.contains('open'))showTask(h);else if(/^v\d+-\d+-\d+$/.test(h)&&!$('#dw').classList.contains('open'))showRel(h.slice(1).replace(/-/g,'.'))}
+// ----- events -----
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-t]');if(t){showTask(t.dataset.t);return}
+  const r=e.target.closest('[data-r]');if(r){showRel(r.dataset.r);return}
+  const s=e.target.closest('[data-s]');if(s){fS=s.dataset.s;document.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===fS));persist();render();return}
+  if(e.target.id==='cl'||e.target.id==='scrim')closeD();
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#dw').classList.contains('open'))closeD()});
+$('#fArea').addEventListener('change',e=>{fA=e.target.value;persist();render()});
+$('#fq').addEventListener('input',e=>{fQ=e.target.value.trim().toLowerCase();render()});
+window.addEventListener('hashchange',openFromHash);
+function persist(){try{localStorage.setItem('rm.f',JSON.stringify({s:fS,a:fA}))}catch(e){}}
+// ----- data -----
+const timer=setTimeout(()=>{if(!rels.length)$('#emptyTxt').textContent='The roadmap database could not be reached. Open this page on claude.ai while signed in.'},10000);
+const plain=d=>JSON.parse(JSON.stringify(d));
+(async()=>{
+  const db=window.claude&&window.claude.use?await window.claude.use('db'):null;
+  if(!db){clearTimeout(timer);$('#emptyTxt').textContent='The roadmap database is not available in this view. Open the page on claude.ai while signed in.';return}
+  db.collection('releases').onSnapshot(s=>{clearTimeout(timer);rels=s.docs.map(d=>plain(d.data())).sort((a,b)=>a.order-b.order);render()},()=>{});
+  db.collection('tasks').onSnapshot(s=>{tasks=s.docs.map(d=>plain(d.data()));render()},()=>{});
+  db.doc('meta/info').onSnapshot(s=>{if(s.exists){meta=plain(s.data());render()}},()=>{});
+})().catch(()=>{});
+}
+</script>
+</body>
+</html>
