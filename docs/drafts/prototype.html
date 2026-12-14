@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAT trainer</title>
+<meta name="claude:search" content="An adaptive practice trainer for the NTS GAT-General Type A test with verbal, quantitative and analytical questions. You drill questions that target your weakest topics, sit timed mock tests, review mistakes and have Claude generate fresh questions and faster solving methods. It looks like an engineering datasheet: a cobalt title strip, a question panel and topic mastery bars.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0d12,#e8ebf5);--mute:light-dark(#525866,#9aa3b8);
+--pale:light-dark(#eef2ff,#131a33);--line:light-dark(#d5dcf5,#232c4d);--co:light-dark(#1240e0,#5b82ff);
+--strip:#1240e0;--ok:light-dark(#0a7d3e,#3ccf7d);--bad:light-dark(#c8231a,#ff6b5e);--card:light-dark(#fff,#0f1426)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Space Grotesk",Inter,sans-serif}
+.band{padding-block:clamp(20px,3vw,40px);padding-inline:max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--strip);color:#fff}
+header .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between}
+header h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0}
+header p{margin:4px 0 0;opacity:.85}
+.kpis{display:flex;flex-wrap:wrap;gap:12px 28px}
+.kpi b{display:block;font:700 clamp(28px,4vw,40px)/1 "Space Grotesk",sans-serif}
+.kpi span{font-size:13px;opacity:.85}
+.kpi input{font:inherit;font-size:16px;background:transparent;color:#fff;border:1px solid #ffffff80;border-radius:6px;padding:2px 6px;color-scheme:dark}
+main .wrap{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:24px}
+@media(max-width:860px){main .wrap{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.tabs{display:flex;overflow-x:auto;background:var(--pale);border-bottom:1px solid var(--line)}
+.tabs button{flex:none;border:0;background:none;color:var(--mute);font:600 15px Inter,sans-serif;padding:0 18px;min-height:48px;cursor:pointer;border-bottom:3px solid transparent}
+.tabs button[aria-selected=true]{color:var(--co);border-color:var(--co)}
+.body{padding:clamp(16px,3vw,28px)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;font-size:13px;color:var(--mute);margin-bottom:12px}
+.tag{background:var(--pale);border-radius:99px;padding:2px 10px}
+.pass{background:var(--pale);border-left:3px solid var(--co);padding:12px 14px;border-radius:6px;font-size:15px;margin-bottom:14px;white-space:pre-line}
+.q{font-size:clamp(18px,2.2vw,21px);font-weight:500;margin:0 0 16px;white-space:pre-line}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;width:100%;min-height:48px;padding:10px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--co)}
+.opt .k{flex:none;width:28px;height:28px;border-radius:6px;display:grid;place-items:center;background:var(--pale);font:600 14px "Space Grotesk",sans-serif}
+.opt.sel{border-color:var(--co);background:var(--pale)}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent)}
+.opt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}
+.opt:disabled{cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.btn{min-height:44px;padding:0 18px;border-radius:8px;border:1.5px solid var(--co);background:var(--co);color:#fff;font:600 15px Inter,sans-serif;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--co)}
+.btn:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--co);outline-offset:2px}
+.hint{font-size:13px;color:var(--mute)}
+.fb{margin-top:16px;padding:14px;border-radius:8px;background:var(--pale);white-space:pre-wrap}
+.fb b.ok{color:var(--ok)}.fb b.bad{color:var(--bad)}
+.ai{margin-top:10px;padding:14px;border-radius:8px;border:1px dashed var(--co);white-space:pre-wrap;font-size:15px}
+aside h2,section h2{font-size:22px;margin:0 0 4px}
+.mrow{display:grid;grid-template-columns:minmax(0,8em) minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:14px;padding:5px 0}
+.bar{height:10px;background:var(--pale);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--co);border-radius:99px}
+.bar i.w{background:var(--bad)}
+.mrow small{color:var(--mute);text-align:right;font-variant-numeric:tabular-nums}
+.sech{font:600 13px Inter,sans-serif;color:var(--mute);margin:14px 0 2px;display:flex;justify-content:space-between}
+.pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(36px,1fr));gap:6px;margin-top:16px}
+.pal button{height:36px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 13px Inter;cursor:pointer}
+.pal button.a{background:var(--pale);border-color:var(--co)}
+.pal button.c{outline:2px solid var(--co)}
+.pal button.f{border-color:var(--bad);border-width:2px}
+.timer{font:700 22px "Space Grotesk",sans-serif;font-variant-numeric:tabular-nums}
+.big{font:700 clamp(40px,7vw,64px)/1 "Space Grotesk",sans-serif;color:var(--co)}
+label.f{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+select,input[type=number]{font:inherit;font-size:16px;min-height:44px;padding:0 10px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px}
+.lower{background:var(--pale)}
+.lower .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px}
+.hrow{display:grid;grid-template-columns:6.5em minmax(0,1fr) 3.5em;gap:10px;align-items:center;font-size:14px;padding:4px 0}
+.cheat{columns:2 260px;column-gap:28px;font-size:15px}
+.cheat div{break-inside:avoid;margin-bottom:12px}
+.cheat b{font-family:"Space Grotesk",sans-serif;color:var(--co)}
+.rev{border-top:1px solid var(--line);padding:12px 0}
+.empty{color:var(--mute);padding:20px 0}
+.kbd{font:600 12px "Space Grotesk",sans-serif;border:1px solid var(--line);border-radius:4px;padding:0 5px}
+@media(prefers-reduced-motion:no-preference){.bar i{transition:width .4s}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <div><h1>GAT trainer</h1><p>NTS GAT-General, Type A · adaptive drills, timed mocks, AI-generated questions</p></div>
+  <div class="kpis">
+    <div class="kpi"><b id="kProj">–</b><span>projected score / 100</span></div>
+    <div class="kpi"><b id="kDays">–</b><span>days left · <input type="date" id="exam" aria-label="Exam date"></span></div>
+    <div class="kpi"><b id="kToday">0</b><span>answered today</span></div>
+  </div>
+</div></header>
+
+<main class="band"><div class="wrap">
+  <div class="panel">
+    <div class="tabs" role="tablist">
+      <button role="tab" data-m="drill" id="t-drill">Adaptive drill</button>
+      <button role="tab" data-m="mock" id="t-mock">Mock test</button>
+      <button role="tab" data-m="miss" id="t-miss">Mistakes</button>
+      <button role="tab" data-m="gen" id="t-gen">Generate with Claude</button>
+    </div>
+    <div class="body" id="view"></div>
+  </div>
+  <aside>
+    <h2>Topic mastery</h2>
+    <div class="hint">Accuracy by topic and average seconds per question. Red bars are below 70%, and drills pick from your weakest topics more often.</div>
+    <div id="mastery"></div>
+  </aside>
+</div></main>
+
+<section class="band lower"><div class="wrap">
+  <div>
+    <h2>Mock history</h2>
+    <div id="hist"></div>
+    <p class="hint">The section weights used for the projection (Verbal 30, Quant 40, Analytical 30) are approximate, so check the split on your NTS admit card. There's no negative marking, so never leave a question blank.</p>
+  </div>
+  <div>
+    <h2>Cheat sheet</h2>
+    <div class="cheat">
+      <div><b>Successive %</b><br>a% then b%: net = a + b + ab/100. +20 then −20 → −4%.</div>
+      <div><b>Average speed</b><br>Equal distances: 2xy/(x+y). Not (x+y)/2.</div>
+      <div><b>Work</b><br>Rates add: 1/A + 1/B. A=6, B=12 days → 4 days.</div>
+      <div><b>Train</b><br>Passing a pole: its own length. A platform: length + platform. km/h = m/s × 3.6.</div>
+      <div><b>Algebra</b><br>x²+1/x² = (x+1/x)² − 2. Roots: sum −b/a, product c/a.</div>
+      <div><b>Geometry</b><br>Polygon angle sum (n−2)·180°. Triples 3-4-5, 5-12-13, 8-15-17.</div>
+      <div><b>Counting</b><br>Repeated letters: n!/(p!q!…). nCr = n!/(r!(n−r)!).</div>
+      <div><b>Clock</b><br>Angle = |30H − 5.5M|.</div>
+      <div><b>Calendar</b><br>Odd days: 31→3, 30→2, 28→0. Non-leap year shifts the weekday by 1.</div>
+      <div><b>Puzzles</b><br>Fix the hard constraints first (exact positions, ends), then the adjacent pairs, then the "not" rules. List every case.</div>
+      <div><b>Critical reasoning</b><br>To weaken, find another cause or a gap in the evidence. To spot an assumption, look for the unstated link between the premise and the conclusion.</div>
+      <div><b>Verbal</b><br>Analogies: say the relationship as a sentence. In sentence completions, words like "despite", "but" and "although" signal a contrast.</div>
+    </div>
+  </div>
+</div></section>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SEC={V:'Verbal',Q:'Quantitative',A:'Analytical'};
+const W={V:.3,Q:.4,A:.3};
+const P1='Five friends (Ali, Bilal, Sana, Hina, Omar) stand in a line in positions 1 to 5, left to right.\n• Sana is at position 3.\n• Ali stands immediately to the left of Bilal.\n• Omar is at one of the ends.\n• Hina is not at an end.';
+const P2='Five exams (Math, Physics, English, Chemistry, Biology) are held Monday to Friday, one per day.\n• Chemistry is on Monday.\n• Physics is the day immediately after Math.\n• English is not on Monday or Friday.\n• Biology is on a later day than English.';
+const P3='Caching trades memory for speed: by storing the results of expensive operations, a system avoids recomputing them. However, a cache that is never invalidated may serve stale data, which in some applications is worse than serving no data at all.';
+// [id, section, topic, question, [correct, ...wrong], explanation, passage]
+const RAW=[
+['v1','V','Analogy','PEN : WRITE :: KNIFE : ?',['Cut','Sharp','Steel','Kitchen'],'Tool : its function. A pen is used to write; a knife is used to cut.'],
+['v2','V','Analogy','DROUGHT : RAIN :: FAMINE : ?',['Food','Hunger','Water','Crop'],'A drought is a lack of rain; a famine is a lack of food.'],
+['v3','V','Analogy','AUTHOR : NOVEL :: COMPOSER : ?',['Symphony','Orchestra','Piano','Audience'],'Creator : what they create.'],
+['v4','V','Analogy','OBDURATE : FLEXIBLE :: TIMID : ?',['Bold','Shy','Weak','Calm'],'Antonym pairs. Obdurate (stubborn) is the opposite of flexible; timid is the opposite of bold.'],
+['v5','V','Analogy','CARTOGRAPHER : MAPS :: LEXICOGRAPHER : ?',['Dictionaries','Letters','Laws','Graphs'],'Professional : what they compile.'],
+['v6','V','Antonym','Choose the opposite of EPHEMERAL.',['Permanent','Brief','Ethereal','Fragile'],'Ephemeral means short-lived, so the opposite is permanent.'],
+['v7','V','Antonym','Choose the opposite of PRODIGAL.',['Thrifty','Wasteful','Talented','Generous'],'Prodigal means wastefully extravagant, so the opposite is thrifty.'],
+['v8','V','Antonym','Choose the opposite of ABATE.',['Intensify','Diminish','Delay','Abandon'],'Abate means to lessen, so the opposite is intensify.'],
+['v9','V','Synonym','Choose the word closest in meaning to CANDID.',['Frank','Secretive','Sweet','Careful'],'Candid means honest and direct.'],
+['v10','V','Synonym','Choose the word closest in meaning to LUCID.',['Clear','Lucky','Dark','Lazy'],'Lucid means clear and easy to understand.'],
+['v11','V','Synonym','Choose the word closest in meaning to ENIGMATIC.',['Mysterious','Energetic','Obvious','Angry'],'Enigmatic means puzzling or mysterious.'],
+['v12','V','Sentence completion','Despite his ____ reputation, the critic praised the debut novel warmly.',['harsh','generous','famous','kind'],'"Despite" signals a contrast with "praised warmly", so the blank must be negative: harsh.'],
+['v13','V','Sentence completion','The new policy was meant to ____ traffic congestion, but it only made it worse.',['alleviate','aggravate','ignore','measure'],'"But it only made it worse" contrasts with the intent, so the policy was meant to relieve congestion: alleviate.'],
+['v14','V','Sentence completion','Her argument was so ____ that even her opponents conceded the point.',['cogent','vague','lengthy','emotional'],'Opponents conceding implies a convincing argument: cogent.'],
+['v15','V','Grammar','Choose the grammatically correct sentence.',['Neither the manager nor the employees were informed.','Neither the manager nor the employees was informed.','Neither the manager or the employees were informed.','Neither of the manager nor employees were informed.'],'With neither…nor, the verb agrees with the nearer subject ("employees", plural → were), and neither pairs with nor.'],
+['v16','V','Grammar','Each of the students ____ submitted the assignment.',['has','have','are','were'],'"Each" is singular, so it takes "has".'],
+['v17','V','Reading comprehension','The author\'s main point is that caching:',['improves speed but risks serving stale data','should be avoided in most applications','always uses less memory','is worse than recomputation'],'The passage weighs a benefit (speed) against a risk (stale data).',P3],
+['v18','V','Reading comprehension','It can be inferred that in some applications:',['correctness matters more than speed','memory is unlimited','caches are never used','recomputation is free'],'"Stale data … worse than serving no data" means that accuracy outweighs speed there.',P3],
+['q1','Q','Percentages','A price rises by 20% and then falls by 20%. What is the net change?',['4% decrease','No change','4% increase','2% decrease'],'1.2 × 0.8 = 0.96, so the price falls by 4%. Shortcut: a + b + ab/100 = 20 − 20 − 4 = −4.'],
+['q2','Q','Percentages','30% of x is 45. What is x?',['150','135','120','160'],'x = 45 / 0.3 = 150.'],
+['q3','Q','Ratio','The ratio of boys to girls in a class is 3 : 5. There are 64 students. How many are girls?',['40','24','32','45'],'There are 8 parts, so each part is 64/8 = 8. Girls = 5 × 8 = 40.'],
+['q4','Q','Ratio','A : B = 2 : 3 and B : C = 4 : 5. What is A : C?',['8 : 15','2 : 5','4 : 5','6 : 5'],'Make B the same in both: A:B = 8:12 and B:C = 12:15, so A:C = 8:15.'],
+['q5','Q','Algebra','If 3x − 7 = 2x + 5, what is x?',['12','−2','2','−12'],'3x − 2x = 5 + 7, so x = 12.'],
+['q6','Q','Algebra','If x + 1/x = 3, what is x² + 1/x²?',['7','9','11','5'],'(x + 1/x)² = x² + 2 + 1/x², so 9 − 2 = 7.'],
+['q7','Q','Algebra','The roots of x² − 5x + 6 = 0 are p and q. What is p² + q²?',['13','25','11','12'],'p + q = 5 and pq = 6, so p² + q² = 25 − 12 = 13.'],
+['q8','Q','Work & time','A finishes a job in 6 days and B in 12 days. How long do they take working together?',['4 days','9 days','3 days','6 days'],'1/6 + 1/12 = 3/12 = 1/4, so 4 days.'],
+['q9','Q','Speed & distance','A car travels 60 km at 30 km/h and returns at 60 km/h. What is its average speed?',['40 km/h','45 km/h','50 km/h','42 km/h'],'For equal distances, use 2xy/(x+y) = 3600/90 = 40.'],
+['q10','Q','Speed & distance','A 150 m train passes a pole in 10 seconds. What is its speed in km/h?',['54','15','45','60'],'150/10 = 15 m/s, and 15 × 3.6 = 54 km/h.'],
+['q11','Q','Geometry','A right triangle has legs of 6 and 8. What is the hypotenuse?',['10','12','14','9.5'],'It is a 3-4-5 triangle scaled by 2.'],
+['q12','Q','Geometry','A circle has area 49π. What is its circumference?',['14π','7π','49π','28π'],'r = 7, so C = 2πr = 14π.'],
+['q13','Q','Geometry','What is the sum of the interior angles of a hexagon?',['720°','540°','1080°','360°'],'(6 − 2) × 180 = 720°.'],
+['q14','Q','Percentages','A rectangle\'s length increases by 10% and its width decreases by 10%. What happens to its area?',['Decreases by 1%','Unchanged','Increases by 1%','Decreases by 10%'],'1.1 × 0.9 = 0.99, a 1% decrease.'],
+['q15','Q','Number properties','What is the LCM of 12 and 18?',['36','72','6','216'],'12 = 2²·3 and 18 = 2·3², so the LCM is 2²·3² = 36.'],
+['q16','Q','Number properties','How many prime numbers lie between 10 and 30?',['6','5','7','8'],'11, 13, 17, 19, 23 and 29.'],
+['q17','Q','Number properties','What is the remainder when 2¹⁰ is divided by 7?',['2','1','4','3'],'2³ = 8 ≡ 1 (mod 7), so 2⁹ ≡ 1 and 2¹⁰ ≡ 2.'],
+['q18','Q','Statistics','The average of 5 numbers is 20. After one number is removed, the average is 18. What number was removed?',['28','20','22','30'],'Total 100 − 4 × 18 = 100 − 72 = 28.'],
+['q19','Q','Statistics','What is the median of 3, 9, 1, 7, 5, 11?',['6','5','7','6.5'],'Sorted: 1, 3, 5, 7, 9, 11. Median = (5 + 7)/2 = 6.'],
+['q20','Q','Probability & counting','Two fair dice are rolled. What is the probability that the sum is 7?',['1/6','1/12','7/36','1/9'],'There are 6 favourable outcomes out of 36.'],
+['q21','Q','Probability & counting','How many distinct arrangements are there of the letters in LEVEL?',['30','60','120','20'],'5!/(2!·2!) = 120/4 = 30 (L and E each repeat).'],
+['q22','Q','Probability & counting','A bag has 3 red and 2 blue balls. Two are drawn without replacement. What is the probability that both are red?',['3/10','9/25','1/5','2/5'],'3/5 × 2/4 = 6/20 = 3/10.'],
+['q23','Q','Percentages','What is the simple interest on Rs 5000 at 8% a year for 3 years?',['Rs 1200','Rs 1000','Rs 1500','Rs 1260'],'5000 × 0.08 × 3 = 1200.'],
+['q24','Q','Algebra','A father is 3 times as old as his son. In 12 years he will be twice as old. How old is the son now?',['12','10','14','24'],'3s + 12 = 2(s + 12), so s = 12.'],
+['q25','Q','Number properties','What is (2⁵ × 2³) ÷ 2⁶?',['4','2','8','16'],'2^(5+3−6) = 2² = 4.'],
+['a1','A','Arrangement puzzle','Which of the following must be true?',['Hina stands next to Sana','Omar is at position 5','Ali is at position 1','Bilal stands next to Sana'],'Hina must take position 2 or 4. Valid lines: A B S H O and O H S A B. In both, Hina is beside Sana.',P1],
+['a2','A','Arrangement puzzle','If Omar is at position 1, who is at position 5?',['Bilal','Ali','Hina','Sana'],'With Omar at 1, Hina takes 2 and the A-B pair takes 4–5: O H S A B.',P1],
+['a3','A','Arrangement puzzle','How many valid arrangements are there?',['2','1','3','4'],'Ali and Bilal can only stand at 1–2 or 4–5. Each case forces Hina and Omar, giving 2 arrangements.',P1],
+['a4','A','Scheduling puzzle','If Math is on Tuesday, which day is Biology?',['Friday','Thursday','Wednesday','Tuesday'],'Math is Tuesday and Physics Wednesday, so English and Biology take Thursday and Friday. English must come first, so Biology is Friday.',P2],
+['a5','A','Scheduling puzzle','Which of the following must be true?',['Biology is on Wednesday or Friday','English is on Tuesday','Physics is on Wednesday','Math is on Thursday'],'There are three valid schedules (M-P on Tue-Wed, Wed-Thu or Thu-Fri). Biology lands on Fri, Fri and Wed.',P2],
+['a6','A','Scheduling puzzle','If English is on Thursday, which day is Physics?',['Wednesday','Tuesday','Friday','Thursday'],'With English on Thursday, Biology is on Friday. Math and Physics take Tuesday and Wednesday, so Physics is Wednesday.',P2],
+['a7','A','Critical reasoning','"Since the city installed more street lights, reported crime has fallen 15%. Therefore, the lights reduced crime." Which of the following most weakens this argument?',['Over the same period the city doubled police patrols','Street lights are expensive to maintain','Crime also fell in the city\'s richest area','Residents like the new lights'],'An alternative cause (more police) undermines the claim that the lights caused the drop.'],
+['a8','A','Critical reasoning','"Ahmed will pass the exam because he studied 10 hours a day." What does this argument assume?',['Studying many hours leads to passing','The exam is easy','Ahmed is intelligent','Other students studied less'],'The unstated link between the premise (hours studied) and the conclusion (passing).'],
+['a9','A','Series','2, 6, 12, 20, 30, ?',['42','40','36','44'],'Each term is n(n+1): 6 × 7 = 42. The differences are +4, +6, +8, +10, +12.'],
+['a10','A','Series','3, 5, 9, 17, 33, ?',['65','64','49','66'],'Each term is the previous × 2 − 1.'],
+['a11','A','Series','A, C, F, J, O, ?',['U','T','V','S'],'The gaps are +2, +3, +4, +5, +6, and O(15) + 6 = 21 = U.'],
+['a12','A','Coding-decoding','If CAT is coded as 3120, how is DOG coded?',['4157','4156','3157','4715'],'Each letter becomes its alphabet position: D = 4, O = 15, G = 7 → 4157.'],
+['a13','A','Logic','All engineers are logical. Some logical people are artists. Which conclusion follows? I: Some engineers are artists. II: Some logical people are engineers.',['Only II follows','Only I follows','Both follow','Neither follows'],'Engineers are a subset of logical people, so II follows. The artists may come entirely from the non-engineer part, so I does not.'],
+['a14','A','Direction sense','You walk 5 km north, turn right and walk 3 km, then turn right and walk 9 km. How far are you from the start?',['5 km','7 km','4 km','17 km'],'Net position is 4 km south and 3 km east, and √(16 + 9) = 5.'],
+['a15','A','Blood relations','Pointing to a man, Sara says, "He is the son of my grandfather\'s only son." How is the man related to Sara?',['Brother','Cousin','Uncle','Father'],'Her grandfather\'s only son is her father, and her father\'s son is her brother.'],
+['a16','A','Clock & calendar','What is the angle between the clock hands at 3:30?',['75°','90°','60°','105°'],'|30 × 3 − 5.5 × 30| = |90 − 165| = 75°.'],
+['a17','A','Odd one out','Which number does not belong: 27, 64, 49, 125?',['49','27','64','125'],'27, 64 and 125 are perfect cubes. 49 is a square.'],
+['a18','A','Clock & calendar','In a non-leap year, 1 January is a Monday. What day is 1 February?',['Thursday','Wednesday','Friday','Tuesday'],'January has 31 days, which is 3 odd days, and Monday + 3 = Thursday.'],
+];
+const bank=RAW.map(r=>({id:r[0],s:r[1],t:r[2],q:r[3],o:r[4],e:r[5],p:r[6]||''}));
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+let S={att:{},hist:[],exam:'2026-12-17',day:{}};
+let gen=[];
+try{const x=JSON.parse(localStorage.getItem('gat.s')||'null');if(x&&x.att)S=Object.assign(S,x)}catch(e){}
+try{const g=JSON.parse(localStorage.getItem('gat.g')||'[]');if(Array.isArray(g))gen=g.filter(valid)}catch(e){}
+function valid(q){return q&&typeof q.q==='string'&&Array.isArray(q.o)&&q.o.length===4&&q.o.every(x=>typeof x==='string')&&SEC[q.s]&&typeof q.t==='string'}
+const all=()=>bank.concat(gen);
+let db=null,docRef=null,genPath=null,dbReady=false,saveT=null,sample=null;
+function save(){
+  try{localStorage.setItem('gat.s',JSON.stringify(S));localStorage.setItem('gat.g',JSON.stringify(gen))}catch(e){}
+  if(dbReady){clearTimeout(saveT);saveT=setTimeout(()=>{docRef.set(JSON.parse(JSON.stringify(S))).catch(()=>{})},1500)}
+}
+function record(q,ok,secs){
+  const a=S.att[q.id]||{n:0,c:0,s:0};
+  a.n++;if(ok)a.c++;a.s=Math.round((a.s||0)+Math.min(secs,600));a.last=Date.now();a.w=!ok;a.t=q.t;a.sec=q.s;
+  S.att[q.id]=a;const d=today();S.day[d]=(S.day[d]||0)+1;save();
+}
+function topicStats(){
+  const m={};
+  for(const q of all()){const k=q.s+'|'+q.t;m[k]=m[k]||{s:q.s,t:q.t,n:0,c:0,secs:0,qs:0};m[k].qs++}
+  for(const id in S.att){const a=S.att[id];if(!a.t)continue;const k=a.sec+'|'+a.t;m[k]=m[k]||{s:a.sec,t:a.t,n:0,c:0,secs:0,qs:0};m[k].n+=a.n;m[k].c+=a.c;m[k].secs+=a.s||0}
+  return Object.values(m);
+}
+function secAcc(){const r={};for(const s in SEC)r[s]={n:0,c:0};for(const id in S.att){const a=S.att[id];if(r[a.sec]){r[a.sec].n+=a.n;r[a.sec].c+=a.c}}return r}
+function renderTop(){
+  const r=secAcc();let tot=0,n=0;
+  for(const s in W){n+=r[s].n;tot+=W[s]*(r[s].c+1)/(r[s].n+2)}
+  $('#kProj').textContent=n<10?'–':Math.round(tot*100);
+  const ex=new Date(S.exam+'T00:00'),t=new Date(today()+'T00:00');
+  const dd=Math.round((ex-t)/864e5);$('#kDays').textContent=isNaN(dd)?'–':Math.max(dd,0);
+  $('#exam').value=S.exam;$('#kToday').textContent=S.day[today()]||0;
+}
+function renderMastery(){
+  const ts=topicStats();let h='';
+  for(const s of ['V','Q','A']){
+    const rows=ts.filter(x=>x.s===s).sort((a,b)=>(a.n?a.c/a.n:2)-(b.n?b.c/b.n:2));
+    const r=secAcc()[s];
+    h+=`<div class="sech"><span>${SEC[s]}</span><span>${r.n?Math.round(100*r.c/r.n)+'%':'no data'}</span></div>`;
+    h+=rows.map(x=>{const p=x.n?Math.round(100*x.c/x.n):0;return `<div class="mrow"><span>${esc(x.t)}</span><div class="bar" title="${x.c}/${x.n} correct"><i class="${x.n&&p<70?'w':''}" style="width:${x.n?Math.max(p,3):0}%"></i></div><small>${x.n?p+'% · '+Math.round(x.secs/x.n)+'s':'new'}</small></div>`}).join('');
+  }
+  $('#mastery').innerHTML=h;
+}
+function renderHist(){
+  const h=S.hist.slice(-10).reverse();
+  $('#hist').innerHTML=h.length?h.map(x=>{const p=Math.round(100*x.c/x.n);return `<div class="hrow"><span>${esc(x.d)}</span><div class="bar"><i class="${p<70?'w':''}" style="width:${Math.max(p,3)}%"></i></div><small>${x.c}/${x.n}</small></div>`}).join(''):'<p class="empty">No mock tests yet. Start with a 20-question sprint to get a baseline.</p>';
+}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+// Adaptive pick: weight topics by Bayesian error rate, prefer unseen and missed questions
+let recent=[];
+function pick(pool){
+  if(!pool.length)return null;
+  const by={};for(const q of pool){(by[q.s+'|'+q.t]=by[q.s+'|'+q.t]||[]).push(q)}
+  const ts={};for(const x of topicStats())ts[x.s+'|'+x.t]=x;
+  const keys=Object.keys(by),w=keys.map(k=>{const x=ts[k]||{n:0,c:0};const err=(x.n-x.c+1)/(x.n+2);return err**1.5*(W[by[k][0].s]||.3)});
+  let r=Math.random()*w.reduce((a,b)=>a+b,0),k=keys[keys.length-1];
+  for(let i=0;i<keys.length;i++){r-=w[i];if(r<=0){k=keys[i];break}}
+  let c=by[k].filter(q=>!recent.includes(q.id));if(!c.length)c=by[k];
+  const score=q=>{const a=S.att[q.id];if(!a)return 2+Math.random();if(a.w)return 3+Math.random();return Math.random()*(1-Math.exp(-(Date.now()-a.last)/36e5))};
+  c.sort((a,b)=>score(b)-score(a));const q=c[0];recent=[q.id,...recent].slice(0,8);return q;
+}
+let mode='drill',cur=null,mock=null,tick=null;
+function setMode(m){
+  mode=m;clearInterval(tick);
+  document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.m===m));
+  if(m==='drill'||m==='miss')nextQ();else if(m==='mock')mock&&!mock.done?renderMock():mockSetup();else genView();
+}
+function qHTML(q,order,state){
+  // state: {sel, reveal}
+  return `<div class="meta"><span class="tag">${SEC[q.s]}</span><span class="tag">${esc(q.t)}</span>${q.ai?'<span class="tag">Claude-generated</span>':''}${S.att[q.id]?`<span>seen ${S.att[q.id].n}×${S.att[q.id].w?', missed last time':''}</span>`:''}</div>
+  ${q.p?`<div class="pass">${esc(q.p)}</div>`:''}<p class="q">${esc(q.q)}</p>
+  <div class="opts">${order.map((oi,i)=>{let cl='';if(state.reveal){if(oi===0)cl='ok';else if(state.sel===i)cl='bad'}else if(state.sel===i)cl='sel';return `<button class="opt ${cl}" data-i="${i}" ${state.reveal?'disabled':''}><span class="k">${'ABCD'[i]}</span><span>${esc(q.o[oi])}</span></button>`}).join('')}</div>`;
+}
+function nextQ(){
+  const pool=mode==='miss'?all().filter(q=>S.att[q.id]&&S.att[q.id].w):all();
+  const q=pick(pool);
+  if(!q){$('#view').innerHTML=`<p class="empty">${mode==='miss'?'No outstanding mistakes. Questions you get wrong will show up here until you answer them correctly.':'No questions available.'}</p>`;return}
+  cur={q,order:shuffle([0,1,2,3]),start:Date.now(),sel:null,reveal:false,ai:''};drawQ();
+}
+function drawQ(){
+  const c=cur;
+  $('#view').innerHTML=qHTML(c.q,c.order,c)+(c.reveal?`<div class="fb"><b class="${c.order[c.sel]===0?'ok':'bad'}">${c.order[c.sel]===0?'Correct':'Wrong'}</b> · ${c.secs}s<br>${esc(c.q.e)}</div>${c.ai?`<div class="ai" id="ai">${esc(c.ai)}</div>`:''}`:'')+
+  `<div class="row">${c.reveal?`<button class="btn" id="nx">Next question</button>${sample?'<button class="btn ghost" id="ex">Ask Claude for the fastest method</button>':''}`:`<button class="btn" id="ck" ${c.sel==null?'disabled':''}>Check answer</button><button class="btn ghost" id="sk">Skip</button>`}
+  <span class="hint"><span class="kbd">A–D</span> choose · <span class="kbd">Enter</span> ${c.reveal?'next':'check'}</span></div>`;
+}
+function check(){
+  if(!cur||cur.reveal||cur.sel==null)return;
+  cur.reveal=true;cur.secs=Math.round((Date.now()-cur.start)/1000);
+  record(cur.q,cur.order[cur.sel]===0,cur.secs);drawQ();renderTop();renderMastery();
+}
+async function explain(){
+  if(!sample||!cur)return;const q=cur.q,c=cur;
+  c.ai='Thinking…';drawQ();
+  const prompt=`You are a GAT (NTS Pakistan) test coach. A student answered this multiple-choice question.\n${q.p?'Passage/setup:\n'+q.p+'\n':''}Question: ${q.q}\nOptions: ${q.o.join(' | ')}\nCorrect answer: ${q.o[0]}\nStudent chose: ${q.o[c.order[c.sel]]}\n\nIn under 120 words, plain text with no markdown: 1) the fastest way to solve this under exam time pressure (a shortcut or elimination trick), 2) if the student was wrong, the likely mistake, 3) one line on how to spot this question type quickly.`;
+  try{await sample(prompt,{modelTier:'default',onText:({text})=>{c.ai=text;const el=$('#ai');if(el&&cur===c)el.textContent=text}});}
+  catch(e){c.ai=e.code==='rate_limited'?'Rate-limited. Try again in a minute.':'Claude could not answer here ('+(e.message||e.code||'error')+').'}
+  if(cur===c)drawQ();
+}
+// ---------- Mock ----------
+function mockSetup(){
+  const n=all().length;
+  $('#view').innerHTML=`<h3 style="margin-top:0">Timed mock test</h3><p>Questions are split about 30% Verbal, 40% Quantitative and 30% Analytical. You get 72 seconds per question, the same pace as 100 questions in 120 minutes. Answers are only shown at the end.</p>
+  <div class="grid3">${[[20,'Sprint','24 min'],[50,'Half','60 min'],[100,'Full','120 min']].map(([k,l,t])=>`<button class="btn ${k===20?'':'ghost'}" data-n="${k}">${l} · ${k} Q · ${t}</button>`).join('')}</div>
+  <p class="hint">The bank has ${n} questions right now. If a mock needs more than that, some questions repeat. Use "Generate with Claude" to add fresh ones before a full mock.</p>`;
+}
+function startMock(N){
+  const pool=all(),out=[];
+  for(const s of ['V','Q','A']){const k=Math.round(N*W[s]);let src=shuffle(pool.filter(q=>q.s===s));
+    // keep puzzle questions that share a passage together
+    while(out.filter(q=>q.s===s).length<k){if(!src.length)src=shuffle(pool.filter(q=>q.s===s));out.push(src.pop())}}
+  out.sort((a,b)=>'VQA'.indexOf(a.s)-'VQA'.indexOf(b.s)||(a.p>b.p?1:a.p<b.p?-1:0));
+  mock={qs:out.map(q=>({q,order:shuffle([0,1,2,3]),sel:null,flag:false,secs:0})),i:0,end:Date.now()+N*72000,done:false,t0:Date.now()};
+  renderMock();
+}
+function renderMock(){
+  clearInterval(tick);const m=mock,it=m.qs[m.i];it.enter=Date.now();
+  $('#view').innerHTML=`<div class="row" style="margin:0 0 14px;justify-content:space-between"><span class="timer" id="tm"></span><span class="hint">Question ${m.i+1} of ${m.qs.length} · ${m.qs.filter(x=>x.sel!=null).length} answered</span></div>`+
+  qHTML(it.q,it.order,{sel:it.sel})+
+  `<div class="row"><button class="btn ghost" id="pv" ${m.i?'':'disabled'}>Previous</button><button class="btn" id="mn">${m.i<m.qs.length-1?'Next':'Review palette'}</button><button class="btn ghost" id="fl">${it.flag?'Unflag':'Flag'}</button><button class="btn ghost" id="sb">Submit test</button></div>
+  <div class="pal">${m.qs.map((x,i)=>`<button data-j="${i}" class="${x.sel!=null?'a':''} ${i===m.i?'c':''} ${x.flag?'f':''}" aria-label="Question ${i+1}">${i+1}</button>`).join('')}</div>`;
+  const upd=()=>{const s=Math.max(0,Math.round((m.end-Date.now())/1000));const el=$('#tm');if(el)el.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')+' left';if(s<=0)finishMock()};
+  upd();tick=setInterval(upd,1000);
+}
+function leaveMockQ(){const it=mock.qs[mock.i];if(it.enter)it.secs+=Math.round((Date.now()-it.enter)/1000)}
+function finishMock(){
+  if(!mock||mock.done)return;clearInterval(tick);leaveMockQ();mock.done=true;
+  const r={V:[0,0],Q:[0,0],A:[0,0]};let c=0;
+  for(const it of mock.qs){const ok=it.sel!=null&&it.order[it.sel]===0;r[it.q.s][1]++;if(ok){c++;r[it.q.s][0]++}record(it.q,ok,it.secs||30)}
+  S.hist.push({d:today(),n:mock.qs.length,c,secs:Math.round((Date.now()-mock.t0)/1000),r});save();
+  const wrong=mock.qs.filter(it=>!(it.sel!=null&&it.order[it.sel]===0));
+  $('#view').innerHTML=`<div class="big">${c}/${mock.qs.length}</div><p>${Math.round(100*c/mock.qs.length)}% in ${Math.round((Date.now()-mock.t0)/60000)} min · ${['V','Q','A'].map(s=>`${SEC[s]} ${r[s][0]}/${r[s][1]}`).join(' · ')}</p>
+  <div class="row"><button class="btn" data-n="${mock.qs.length}">Take another mock</button><button class="btn ghost" id="gm">Drill my mistakes</button></div>
+  <h3>Review (${wrong.length} wrong or blank)</h3>${wrong.map(it=>`<div class="rev"><div class="meta"><span class="tag">${SEC[it.q.s]}</span><span class="tag">${esc(it.q.t)}</span></div>${it.q.p?`<div class="pass">${esc(it.q.p)}</div>`:''}<b>${esc(it.q.q)}</b><br>Your answer: ${it.sel==null?'blank':esc(it.q.o[it.order[it.sel]])} · Correct: <b>${esc(it.q.o[0])}</b><br><span class="hint">${esc(it.q.e)}</span></div>`).join('')||'<p>Every answer was correct.</p>'}`;
+  renderTop();renderMastery();renderHist();
+}
+// ---------- Generate ----------
+function genView(){
+  const ts=topicStats();const weak=ts.filter(x=>x.n).sort((a,b)=>(a.c+1)/(a.n+2)-(b.c+1)/(b.n+2))[0];
+  const topics=[...new Set(ts.map(x=>x.s+'|'+x.t))];
+  $('#view').innerHTML=`<h3 style="margin-top:0">Generate fresh questions with Claude</h3><p>New questions are saved to your bank. Drills and mocks start using them right away.</p>
+  ${sample?'':'<p class="hint">Claude is not reachable in this view. Open the page on claude.ai to use this.</p>'}
+  <div class="grid3"><label class="f">Topic<select id="gt">${topics.map(k=>{const [s,t]=k.split('|');return `<option value="${esc(k)}" ${weak&&weak.s+'|'+weak.t===k?'selected':''}>${SEC[s]} · ${esc(t)}</option>`}).join('')}</select></label>
+  <label class="f">Count<select id="gn"><option>5</option><option selected>10</option><option>15</option></select></label>
+  <label class="f">Difficulty<select id="gd"><option>GAT standard</option><option selected>Hard (top-scorer level)</option><option>Mixed</option></select></label></div>
+  <div class="row"><button class="btn" id="gg" ${sample?'':'disabled'}>Generate</button>${weak?`<span class="hint">Your weakest topic, ${esc(weak.t)}, is preselected.</span>`:''}</div>
+  <div id="gs" class="hint" style="margin-top:12px"></div>
+  <p class="hint">${gen.length} Claude-generated questions are in your bank.</p>`;
+}
+let genBusy=false;
+async function generate(){
+  if(!sample||genBusy)return;genBusy=true;
+  const [s,t]=$('#gt').value.split('|'),n=+$('#gn').value,d=$('#gd').value;const st=$('#gs');$('#gg').disabled=true;
+  const ex=all().filter(q=>q.s===s&&q.t===t).slice(0,3).map(q=>q.q).join('\n- ');
+  const prompt=`Write ${n} original multiple-choice questions for the NTS GAT-General Type A (Pakistan) test.\nSection: ${SEC[s]}\nTopic: ${t}\nDifficulty: ${d}\nStyle examples of this topic (do not copy them):\n- ${ex}\n\nRules: exactly 4 options each and exactly one correct answer. Solve every question yourself step by step before writing it, and make sure the stated answer is correct and the other options are definitely wrong. Wrong options should be plausible traps (common mistakes). For puzzle or passage-based items, put the shared setup in "p" (repeat it in every question that uses it); otherwise use "". Keep the explanation under 60 words and include the fastest method.\nReturn ONLY a JSON array, no prose, each item: {"p":"","q":"question","correct":"correct option text","wrong":["w1","w2","w3"],"e":"explanation"}`;
+  try{
+    let chars=0;
+    const r=await sample(prompt,{modelTier:'complex',onText:({text})=>{chars=text.length;st.textContent='Claude is writing questions… '+chars+' characters received'}});
+    const txt=r.text||'';const j=JSON.parse(txt.slice(txt.indexOf('['),txt.lastIndexOf(']')+1));
+    const add=[];
+    for(const x of j){if(!x||typeof x.q!=='string'||typeof x.correct!=='string'||!Array.isArray(x.wrong)||x.wrong.length<3)continue;
+      const q={id:'g'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),s,t,q:x.q,o:[x.correct,...x.wrong.slice(0,3)].map(String),e:String(x.e||''),p:typeof x.p==='string'?x.p:'',ai:1};
+      if(valid(q))add.push(q)}
+    gen=gen.concat(add);save();
+    if(dbReady)for(const q of add)db.doc(genPath+'/'+q.id).set(q).catch(()=>{});
+    st.textContent=`Added ${add.length} questions on ${t}.`;
+    const b=document.createElement('button');b.className='btn ghost';b.textContent='Drill them now';b.style.marginLeft='10px';b.onclick=()=>setMode('drill');st.append(b);
+    renderMastery();
+  }catch(e){st.textContent=e&&e.code==='rate_limited'?'Rate-limited. Wait a minute and try again.':'Generation failed ('+(e&&(e.message||e.code)||'could not parse the reply')+'). Try again.'}
+  genBusy=false;const g=$('#gg');if(g)g.disabled=false;
+}
+// ---------- Events ----------
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.m)});
+$('#view').addEventListener('click',e=>{
+  const o=e.target.closest('.opt'),b=e.target.closest('button');if(!b)return;
+  if(mode==='mock'&&mock&&!mock.done){
+    if(o){mock.qs[mock.i].sel=+o.dataset.i;leaveMockQ();renderMock();return}
+    if(b.dataset.j!=null){leaveMockQ();mock.i=+b.dataset.j;renderMock();return}
+    if(b.id==='pv'){leaveMockQ();mock.i--;renderMock();return}
+    if(b.id==='mn'){leaveMockQ();if(mock.i<mock.qs.length-1)mock.i++;renderMock();return}
+    if(b.id==='fl'){mock.qs[mock.i].flag=!mock.qs[mock.i].flag;leaveMockQ();renderMock();return}
+    if(b.id==='sb'){const left=mock.qs.filter(x=>x.sel==null).length;if(left&&!b.dataset.sure){b.dataset.sure=1;b.textContent=`${left} blank. Submit anyway?`;return}finishMock();return}
+  }
+  if(b.dataset.n){startMock(+b.dataset.n);return}
+  if(b.id==='gm'){setMode('miss');return}
+  if(o&&cur&&!cur.reveal){cur.sel=+o.dataset.i;drawQ();return}
+  if(b.id==='ck')check();else if(b.id==='sk'||b.id==='nx')nextQ();else if(b.id==='ex')explain();else if(b.id==='gg')generate();
+});
+document.addEventListener('keydown',e=>{
+  if(e.target.matches('input,select,textarea')||e.metaKey||e.ctrlKey)return;
+  const k=e.key.toLowerCase(),i='abcd'.indexOf(k)>=0?'abcd'.indexOf(k):'1234'.indexOf(k);
+  if(mode==='mock'&&mock&&!mock.done){
+    if(i>=0){mock.qs[mock.i].sel=i;leaveMockQ();renderMock()}
+    else if(k==='arrowright'||k==='enter'){if(mock.i<mock.qs.length-1){leaveMockQ();mock.i++;renderMock()}}
+    else if(k==='arrowleft'&&mock.i){leaveMockQ();mock.i--;renderMock()}
+    return}
+  if((mode==='drill'||mode==='miss')&&cur){
+    if(i>=0&&!cur.reveal){cur.sel=i;drawQ()}
+    else if(k==='enter'){e.preventDefault();cur.reveal?nextQ():check()}
+  }
+});
+$('#exam').addEventListener('change',e=>{if(e.target.value){S.exam=e.target.value;save();renderTop()}});
+renderTop();renderMastery();renderHist();setMode('drill');
+// ---------- Claude runtime: cloud sync + AI ----------
+if(window.claude&&window.claude.use){
+  claude.use('sample').then(s=>{if(s){sample=s;if(mode==='gen')genView();else if(cur&&cur.reveal)drawQ()}}).catch(()=>{});
+  Promise.all([claude.use('db'),claude.use('user')]).then(async([d,u])=>{
+    if(!d||!u)return;const id=await u.id();if(!id)return;
+    db=d;docRef=db.doc('data/users/'+id+'/progress');genPath='data/users/'+id+'/lists/gen';
+    const snap=await docRef.get();
+    if(snap.exists){const r=snap.data(),cnt=o=>Object.values(o||{}).reduce((a,x)=>a+(x.n||0),0);
+      if(cnt(r.att)>cnt(S.att))S=Object.assign({att:{},hist:[],exam:S.exam,day:{}},JSON.parse(JSON.stringify(r)))}
+    try{const gs=await db.collection(genPath).get();const have=new Set(gen.map(q=>q.id));
+      for(const x of gs.docs){const q=x.data();if(valid(q)&&!have.has(q.id))gen.push(JSON.parse(JSON.stringify(q)))}
+      for(const q of gen){if(!gs.docs.some(x=>x.id===q.id))db.doc(genPath+'/'+q.id).set(q).catch(()=>{})}}catch(e){}
+    dbReady=true;save();renderTop();renderMastery();renderHist();
+  }).catch(()=>{});
+}
+}
+</script>
+</body>
+</html>
