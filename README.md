@@ -7,12 +7,12 @@ A gamified, pixel-art trainer for the NTS GAT-General (Type A) test. You learn e
 
 ## Workflow
 
-| Branch / artifact | Purpose |
-|---|---|
-| `dev` | Default branch. Every task lands here through a PR. |
-| `main` | Releases only, through a PR titled `Release vX.Y.Z`. Deploys to GitHub Pages. |
-| Tags `vX.Y.Z` | One per release on `main`, with a GitHub release. |
-| Issues + milestones | One issue per task, one milestone per release (see `docs/roadmap.json`). |
+| Branch / artifact   | Purpose                                                                       |
+| ------------------- | ----------------------------------------------------------------------------- |
+| `dev`               | Default branch. Every task lands here through a PR.                           |
+| `main`              | Releases only, through a PR titled `Release vX.Y.Z`. Deploys to GitHub Pages. |
+| Tags `vX.Y.Z`       | One per release on `main`, with a GitHub release.                             |
+| Issues + milestones | One issue per task, one milestone per release (see `docs/roadmap.json`).      |
 
 Versioning follows SemVer. Before 1.0, each feature release bumps the minor version (`v0.3.0`) and fixes bump the patch (`v0.3.1`).
 
