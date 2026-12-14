@@ -1,11 +1,20 @@
+import { useEffect } from 'react'
 import { Shell, type LevelInfo } from './app/Shell'
 import { useRoute } from './app/router'
 import { NotFound } from './screens/NotFound'
 import { Placeholder } from './screens/Placeholder'
-import { ToastProvider } from './ui'
+import { store, useStore } from './core/store'
+import { applyTheme } from './lib/theme'
+import { ToastProvider, useToast } from './ui'
 
-// Static until the XP engine lands (v0.4.0).
-const LEVEL: LevelInfo = { version: '0.1', title: 'Intern', xp: 0, base: 0, next: 300 }
+// Level thresholds arrive with the XP engine (v0.4.0); XP already persists.
+const level = (xp: number): LevelInfo => ({
+  version: '0.1',
+  title: 'Intern',
+  xp,
+  base: 0,
+  next: 300,
+})
 
 const SCREENS = {
   home: {
@@ -52,13 +61,27 @@ const SCREENS = {
   },
 } as const
 
-export default function App() {
+function Root() {
   const route = useRoute()
+  const xp = useStore((s) => s.xp)
+  const theme = useStore((s) => s.settings.theme)
+  const toast = useToast()
+  useEffect(() => applyTheme(theme), [theme])
+  useEffect(() => {
+    if (store.recovered)
+      toast({ text: 'Saved data was unreadable, so it was backed up and reset.', ms: 6000 })
+  }, [toast])
+  return (
+    <Shell route={route} level={level(xp)}>
+      {route.name === 'not-found' ? <NotFound /> : <Placeholder {...SCREENS[route.name]} />}
+    </Shell>
+  )
+}
+
+export default function App() {
   return (
     <ToastProvider>
-      <Shell route={route} level={LEVEL}>
-        {route.name === 'not-found' ? <NotFound /> : <Placeholder {...SCREENS[route.name]} />}
-      </Shell>
+      <Root />
     </ToastProvider>
   )
 }

@@ -1,0 +1,63 @@
+import type { Theme } from '../lib/theme'
+
+/** Bump when the shape changes, and add a step to MIGRATIONS. */
+export const SCHEMA_VERSION = 1
+
+export interface Settings {
+  theme: Theme
+  sound: boolean
+  /** Local date, YYYY-MM-DD. */
+  examDate: string | null
+  gatType: 'A' | 'B' | 'C'
+}
+
+export interface AppState {
+  schema: number
+  createdAt: string
+  settings: Settings
+  xp: number
+}
+
+export function defaultState(now: Date = new Date()): AppState {
+  return {
+    schema: SCHEMA_VERSION,
+    createdAt: now.toISOString(),
+    settings: { theme: 'system', sound: false, examDate: null, gatType: 'A' },
+    xp: 0,
+  }
+}
+
+type Raw = Record<string, unknown>
+/** MIGRATIONS[n] upgrades a schema-n object to schema n+1. */
+const MIGRATIONS: Record<number, (s: Raw) => Raw> = {
+  // 0 → 1: pre-release prototype data had no schema field; keep only xp.
+  0: (s) => ({ ...defaultState(), xp: typeof s.xp === 'number' ? s.xp : 0 }),
+}
+
+function isObj(v: unknown): v is Raw {
+  return typeof v === 'object' && v !== null && !Array.isArray(v)
+}
+
+/**
+ * Upgrades any stored object to the current schema and fills missing fields with defaults.
+ * Throws on data from a newer app version so it is never silently overwritten.
+ */
+export function migrate(input: unknown): AppState {
+  if (!isObj(input)) throw new Error('State is not an object')
+  let s: Raw = input
+  let v = typeof s.schema === 'number' ? s.schema : 0
+  if (v > SCHEMA_VERSION) throw new Error(`State is from a newer version (schema ${v})`)
+  while (v < SCHEMA_VERSION) {
+    const step = MIGRATIONS[v]
+    if (!step) throw new Error(`No migration from schema ${v}`)
+    s = step(s)
+    v++
+  }
+  const d = defaultState()
+  return {
+    ...d,
+    ...s,
+    schema: SCHEMA_VERSION,
+    settings: { ...d.settings, ...(isObj(s.settings) ? s.settings : {}) },
+  } as AppState
+}
