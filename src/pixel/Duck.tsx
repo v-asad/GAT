@@ -1,5 +1,5 @@
 import { Sprite } from './Sprite'
-import { DUCK_PALETTE, duckMap, type DuckMood } from './duck'
+import { DUCK_PALETTE, duckMap, type DuckMood } from './duck-data'
 
 const LABEL: Record<DuckMood, string> = {
   idle: 'Quack the duck',
