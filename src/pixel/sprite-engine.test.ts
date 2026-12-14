@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { DUCK_MOODS, duckMap } from './duck'
-import { patch, size, toRuns } from './sprite'
+import { DUCK_MOODS, duckMap } from './duck-data'
+import { patch, size, toRuns } from './sprite-engine'
 
 describe('sprite engine', () => {
   it('merges horizontal runs and skips transparent pixels', () => {

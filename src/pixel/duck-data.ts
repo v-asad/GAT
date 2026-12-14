@@ -1,4 +1,4 @@
-import { patch, type Palette, type PixelMap } from './sprite'
+import { patch, type Palette, type PixelMap } from './sprite-engine'
 
 export type DuckMood = 'idle' | 'happy' | 'sweat' | 'dead' | 'star' | 'cool'
 

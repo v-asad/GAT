@@ -1,4 +1,4 @@
-import { size as dims, toRuns, type Palette, type PixelMap } from './sprite'
+import { size as dims, toRuns, type Palette, type PixelMap } from './sprite-engine'
 
 interface Props {
   map: PixelMap
