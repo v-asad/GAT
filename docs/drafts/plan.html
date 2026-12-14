@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ship It study plan</title>
+<meta name="claude:search" content="A build and study plan for a gamified GAT exam prep app themed as shipping software: learn modules, unit-test quizzes and a mock exam boss fight. It covers the design system with live components, the XP and level system, the three study phases, the full curriculum, a three-day schedule, the technical architecture and the build milestones. It looks like a bold neo-brutalist sticker-covered laptop with a pixel rubber duck mascot.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffdf7,#15131f);--card:light-dark(#ffffff,#211e30);--ink:light-dark(#14121f,#f4f1ff);--mute:light-dark(#5b5870,#aaa6c2);
+--line:light-dark(#14121f,#0a0912);--blue:#2f5bff;--red:#ff5a3c;--lime:#b6f04a;--sun:#ffd23f;--lilac:#c8b6ff;--sh:4px 4px 0 var(--line);
+--zone:light-dark(#eef1ff,#1c1a2b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.disp{font-family:Unbounded,Inter,sans-serif;line-height:1.08;margin:0}
+h1{font-size:clamp(34px,6vw,58px);font-weight:800}
+h2{font-size:clamp(26px,3.6vw,38px);font-weight:800;margin-bottom:10px}
+h3{font-size:19px;font-weight:600;margin-bottom:6px}
+p{margin:0 0 12px;max-width:70ch}
+code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.92em}
+code{overflow-wrap:anywhere}
+.band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{font-size:18px;color:var(--mute);max-width:62ch}
+.box{background:var(--card);border:3px solid var(--line);border-radius:16px;box-shadow:var(--sh);padding:clamp(16px,2.5vw,24px)}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px}
+.scroll{overflow-x:auto}
+nav.scroll{display:flex;gap:8px;padding:12px max(5vw,16px);border-bottom:3px solid var(--line);background:var(--bg)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;padding:8px 14px;border:2px solid var(--line);border-radius:99px;background:var(--card)}
+nav a:hover{background:var(--sun);color:#14121f}
+/* hero */
+.hero{background:var(--blue);color:#fff;border-bottom:3px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.hero .lede{color:#dfe5ff}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{display:inline-flex;align-items:center;gap:6px;font:700 13px "JetBrains Mono",monospace;padding:6px 12px;border:2px solid var(--line);border-radius:99px;background:var(--card);color:var(--ink);box-shadow:2px 2px 0 var(--line)}
+.chip.y{background:var(--sun);color:#14121f}.chip.l{background:var(--lime);color:#14121f}.chip.r{background:var(--red);color:#14121f}.chip.p{background:var(--lilac);color:#14121f}
+.pipe{background:var(--card);color:var(--ink);border:3px solid var(--line);border-radius:20px;box-shadow:6px 6px 0 var(--line);padding:20px;display:grid;gap:14px}
+.stage{display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;align-items:center;padding:12px;border:2px solid var(--line);border-radius:14px}
+.stage .ic{width:56px;height:56px;border:2px solid var(--line);border-radius:12px;display:grid;place-items:center;font:800 15px Unbounded,sans-serif;color:#14121f}
+.stage b{font-family:Unbounded,sans-serif;font-size:16px}
+.stage small{display:block;color:var(--mute);font-size:14px}
+.arrow{justify-self:center;font:800 20px Unbounded;color:var(--mute);line-height:1}
+.duckrow{display:flex;align-items:end;gap:14px}
+.bubble{background:var(--sun);color:#14121f;border:2px solid var(--line);border-radius:14px 14px 14px 2px;padding:8px 12px;font-weight:600;font-size:14px}
+/* tables */
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:2px solid color-mix(in srgb,var(--ink) 14%,transparent);vertical-align:top}
+th{font-family:Unbounded,sans-serif;font-size:13px;font-weight:600}
+.tw{overflow-x:auto;border:3px solid var(--line);border-radius:14px;background:var(--card);box-shadow:var(--sh)}
+.tw table tr:last-child td{border-bottom:0}
+/* design system */
+.sw{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:14px}
+.sw div{border:3px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card);box-shadow:var(--sh)}
+.sw i{display:block;height:74px;border-bottom:3px solid var(--line)}
+.sw span{display:block;padding:8px 10px;font-size:13px}
+.sw b{display:block;font-size:14px}
+.spec{display:grid;gap:14px}
+.spec div{border-bottom:2px dashed color-mix(in srgb,var(--ink) 25%,transparent);padding-bottom:12px}
+.spec small{display:block;color:var(--mute);font-size:13px}
+.comp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+.comp>.box>small{display:block;color:var(--mute);font-size:13px;margin-top:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;font:700 15px Inter,sans-serif;border:3px solid var(--line);border-radius:12px;background:var(--blue);color:#fff;box-shadow:4px 4px 0 var(--line);cursor:pointer}
+.btn.s{background:var(--card);color:var(--ink)}.btn.y{background:var(--sun);color:#14121f}
+.btn:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--line)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.xp{height:22px;border:3px solid var(--line);border-radius:99px;background:var(--zone);overflow:hidden}
+.xp i{display:block;height:100%;background:var(--sun);border-right:3px solid var(--line)}
+.rowf{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.ver{font:800 22px Unbounded,sans-serif}
+.combo{display:flex;gap:6px}
+.combo span{flex:1;height:14px;border:2px solid var(--line);border-radius:4px;background:var(--zone)}
+.combo span.on{background:var(--red)}
+.mod{display:grid;gap:8px}
+.st{display:inline-flex;align-items:center;gap:6px;font:700 13px "JetBrains Mono",monospace}
+.dot{width:12px;height:12px;border-radius:50%;border:2px solid var(--line);display:inline-block}
+.boss{height:26px;border:3px solid var(--line);border-radius:8px;background:var(--zone);overflow:hidden;position:relative}
+.boss i{position:absolute;inset:0 auto 0 0;background:var(--red)}
+.boss span{position:relative;font:700 13px "JetBrains Mono",monospace;padding-left:8px;line-height:20px;color:#14121f}
+.stk{display:flex;flex-wrap:wrap;gap:10px}
+.stk span{font:800 12px Unbounded,sans-serif;padding:10px 14px;border:3px solid var(--line);border-radius:14px;color:#14121f;box-shadow:3px 3px 0 var(--line)}
+.stk span:nth-child(odd){transform:rotate(-3deg)}.stk span:nth-child(even){transform:rotate(2.5deg)}
+.toast{display:flex;gap:10px;align-items:center;background:var(--ink);color:var(--bg);border-radius:12px;padding:12px 14px;font-weight:600;border:3px solid var(--line)}
+.qcard .opt{display:flex;gap:10px;align-items:center;width:100%;min-height:46px;margin-top:8px;padding:8px 12px;border:3px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:500 15px Inter;cursor:pointer;text-align:left;position:relative}
+.qcard .opt b{width:26px;height:26px;border:2px solid var(--line);border-radius:6px;display:grid;place-items:center;font:700 13px "JetBrains Mono";flex:none}
+.qcard .opt.ok{background:var(--lime);color:#14121f}.qcard .opt.no{background:var(--red);color:#14121f}
+.float{position:absolute;right:12px;font:800 16px Unbounded;color:var(--blue);pointer-events:none}
+@media(prefers-reduced-motion:no-preference){.float{animation:up .9s ease-out forwards}@keyframes up{to{transform:translateY(-34px);opacity:0}}}
+.moods{display:flex;flex-wrap:wrap;gap:18px}
+.moods figure{margin:0;text-align:center;font-size:13px;color:var(--mute)}
+/* phases */
+.phase{border:3px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card);box-shadow:6px 6px 0 var(--line);display:flex;flex-direction:column}
+.phase header{padding:16px 18px;border-bottom:3px solid var(--line);color:#14121f}
+.phase header small{font:700 13px "JetBrains Mono",monospace}
+.phase .in{padding:16px 18px;font-size:15px}
+.phase ul{padding-left:18px;margin:6px 0 12px}
+.phase li{margin-bottom:5px}
+.gate{margin-top:auto;padding:12px 18px;border-top:3px dashed var(--line);font:600 14px Inter;background:var(--zone)}
+/* curriculum */
+.sec{font:800 15px Unbounded;display:flex;align-items:center;gap:10px;margin:28px 0 12px}
+.mods{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
+.m{border:2.5px solid var(--line);border-radius:14px;padding:14px;background:var(--card);font-size:14.5px}
+.m h3{font-size:15px}
+.m p{margin:4px 0}
+.m em{font-style:normal;font-weight:700}
+/* schedule */
+.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px}
+.day{border:3px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden;box-shadow:var(--sh)}
+.day h3{padding:12px 16px;border-bottom:3px solid var(--line);margin:0;color:#14121f}
+.slot{display:grid;grid-template-columns:5.4em minmax(0,1fr);gap:10px;padding:9px 16px;border-bottom:2px solid color-mix(in srgb,var(--ink) 10%,transparent);font-size:14.5px}
+.slot:last-child{border-bottom:0}
+.slot span{font:700 13px "JetBrains Mono",monospace;color:var(--mute)}
+/* timeline bars */
+.tl{display:grid;gap:10px}
+.tlr{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:12px;align-items:center;font-size:14.5px}
+.tlb{height:30px;border:2.5px solid var(--line);border-radius:8px;background:var(--zone);position:relative}
+.tlb i{position:absolute;top:0;bottom:0;border-right:2.5px solid var(--line);border-left:2.5px solid var(--line);font:700 12px "JetBrains Mono";color:#14121f;display:flex;align-items:center;padding-left:6px;white-space:nowrap;overflow:hidden}
+@media(max-width:560px){.tlr{grid-template-columns:minmax(0,1fr)}}
+pre{background:#14121f;color:#e9e6ff;border:3px solid var(--line);border-radius:14px;padding:16px;overflow-x:auto;font:500 13.5px/1.55 "JetBrains Mono",monospace;margin:0}
+.copy{float:right}
+.alt{background:var(--zone);border-block:3px solid var(--line)}
+.dk{background:#14121f;color:#f4f1ff}
+.dk .lede{color:#b9b5d6}
+.dk .box{background:#211e30;color:#f4f1ff}
+ol.q{padding-left:22px;margin:0}ol.q li{margin-bottom:12px}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:2px solid color-mix(in srgb,var(--ink) 14%,transparent)}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:calc(8em + 12px);text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<section class="band hero"><div class="wrap">
+  <div>
+    <h1>Ship your brain to prod by exam day</h1>
+    <p class="lede" style="margin-top:16px">This is the plan for a gamified GAT Type A trainer. You learn each module, prove it with unit-test quizzes, then take on the mock exam as a boss fight. Every answer earns XP, and every mistake becomes a bug you squash.</p>
+    <div class="chips"><span class="chip y">3 days</span><span class="chip">100 Q · 120 min</span><span class="chip l">19 modules</span><span class="chip p">v0.1 → v1.0</span><span class="chip r">Target 90+</span></div>
+  </div>
+  <div class="pipe" aria-label="The three phases">
+    <div class="duckrow"><svg class="duck" data-m="idle" width="72" height="72" viewBox="0 0 12 12" aria-label="Pixel rubber duck mascot"></svg><div class="bubble">Learn it, test it, ship it. Quack.</div></div>
+    <div class="stage"><div class="ic" style="background:var(--lilac)">doc</div><div><b>Read the docs</b><small>Learn each module: concept, shortcut, trap, quick checks</small></div></div>
+    <div class="arrow">↓</div>
+    <div class="stage"><div class="ic" style="background:var(--lime)">test</div><div><b>Unit tests</b><small>10-question quiz runs per module. 80% turns the build green</small></div></div>
+    <div class="arrow">↓</div>
+    <div class="stage"><div class="ic" style="background:var(--red)">prod</div><div><b>Deploy to prod</b><small>Full timed mock exam boss fight, then a postmortem</small></div></div>
+  </div>
+</div></section>
+
+<nav class="scroll" aria-label="Sections">
+  <a href="#goals">Goals</a><a href="#design">Design system</a><a href="#game">Gamification</a><a href="#phases">Three phases</a><a href="#curriculum">Curriculum</a><a href="#schedule">3-day schedule</a><a href="#tech">Architecture</a><a href="#build">Build plan</a><a href="#risks">Risks</a><a href="#decide">Decisions</a>
+</nav>
+
+<section class="band" id="goals"><div class="wrap">
+  <h2>Goals and ground rules</h2>
+  <p class="lede">The goal is the highest score possible in 3 days. 100/100 is the stretch goal and 90+ is the realistic target. The app exists to make the study sessions longer and sharper. It must never become a distraction from studying.</p>
+  <div class="g3" style="margin-top:20px">
+    <div class="box"><h3>The exam</h3><p>NTS GAT-General Type A: about 100 MCQs in 120 minutes across Verbal, Quantitative and Analytical. That's 72 seconds per question. <b>There's no negative marking</b>, so you should answer every question.</p><p class="mono" style="font-size:13px;color:var(--mute)">The section split is approximate (about 30 / 40 / 30). Confirm it on your admit card.</p></div>
+    <div class="box"><h3>Learning principles</h3><p><b>Active recall</b> over rereading. <b>Spaced repetition</b> on mistakes. <b>Interleaving</b> once the basics are in. <b>Timed practice</b> at exam pace. Every lesson is short and ends in questions.</p></div>
+    <div class="box"><h3>Ground rules for the app</h3><p>XP rewards accuracy and speed, never just clicking. Repeating easy wins earns less over time. Mistakes always come back until they're fixed. Sessions are 25-minute sprints with breaks.</p></div>
+  </div>
+</div></section>
+
+<section class="band alt" id="design"><div class="wrap">
+  <h2>Design system: Ship It</h2>
+  <p class="lede">The look is a developer's laptop lid covered in stickers: bold, bright and tactile. Thick ink outlines, hard offset shadows and buttons that physically press make every click feel like progress. This page is styled in that system, so you're seeing it live.</p>
+
+  <h3 style="margin-top:28px">The metaphor</h3>
+  <div class="tw scroll" style="margin-top:10px"><table class="stack">
+    <thead><tr><th>GAT concept</th><th>In the app</th><th>Why it works</th></tr></thead>
+    <tbody>
+      <tr><td>Topic</td><td>Module</td><td>Each module has a build status you can see at a glance</td></tr>
+      <tr><td>Learning</td><td>Read the docs</td><td>Short, skimmable lessons, like good documentation</td></tr>
+      <tr><td>Practice quiz</td><td>Unit tests (one module) · Integration tests (mixed)</td><td>The pass/fail feedback is instant and familiar</td></tr>
+      <tr><td>Mock exam</td><td>Deploy to prod (boss fight)</td><td>High stakes, the real conditions, a single moment that counts</td></tr>
+      <tr><td>Mistake</td><td>Bug → bug backlog → bounty</td><td>Fixing mistakes feels like closing tickets rather than failing</td></tr>
+      <tr><td>Readiness</td><td>Version, v0.1 → v1.0</td><td>"Shipping v1.0 on exam day" is the story of the whole 3 days</td></tr>
+      <tr><td>Daily streak</td><td>Uptime</td><td>Don't break production, and don't break the streak</td></tr>
+      <tr><td>Tutor</td><td>Ask the duck (Claude)</td><td>Rubber-duck debugging, except this duck answers</td></tr>
+    </tbody></table></div>
+
+  <h3 style="margin-top:32px">Colour tokens</h3>
+  <div class="sw" style="margin-top:10px">
+    <div><i style="background:#2f5bff"></i><span><b>Blue · primary</b>#2f5bff · actions, links, hero</span></div>
+    <div><i style="background:#ffd23f"></i><span><b>Sun · XP</b>#ffd23f · XP, rewards, highlights</span></div>
+    <div><i style="background:#b6f04a"></i><span><b>Lime · pass</b>#b6f04a · correct, green builds</span></div>
+    <div><i style="background:#ff5a3c"></i><span><b>Tomato · bug</b>#ff5a3c · wrong, bugs, boss HP</span></div>
+    <div><i style="background:#c8b6ff"></i><span><b>Lilac · learn</b>#c8b6ff · lessons, stickers</span></div>
+    <div><i style="background:#fffdf7"></i><span><b>Paper / Night</b>#fffdf7 · #15131f backgrounds</span></div>
+    <div><i style="background:#14121f"></i><span><b>Ink</b>#14121f · text, outlines, shadows</span></div>
+  </div>
+  <p class="mono" style="font-size:13px;color:var(--mute);margin-top:12px">Accent fills always carry ink text, so contrast holds in both themes. Dark mode swaps paper for night and card for #211e30, while the outlines stay ink.</p>
+
+  <div class="g2" style="margin-top:28px">
+    <div class="box spec">
+      <h3>Type</h3>
+      <div><span class="disp" style="font-size:40px;font-weight:800">v0.7 Senior</span><small>Unbounded 800 · display, numbers, levels, headings</small></div>
+      <div><span style="font-size:20px;font-weight:500">A car travels 60 km at 30 km/h and returns at 60 km/h. Average speed?</span><small>Inter 500 · questions (20px), body (16px), labels (13px minimum)</small></div>
+      <div><span class="mono" style="font-size:16px;font-weight:700">✓ 12 passed · ✗ 2 failed · 48s avg</span><small>JetBrains Mono 700 · stats, timers, test output, chips</small></div>
+    </div>
+    <div class="box spec">
+      <h3>Shape, depth and motion</h3>
+      <div><b>Outline</b> 3px ink on cards and buttons, 2px on chips. <b>Radius</b> 12–18px. <b>Shadow</b> a hard 4px offset in ink, 6px on hero cards, with no blur ever.</div>
+      <div><b>Press</b>: buttons move 4px down and right and lose their shadow. <b>Correct</b>: the card flashes lime and a "+XP" floats up. <b>Wrong</b>: it flashes tomato and shakes 3px for 200ms.</div>
+      <div><b>Combo break</b>: a 150ms glitch flicker. <b>Level-up</b>: a confetti burst and the duck dancing. All motion is off under reduced-motion, and nothing animates longer than 900ms.</div>
+      <div><b>Sound</b> (optional, off by default): soft clicks, a coin "ding", a level-up chime.</div>
+    </div>
+  </div>
+
+  <h3 style="margin-top:32px">Mascot: Quack, the debugging duck</h3>
+  <p>A 12×12 pixel duck in the corner of every screen that reacts to what you do. It's drawn in code, so it's crisp at any size.</p>
+  <div class="moods box" style="margin-top:10px">
+    <figure><svg class="duck" data-m="idle" width="84" height="84" viewBox="0 0 12 12"></svg><figcaption>Idle</figcaption></figure>
+    <figure><svg class="duck" data-m="happy" width="84" height="84" viewBox="0 0 12 12"></svg><figcaption>Correct · combo</figcaption></figure>
+    <figure><svg class="duck" data-m="sweat" width="84" height="84" viewBox="0 0 12 12"></svg><figcaption>Timer under 10 min</figcaption></figure>
+    <figure><svg class="duck" data-m="dead" width="84" height="84" viewBox="0 0 12 12"></svg><figcaption>Combo broken</figcaption></figure>
+    <figure><svg class="duck" data-m="star" width="84" height="84" viewBox="0 0 12 12"></svg><figcaption>Level up</figcaption></figure>
+    <figure><svg class="duck" data-m="cool" width="84" height="84" viewBox="0 0 12 12"></svg><figcaption>Module LTS</figcaption></figure>
+  </div>
+
+  <h3 style="margin-top:32px">Components</h3>
+  <div class="comp" style="margin-top:10px">
+    <div class="box"><div class="rowf"><span class="ver">v0.4</span><span class="chip">Junior dev</span></div><div class="xp" style="margin-top:12px"><i style="width:62%"></i></div><div class="rowf mono" style="font-size:13px;margin-top:6px"><span>1,940 / 3,000 XP</span><span>→ v0.5 Mid</span></div><small>XP bar and version badge, always at the top of the screen</small></div>
+    <div class="box"><div class="rowf"><span class="disp" style="font-size:26px;color:var(--red)">×2 combo</span><span class="mono">7 in a row</span></div><div class="combo" style="margin-top:12px"><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span><span></span></div><small>Combo meter: the ×3 multiplier lands at 10 in a row</small></div>
+    <div class="box mod"><div class="rowf"><h3 style="margin:0">Speed &amp; distance</h3><span class="st"><i class="dot" style="background:var(--sun)"></i>flaky</span></div><div class="mono" style="font-size:13px">✓ 14 · ✗ 6 · 70% · 58s avg · 3 bugs</div><div class="xp" style="height:14px"><i style="width:70%;background:var(--lime)"></i></div><div class="rowf"><button class="btn s" type="button">Read docs</button><button class="btn" type="button">Run tests</button></div><small>Module card: status goes failing (red) → flaky (yellow) → passing (green) → LTS (purple)</small></div>
+    <div class="box qcard" id="demo"><div class="mono" style="font-size:13px;color:var(--mute)">Unit test 4/10 · Percentages · try it</div><p style="font-weight:500;margin:8px 0 4px">A price rises 20% and then falls 20%. What is the net change?</p>
+      <button class="opt" data-ok="0" type="button"><b>A</b>No change</button><button class="opt" data-ok="1" type="button"><b>B</b>4% decrease</button><button class="opt" data-ok="0" type="button"><b>C</b>4% increase</button>
+      <small>Question card: tap an answer to feel the feedback</small></div>
+    <div class="box"><div class="rowf"><h3 style="margin:0">Boss: The Proctor</h3><span class="mono">62:14 left</span></div><div class="boss" style="margin-top:12px"><i style="width:41%"></i><span>HP 41 / 100</span></div><div class="mono" style="font-size:13px;margin-top:8px">59 hits · 0 misses revealed until the end</div><small>Boss HP bar for the mock exam: each correct answer is a hit, revealed in the postmortem</small></div>
+    <div class="box"><div class="stk"><span style="background:var(--sun)">Zero-day</span><span style="background:var(--lime)">Speedrunner</span><span style="background:var(--lilac)">Bug hunter</span><span style="background:var(--red)">On-call</span><span style="background:#fff">Ship it</span></div><div class="toast" style="margin-top:16px"><span class="disp" style="color:var(--sun)">+25</span>Bug squashed: Ratio · 8 : 15</div><small>Sticker badges (achievements) and a toast notification</small></div>
+  </div>
+</div></section>
+
+<section class="band" id="game"><div class="wrap">
+  <h2>Gamification: the XP economy</h2>
+  <p class="lede">Every rule rewards behaviour that raises your score: accuracy, exam-pace speed, fixing mistakes and finishing modules. Nothing rewards just clicking.</p>
+
+  <div class="g2" style="margin-top:22px">
+    <div>
+      <h3>Earning XP</h3>
+      <div class="tw scroll"><table class="stack">
+        <thead><tr><th>Action</th><th>XP</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Correct answer</td><td class="mono">10 / 20 / 30</td><td>Easy / medium / hard</td></tr>
+          <tr><td>Speed bonus</td><td class="mono">+5</td><td>Correct in under 60s (exam pace is 72s)</td></tr>
+          <tr><td>Combo multiplier</td><td class="mono">×1.5 ×2 ×3</td><td>At 3, 6 and 10 in a row. A wrong answer or skip resets it</td></tr>
+          <tr><td>Bug squashed</td><td class="mono">+25</td><td>Correct on a question you previously missed</td></tr>
+          <tr><td>Lesson finished</td><td class="mono">+50</td><td>All quick checks answered</td></tr>
+          <tr><td>Module goes green</td><td class="mono">+100</td><td>Pass a unit-test run at 80% or more</td></tr>
+          <tr><td>Module reaches LTS</td><td class="mono">+200</td><td>90% or more over 20+ answers</td></tr>
+          <tr><td>Daily quest</td><td class="mono">+75 each</td><td>3 quests a day</td></tr>
+          <tr><td>Mock exam</td><td class="mono">score × 5</td><td>Plus +250 for beating your best</td></tr>
+        </tbody></table></div>
+    </div>
+    <div>
+      <h3>Anti-farming rules</h3>
+      <div class="box">
+        <ul style="margin:0;padding-left:18px">
+          <li><b>Repeats decay</b>: a question answered correctly in the last 24 hours gives 25% XP, unless it's a bug.</li>
+          <li><b>Hints halve XP</b> for that question. Asking the duck after you answer is free.</li>
+          <li><b>Skipping</b> earns nothing and breaks the combo. Clearing a timeout gives no XP.</li>
+          <li><b>Wrong answers never subtract XP</b>, matching the exam's no-negative-marking rule. They create bugs instead.</li>
+          <li><b>Difficulty adapts</b>: 3 correct in a row at one level moves you up a level, so XP rises as you improve.</li>
+        </ul>
+      </div>
+      <h3 style="margin-top:20px">Uptime streak and daily quests</h3>
+      <div class="box"><p>Your <b>uptime</b> grows each day you finish a 25-minute sprint. The 3 daily quests are drawn from a pool, weighted toward your weak areas:</p>
+        <p class="mono" style="font-size:14px;margin:0">[ ] Squash 5 bugs<br>[ ] Hit a ×3 combo<br>[ ] Get Arrangement puzzles to green<br>[ ] Answer 30 questions under 60s each<br>[ ] Read the docs for 2 new modules<br>[ ] Clear an integration test with 9/10</p></div>
+    </div>
+  </div>
+
+  <h3 style="margin-top:32px">Levels: v0.1 → v1.0</h3>
+  <p>The thresholds are tuned so that steady work over 3 days (about 600 questions, 19 modules and 2 mocks, roughly 20k XP) reaches v0.9. <b>v1.0 is a release gate</b>: it also needs a mock score of 85 or more, so the top level means exam-ready, not just busy.</p>
+  <div class="tw scroll"><table>
+    <thead><tr><th>Version</th><th>Title</th><th>Total XP</th><th>Unlocks</th></tr></thead>
+    <tbody id="lv"></tbody></table></div>
+
+  <h3 style="margin-top:32px">Achievement stickers</h3>
+  <div class="g3" id="ach" style="margin-top:10px"></div>
+</div></section>
+
+<section class="band alt" id="phases"><div class="wrap">
+  <h2>The three phases</h2>
+  <p class="lede">Each module goes through learn → quiz, and the mock exam ties it all together. Phases unlock in order, so there's no skipping to the boss before the basics are in. Each mock sends its misses back into the loop.</p>
+  <div class="g3" style="margin-top:22px;align-items:stretch">
+    <article class="phase"><header style="background:var(--lilac)"><small>Phase 1 · about 10 min per module</small><h3 style="margin:4px 0 0">Read the docs</h3></header>
+      <div class="in"><p>One short lesson per module, made of swipeable cards:</p>
+        <ul><li><b>Concept</b>: the idea in 3–4 lines with a diagram where it helps</li><li><b>Worked example</b>: solved step by step</li><li><b>Shortcut</b>: the exam-speed method (for example 2xy/(x+y))</li><li><b>The trap</b>: the wrong option examiners plant, and why it's tempting</li><li><b>Quick checks</b>: 2–3 questions with instant explanations</li></ul>
+        <p><b>Ask the duck</b> at any point: Claude explains it a different way or gives another example.</p></div>
+      <div class="gate">Unlock: finish the cards and the quick checks → the module's unit tests open. +50 XP</div></article>
+    <article class="phase"><header style="background:var(--lime)"><small>Phase 2 · 10-question runs</small><h3 style="margin:4px 0 0">Unit tests</h3></header>
+      <div class="in"><ul><li><b>Unit test run</b>: 10 questions from one module, instant feedback, combos, XP, a short explanation after each one</li><li><b>Adaptive</b>: difficulty follows your streak, and missed questions come back first</li><li><b>80% or more</b> turns the build green. Fail it and the duck suggests which card to reread</li><li><b>Integration tests</b> open once 2+ modules are green: mixed runs across them</li><li><b>Bug backlog</b>: every miss becomes a bug, and clearing one pays a bounty</li><li><b>Never runs dry</b>: Claude generates fresh questions per module and difficulty</li></ul></div>
+      <div class="gate">Unlock: enough modules green (12 of 19, including every Quant module) → Deploy to prod opens. It also opens on the evening of day 2 regardless.</div></article>
+    <article class="phase"><header style="background:var(--red)"><small>Phase 3 · 100 Q · 120 min</small><h3 style="margin:4px 0 0">Deploy to prod</h3></header>
+      <div class="in"><ul><li><b>Exam-faithful</b>: timed, sections in exam order, no feedback until the end, no hints, no duck</li><li>A question palette for jumping around, flagging and seeing what's blank</li><li><b>Boss fight</b>: The Proctor has 100 HP, and the hits are revealed at submit</li><li><b>Postmortem</b>: your score, each section's score, a time-per-question chart, your slowest 10 questions and your guess accuracy on flagged ones</li><li>Every miss is sent back to its module as a bug, and that module drops back to flaky</li><li>There's also a half-length 50-question "canary deploy" for practice</li></ul></div>
+      <div class="gate">Goal: score 85+ to ship v1.0. The postmortem picks your next modules automatically.</div></article>
+  </div>
+  <div class="box" style="margin-top:22px"><h3>How a session flows</h3><p style="margin:0">Open the app and the duck shows <b>today's queue</b>: the 1–2 modules to learn next, the bugs that are due, and today's quests. One tap starts a <b>25-minute sprint</b>, which mixes the next lesson, its unit tests and 3–5 due bugs. A 5-minute break follows, with a streak and XP recap.</p></div>
+</div></section>
+
+<section class="band" id="curriculum"><div class="wrap">
+  <h2>Curriculum: 19 modules</h2>
+  <p class="lede">Quant and Analytical come first: they're the most learnable in 3 days and lose the most marks under time pressure. Each card shows the module's core idea, the shortcut it teaches and the trap it warns you about. Every module launches with about 8 hand-checked questions, and Claude generates more.</p>
+  <div id="cur"></div>
+</div></section>
+
+<section class="band alt" id="schedule"><div class="wrap">
+  <h2>The 3-day schedule</h2>
+  <p class="lede">About 8 focused hours a day in 25-minute sprints. The app builds today's queue from this plan and adjusts it to your results. Times are suggestions.</p>
+  <div class="days" style="margin-top:22px" id="days"></div>
+  <div class="box" style="margin-top:22px"><h3>Exam morning</h3><p style="margin:0">Open the app for one thing only: a 10-question warm-up from your LTS modules, to start the day on a ×3 combo. Then close it. Bring your admit card and ID, and get there early. In the exam: answer every question, flag anything over 90 seconds and come back to it, and make sure nothing is blank in the last 5 minutes.</p></div>
+</div></section>
+
+<section class="band dk" id="tech"><div class="wrap">
+  <h2>Technical architecture</h2>
+  <p class="lede">A single-page app hosted as a claude.ai artifact. It works on your phone and laptop with no setup, saves progress to your account, and calls Claude directly for question generation and the duck tutor.</p>
+  <div class="g2" style="margin-top:22px">
+    <div class="box"><h3>Stack</h3><ul style="padding-left:18px;margin:0">
+      <li><b>UI</b>: vanilla JS and CSS, no framework, so it loads instantly. A hash router gives each screen (#home, #learn-ratio, #test-ratio, #deploy, #bugs, #stickers) its own URL.</li>
+      <li><b>State</b>: one JSON progress document per user in the artifact's database, with a localStorage mirror so it works offline and loads fast.</li>
+      <li><b>AI</b>: Claude through the page's <code>sample</code> capability for question generation, "ask the duck", and smart postmortem notes.</li>
+      <li><b>Content</b>: lessons and verified questions bundled in the page. Generated questions are saved to your private question collection.</li>
+      <li><b>Art</b>: the duck and stickers are inline SVG from pixel maps. Confetti is a small canvas effect. No image files.</li></ul></div>
+    <div class="box"><h3>Engines</h3><ul style="padding-left:18px;margin:0">
+      <li><b>Adaptive picker</b>: weights modules by their Bayesian error rate (wrong + 1)/(n + 2) and today's plan. Inside a module the order is due bugs → unseen → stalest.</li>
+      <li><b>Spaced repetition</b>: bugs come back after 10 minutes, then 1 hour, then the next session, then 1 day (a Leitner box system). After 2 clean answers in a row the bug is squashed.</li>
+      <li><b>XP engine</b>: one pure function, <code>xp(event, state)</code>, so every reward rule sits in one tested place.</li>
+      <li><b>Difficulty ladder</b>: each module tracks a level from 1 to 3. 3 right in a row moves it up and 2 wrong moves it down.</li>
+      <li><b>Readiness model</b>: projected score = Σ section weight × smoothed accuracy at exam pace, shown with a confidence range.</li></ul></div>
+  </div>
+  <div class="box" style="margin-top:20px"><div class="rowf"><h3 style="margin:0">State shape</h3><button class="btn s copy" type="button" id="cp">Copy</button></div>
+<pre id="state" style="margin-top:12px">{
+  xp: 4210, version: "0.5", streak: { days: 2, last: "2026-12-15" },
+  modules: {
+    ratio: { lesson: "done", status: "passing", level: 2,
+             n: 34, c: 29, secs: 1650, bestRun: 9 }
+  },
+  attempts: { "q-ratio-04": { n: 2, c: 1, box: 1, due: 1734200000000, lastOk: false } },
+  bugs: ["q-ratio-04", "q-geo-11"],
+  quests: { date: "2026-12-15", list: [{ id: "squash5", done: 3, goal: 5 }] },
+  stickers: ["zero-day", "bug-hunter"],
+  mocks: [{ date: "2026-12-16", n: 50, c: 41, secs: 3420, bySection: {...}, perQ: [...] }],
+  settings: { exam: "2026-12-17", sound: false, type: "A" }
+}</pre></div>
+  <div class="box" style="margin-top:20px"><h3>Quality control for AI-generated questions</h3><p style="margin:0">Claude must solve each question before writing it and return structured JSON with one correct answer and three trap options based on real mistakes. A second, cheap check call re-solves the question blind, and anything that doesn't match is dropped. Every question has a one-tap "report" that removes it and refunds any XP you lost. Mock exams prefer hand-checked questions.</p></div>
+</div></section>
+
+<section class="band" id="build"><div class="wrap">
+  <h2>Build plan</h2>
+  <p class="lede">The build has to cost as little of your study time as possible. The core loop ships tonight so Day 1 starts on the app, and later milestones land while you study.</p>
+  <div class="tl" id="tl" style="margin-top:22px"></div>
+  <div class="tw scroll" style="margin-top:24px"><table class="stack">
+    <thead><tr><th>Milestone</th><th>Scope</th><th>Done when</th></tr></thead>
+    <tbody>
+      <tr><td>M1 Design tile</td><td>This page: tokens, type, components, duck</td><td>You approve the look</td></tr>
+      <tr><td>M2 Core loop</td><td>App shell, XP bar, version levels, unit-test runner, combos, bugs, saving progress</td><td>You can run a 10-question test and see XP persist after a reload</td></tr>
+      <tr><td>M3 Quant + Analytical content</td><td>10 lessons and about 80 verified questions</td><td>Every answer checked by hand, every lesson has quick checks</td></tr>
+      <tr><td>M4 AI layer</td><td>Question generation with blind re-check, ask the duck, the report button</td><td>Generates 10 valid questions for any module</td></tr>
+      <tr><td>M5 Verbal content + quests + stickers</td><td>9 lessons and about 70 questions, daily quests, 16 stickers, streak</td><td>Quests reset each day, stickers fire correctly</td></tr>
+      <tr><td>M6 Deploy to prod</td><td>Full and canary mocks, palette, boss fight, postmortem charts</td><td>A full 100-question mock runs end to end and misses flow back as bugs</td></tr>
+      <tr><td>M7 Polish</td><td>Confetti, sounds, today's queue, mobile check, dark-mode pass</td><td>Works at 360px wide and in both themes</td></tr>
+    </tbody></table></div>
+</div></section>
+
+<section class="band alt" id="risks"><div class="wrap">
+  <h2>Risks and mitigations</h2>
+  <div class="g2" style="margin-top:18px">
+    <div class="box"><h3>A generated question has a wrong answer</h3><p style="margin:0">Claude solves before writing, a second blind re-check runs, there's a one-tap report with XP refund, and mocks prefer hand-checked questions.</p></div>
+    <div class="box"><h3>The game distracts from studying</h3><p style="margin:0">XP only comes from correct, timed answers. No cosmetics shop, no idle rewards. Each sprint is pure questions.</p></div>
+    <div class="box"><h3>Building eats study time</h3><p style="margin:0">The core loop ships tonight and content lands in priority order (Quant first). You study while later milestones ship.</p></div>
+    <div class="box"><h3>The real exam differs from the practice</h3><p style="margin:0">Mocks run at exact exam pace with no feedback. Section weights can be changed in settings once you confirm them from your admit card. Verbal content uses real GAT-style formats.</p></div>
+    <div class="box"><h3>Burnout over 3 long days</h3><p style="margin:0">25/5 sprints with a longer break every 4. Day 3 afternoon is review only, the app nudges you to stop after 10 pm, and you sleep before the exam.</p></div>
+    <div class="box"><h3>Losing progress</h3><p style="margin:0">Progress saves to your account after each answer, with a local mirror if the connection drops.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="decide"><div class="wrap">
+  <h2>Decisions needed before building</h2>
+  <div class="box" style="margin-top:14px"><ol class="q">
+    <li><b>Direction</b>: go with "Ship It" as shown here, or switch to the alternates (<i>Heist</i>: crack a vault lock by lock; <i>Space run</i>: hop planets on a galaxy map)?</li>
+    <li><b>Exam details</b>: is it Type A, and is the exam date 17 December? What is the section split on your admit card?</li>
+    <li><b>Source material</b>: do you have NTS sample papers or prep-book PDFs? I can turn them into verified questions, which match the real style better than generated ones.</li>
+    <li><b>Sound</b>: should it be on or off by default?</li>
+    <li><b>Scope check</b>: should M2–M4 ship tonight as the minimum Day 1 build, with the rest arriving during Day 1?</li>
+  </ol></div>
+</div></section>
+
+<script>
+{
+// Pixel duck: Y body, O beak/feet, K eye, W wing, plus mood overlays
+const BASE=['....YYYY....','...YYYYYY...','...YYKYYYOO.','...YYYYYYOOO','....YYYYOO..','.YY.YYYYY...','YYYYYYYYYYY.','YYYYYYYYYYYY','YYYYWYYYYYYY','.YYYYWWYYYY.','..YYYYYYYY..','....OO.OO...'];
+const C={Y:'#ffd23f',O:'#ff8a1f',K:'#14121f',W:'#f0b400',B:'#4cc3ff',R:'#ff5a3c',S:'#2f5bff',X:'#14121f'};
+const MOOD={idle:[],happy:[[2,5,'Y'],[1,5,'K'],[1,6,'K'],[1,4,'K']],sweat:[[1,2,'B'],[2,2,'B'],[3,1,'B']],dead:[[2,5,'R'],[1,4,'R'],[3,6,'R'],[1,6,'R'],[3,4,'R']],star:[[2,5,'S'],[1,5,'S'],[3,5,'S'],[2,4,'S'],[2,6,'S'],[0,1,'S'],[0,10,'S'],[1,11,'S']],cool:[[2,4,'X'],[2,5,'X'],[2,6,'X'],[2,7,'X'],[2,3,'X']]};
+for(const svg of document.querySelectorAll('svg.duck')){
+  const g=BASE.map(r=>r.split(''));for(const [r,c,v] of MOOD[svg.dataset.m]||[])g[r][c]=v;
+  svg.setAttribute('shape-rendering','crispEdges');
+  svg.innerHTML=g.flatMap((row,y)=>row.map((v,x)=>v==='.'?'':`<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${C[v]}"/>`)).join('');
+}
+// Levels
+const LV=[['0.1','Intern',0,'Read the docs, unit tests'],['0.2','Intern II',300,'Bug backlog'],['0.3','Junior',900,'Daily quests'],['0.4','Junior II',1800,'Integration tests'],['0.5','Mid',3000,'Canary deploy (50-Q mock)'],['0.6','Mid II',4500,'Hard difficulty unlocked everywhere'],['0.7','Senior',6500,'Deploy to prod (100-Q mock)'],['0.8','Staff',9000,'Gold duck skin'],['0.9','Principal',12500,'Release candidate badge'],['1.0','Exam-ready',16000,'Needs 16k XP and a mock ≥ 85. Ship it']];
+document.getElementById('lv').innerHTML=LV.map(l=>`<tr><td class="disp" style="font-size:16px">v${l[0]}</td><td>${l[1]}</td><td class="mono">${l[2].toLocaleString()}</td><td>${l[3]}</td></tr>`).join('');
+// Achievements
+const ACH=[['Zero-day','Perfect 10/10 unit-test run','--sun'],['Speedrunner','10 correct answers, each under 30s','--lime'],['Bug hunter','Squash 25 bugs','--lilac'],['On-call','Practise after 10 pm (once, then go to sleep)','--red'],['Hotfix','Squash a bug within 10 min of making it','--sun'],['Green CI','All Quant modules passing','--lime'],['Full stack','At least one green module in every section','--lilac'],['LTS','A module at 90%+ over 20 answers','--sun'],['Combo breaker','Reach a ×3 combo','--red'],['Refactor','Raise a module from failing to LTS','--lime'],['Canary','Finish the 50-Q canary deploy','--lilac'],['Ship it','Score 85+ on a full mock','--red'],['Uptime 99.9','3-day streak','--sun'],['Rubber duck','Ask the duck 10 questions','--lilac'],['No blanks','Finish a mock with every question answered','--lime'],['Principal','Reach v0.9','--sun']];
+document.getElementById('ach').innerHTML=ACH.map(a=>`<div class="box" style="padding:14px;display:flex;gap:12px;align-items:center"><span class="stk"><span style="background:var(${a[2]});font-size:11px;padding:8px 10px">${a[0]}</span></span><span style="font-size:14px">${a[1]}</span></div>`).join('');
+// Curriculum
+const CUR={'Quantitative':['--blue',[
+['Percentages & interest','Percent change is always measured against the original base.','Successive change: a + b + ab/100. SI = PRT/100, CI = P(1 + r)ⁿ.','"Up 20%, down 20%" looks like no change but is −4%.'],
+['Ratio & proportion','Split a total into parts and chain ratios through a shared term.','Make the shared term equal: A:B = 2:3 and B:C = 4:5 → 8:12:15.','Mixing up "ratio of parts" with "fraction of the total".'],
+['Algebra & equations','Linear and quadratic equations, identities, word problems turned into equations.','x² + 1/x² = (x + 1/x)² − 2. Roots: sum −b/a, product c/a. Plug the options back in.','Sign errors and losing a root when dividing by x.'],
+['Work, time & pipes','Rates add: work = rate × time.','Combined: 1/A + 1/B. A leak is a negative rate. Use the LCM of the days as total work.','Adding days instead of rates.'],
+['Speed, distance & trains','d = s × t, relative speed, trains and boats.','Average over equal distances: 2xy/(x + y). km/h → m/s: × 5/18.','Averaging the two speeds directly, or forgetting the train or platform length.'],
+['Geometry & mensuration','Angles, triangles, circles, areas and volumes, similarity.','Triples 3-4-5, 5-12-13, 8-15-17. Polygon angles (n − 2)·180°. Similar shapes: area scales with ratio².','Radius vs diameter, and mixing units.'],
+['Number properties','Divisibility, primes, LCM and HCF, remainders, exponents.','Remainder cycles (2³ ≡ 1 mod 7). LCM × HCF = a × b.','1 is not prime. 0 is even. Negative numbers in "integer" questions.'],
+['Statistics','Mean, median, mode and range.','Sum = mean × n, so a removed value = old sum − new sum.','Taking the median without sorting first.'],
+['Probability & counting','Permutations, combinations, basic probability.','Repeated letters: n!/(p!q!). Use the complement: 1 − P(none).','With vs without replacement. Whether order matters.'],
+['Data interpretation','Reading tables and charts: % change, ratios, totals.','Estimate before you calculate, and eliminate options outside the range.','Using the wrong base year for % change.']]],
+'Analytical':['--red',[
+['Arrangement & scheduling','Linear, circular and day-of-week puzzles with 4–6 constraints.','Grid it. Fix exact positions, then the ends, then adjacent pairs, then "not" rules. Enumerate the cases.','Confusing "could be true" with "must be true".'],
+['Critical reasoning','Weaken, strengthen, assumption and inference.','Find the conclusion first, then the gap between it and the evidence.','Options that are true but irrelevant (out of scope).'],
+['Series & coding','Number and letter series, coding and decoding.','Check differences, then ratios, then alternating series. Letter positions: E5 J10 O15 T20 Y25.','Two interleaved series hidden in one.'],
+['Logic & syllogisms','"All", "some" and "no" statements, conclusions that follow.','Draw the smallest possible Venn diagram and try to break the conclusion.','"Some A are B" does not mean "some A are not B".'],
+['Relations, direction & clocks','Family trees, compass paths, clock angles, calendars.','Clock: |30H − 5.5M|. Calendar odd days: 31 → 3, 30 → 2. Draw the direction path.','A left vs right turn when facing south.']]],
+'Verbal':['--lilac',[
+['Analogies','Spot the relationship between two words and match it.','Say the bridge sentence: "A ___ is used to ___". Know the common types: tool/use, degree, part/whole, antonym.','An option with the right relationship but in reversed order.'],
+['Antonyms & synonyms','High-frequency GAT vocabulary.','Roots and prefixes: bene/mal, -phile/-phobe, ante/post, eu/dys. Gauge whether a word is positive or negative.','A distractor from the same topic but with the wrong meaning.'],
+['Sentence completion','Fill in one or two blanks from context.','Signal words: despite, but or although means contrast. Because, and or moreover means continuation. Predict the word before reading the options.','A word that fits the grammar but has the wrong tone.'],
+['Grammar & usage','Subject-verb agreement, pronouns, parallelism, prepositions.','Each and every take a singular verb. With neither/nor, the verb agrees with the nearer subject. Cross out the phrase between subject and verb.','A plural noun sitting between the subject and the verb.'],
+['Reading comprehension','Main idea, inference, tone and detail questions.','Read the first and last lines, then the questions, then hunt for the line each answer comes from.','Options that are true in the real world but not stated in the passage.']]]};
+document.getElementById('cur').innerHTML=Object.entries(CUR).map(([s,[col,mods]])=>`<div class="sec"><i class="dot" style="background:var(${col});width:16px;height:16px"></i>${s} · ${mods.length} modules</div><div class="mods">${mods.map(m=>`<div class="m"><h3>${m[0]}</h3><p>${m[1]}</p><p><em>Shortcut:</em> ${m[2]}</p><p><em style="color:var(--red)">Trap:</em> ${m[3]}</p></div>`).join('')}</div>`).join('');
+// Schedule
+const D=[['Tonight','--sun',[['8:00 pm','Diagnostic: 30 mixed questions untimed, which sets your starting levels'],['8:45 pm','Read the docs: Percentages, then Ratio'],['9:30 pm','Unit tests for both, then stop. Sleep is study too']]],
+['Day 1 · Quant + Analytical','--lime',[['9:00','Read the docs: Algebra, Work & time, Speed & distance'],['10:30','Unit tests on all three, then squash bugs'],['12:00','Read the docs: Geometry, Number properties, Statistics'],['1:00','Break'],['2:00','Unit tests, aiming for 6 green Quant modules'],['3:30','Read the docs: Arrangement puzzles and Series & coding'],['4:30','Unit tests and puzzle sets'],['6:00','Probability, Data interpretation, Critical reasoning'],['8:00','Integration test across the Quant modules. Bug backlog to zero']]],
+['Day 2 · Verbal + integration','--lilac',[['9:00','Bug review from yesterday (spaced repetition)'],['9:30','Read the docs: all 5 Verbal modules, with unit tests after each'],['1:00','Break'],['2:00','Logic & Relations modules, then unit tests'],['3:30','Integration tests across all sections, Hard difficulty'],['5:30','Canary deploy: 50-question mock, timed'],['6:45','Postmortem, then drill the 3 worst modules'],['8:30','Bug backlog to zero']]],
+['Day 3 · Deploy','--red',[['9:00','Deploy to prod: full 100-question mock in 120 minutes'],['11:15','Postmortem, then targeted unit tests on the misses'],['1:00','Break'],['2:00','Second full mock, or a canary if you\'re tired'],['4:30','Review only: cheat sheet, LTS warm-ups, no new topics'],['7:00','Light bug sweep, then stop'],['10:30','Sleep. v1.0 ships in the morning']]]];
+document.getElementById('days').innerHTML=D.map(([t,c,s])=>`<div class="day"><h3 style="background:var(${c})">${t}</h3>${s.map(x=>`<div class="slot"><span>${x[0]}</span><div>${x[1]}</div></div>`).join('')}</div>`).join('');
+// Build timeline (hours from now, tonight)
+const T=[['M1 Design tile','done','--lilac',0,8],['M2 Core loop','tonight','--blue',8,30],['M3 Quant + Analytical content','tonight','--lime',30,55],['M4 AI layer','tonight','--sun',55,70],['M5 Verbal, quests, stickers','Day 1 morning','--lilac',70,85],['M6 Deploy to prod','Day 1 afternoon','--red',85,95],['M7 Polish','Day 1 evening','--sun',95,100]];
+document.getElementById('tl').innerHTML=T.map(t=>`<div class="tlr"><span><b>${t[0]}</b></span><div class="tlb"><i style="left:${t[3]}%;width:${t[4]-t[3]}%;background:var(${t[2]})">${t[1]}</i></div></div>`).join('');
+// Demo question
+const demo=document.getElementById('demo');
+demo.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;
+  demo.querySelectorAll('.opt').forEach(o=>o.classList.remove('ok','no'));
+  const ok=b.dataset.ok==='1';b.classList.add(ok?'ok':'no');
+  const f=document.createElement('span');f.className='float';f.textContent=ok?'+25 XP':'bug +1';if(!ok)f.style.color='var(--red)';b.append(f);setTimeout(()=>f.remove(),950)});
+// Copy
+document.getElementById('cp').addEventListener('click',async e=>{try{await navigator.clipboard.writeText(document.getElementById('state').textContent);e.target.textContent='Copied'}catch(_){e.target.textContent='Copy failed'}});
+}
+</script>
+</body>
+</html>
