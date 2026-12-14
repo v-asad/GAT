@@ -1,0 +1,81 @@
+/* Ship It design tokens. Every colour, font, outline and shadow comes from here. */
+:root {
+  color-scheme: light dark;
+
+  /* Palette */
+  --c-blue: #2f5bff;
+  --c-blue-deep: #1d43d8;
+  --c-sun: #ffd23f;
+  --c-lime: #b6f04a;
+  --c-tomato: #ff5a3c;
+  --c-lilac: #c8b6ff;
+  --c-orange: #ff8a1f;
+  --c-sky: #4cc3ff;
+  --c-ink: #14121f;
+  --c-paper: #fffdf7;
+  --c-night: #15131f;
+
+  /* Semantic roles */
+  --bg: light-dark(var(--c-paper), var(--c-night));
+  --surface: light-dark(#ffffff, #211e30);
+  --zone: light-dark(#eef1ff, #1c1a2b);
+  --dots: light-dark(#e6e2d6, #262338);
+  --text: light-dark(var(--c-ink), #f4f1ff);
+  --text-mute: light-dark(#5b5870, #aaa6c2);
+  --line: light-dark(var(--c-ink), #05040a);
+  --on-accent: var(--c-ink);
+  --primary: var(--c-blue);
+  --xp: var(--c-sun);
+  --pass: var(--c-lime);
+  --fail: var(--c-tomato);
+  --learn: var(--c-lilac);
+  --review: var(--c-sky);
+
+  /* Type */
+  --font-pixel: 'Pixelify Sans', 'Courier New', monospace;
+  --font-body: 'Inter Variable', Inter, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --fs-xs: 13px;
+  --fs-sm: 14px;
+  --fs-md: 16px;
+  --fs-lg: 20px;
+  --fs-xl: clamp(24px, 3vw, 30px);
+  --fs-2xl: clamp(32px, 5vw, 48px);
+
+  /* Shape */
+  --bw: 3px;
+  --bw-sm: 2px;
+  --radius: 0px; /* pixel art: square corners */
+  --shadow-sm: 2px 2px 0 var(--line);
+  --shadow: 4px 4px 0 var(--line);
+  --shadow-lg: 6px 6px 0 var(--line);
+
+  /* Space */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+  --gutter: max(16px, 4vw);
+  --tap: 44px;
+
+  /* Motion */
+  --ease-step: steps(4);
+  --dur-fast: 120ms;
+  --dur: 220ms;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur: 0ms;
+  }
+}

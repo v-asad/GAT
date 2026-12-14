@@ -1,0 +1,87 @@
+import { useEffect } from 'react'
+import { Shell, type LevelInfo } from './app/Shell'
+import { useRoute } from './app/router'
+import { NotFound } from './screens/NotFound'
+import { Placeholder } from './screens/Placeholder'
+import { store, useStore } from './core/store'
+import { applyTheme } from './lib/theme'
+import { ToastProvider, useToast } from './ui'
+
+// Level thresholds arrive with the XP engine (v0.4.0); XP already persists.
+const level = (xp: number): LevelInfo => ({
+  version: '0.1',
+  title: 'Intern',
+  xp,
+  base: 0,
+  next: 300,
+})
+
+const SCREENS = {
+  home: {
+    title: 'Ship your brain to prod',
+    body: 'Learn each module, prove it with unit tests, then take on the mock exam boss fight.',
+    release: 'v0.8.0',
+    mood: 'cool',
+  },
+  learn: {
+    title: 'Read the docs',
+    body: 'Short lessons for every module: concept, worked example, shortcut and the trap.',
+    release: 'v0.2.0',
+    mood: 'idle',
+  },
+  test: {
+    title: 'Unit tests',
+    body: '10-question runs for each module. Score 80% to turn the build green.',
+    release: 'v0.3.0',
+    mood: 'happy',
+  },
+  deploy: {
+    title: 'Deploy to prod',
+    body: 'The full mock exam: 100 questions in 120 minutes against The Proctor.',
+    release: 'v0.6.0',
+    mood: 'sweat',
+  },
+  bugs: {
+    title: 'Bug backlog',
+    body: 'Every mistake becomes a bug. Squash them for bounty XP.',
+    release: 'v0.5.0',
+    mood: 'dead',
+  },
+  stickers: {
+    title: 'Sticker board',
+    body: 'Achievements you collect on your laptop lid.',
+    release: 'v0.7.0',
+    mood: 'star',
+  },
+  settings: {
+    title: 'Settings',
+    body: 'Exam date, theme, sound and your data.',
+    release: 'v0.8.0',
+    mood: 'idle',
+  },
+} as const
+
+function Root() {
+  const route = useRoute()
+  const xp = useStore((s) => s.xp)
+  const theme = useStore((s) => s.settings.theme)
+  const toast = useToast()
+  useEffect(() => applyTheme(theme), [theme])
+  useEffect(() => {
+    if (store.recovered)
+      toast({ text: 'Saved data was unreadable, so it was backed up and reset.', ms: 6000 })
+  }, [toast])
+  return (
+    <Shell route={route} level={level(xp)}>
+      {route.name === 'not-found' ? <NotFound /> : <Placeholder {...SCREENS[route.name]} />}
+    </Shell>
+  )
+}
+
+export default function App() {
+  return (
+    <ToastProvider>
+      <Root />
+    </ToastProvider>
+  )
+}
