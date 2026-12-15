@@ -11,11 +11,20 @@ export interface Settings {
   gatType: 'A' | 'B' | 'C'
 }
 
+export interface LessonProgress {
+  /** Index of the card the learner is on, for resume. */
+  card: number
+  done: boolean
+  doneAt?: string
+}
+
 export interface AppState {
   schema: number
   createdAt: string
   settings: Settings
   xp: number
+  /** Lesson progress by module id. */
+  lessons: Record<string, LessonProgress>
 }
 
 export function defaultState(now: Date = new Date()): AppState {
@@ -24,6 +33,7 @@ export function defaultState(now: Date = new Date()): AppState {
     createdAt: now.toISOString(),
     settings: { theme: 'system', sound: false, examDate: null, gatType: 'A' },
     xp: 0,
+    lessons: {},
   }
 }
 
