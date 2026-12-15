@@ -127,3 +127,64 @@
   justify-content: flex-end;
   margin-top: var(--s4);
 }
+.summary {
+  display: grid;
+  gap: var(--s4);
+  max-width: 820px;
+}
+.summary__hero {
+  display: flex;
+  align-items: center;
+  gap: var(--s4);
+  border-left: 12px solid var(--fail);
+}
+.summary__hero[data-green='true'] {
+  border-left-color: var(--pass);
+}
+.summary__hero h1 {
+  margin: 0;
+  font: 700 var(--fs-2xl) / 1.05 var(--font-pixel);
+}
+.summary__score {
+  margin: var(--s2) 0 0;
+  font: 700 var(--fs-md) var(--font-mono);
+}
+.term {
+  margin: 0;
+  padding: var(--s4);
+  overflow-x: auto;
+  background: var(--c-night);
+  color: #e9e6ff;
+  border: var(--bw) solid var(--line);
+  box-shadow: var(--shadow);
+  font: 13.5px / 1.7 var(--font-mono);
+}
+.term__ok {
+  color: var(--c-lime);
+}
+.term__bad {
+  color: #ff8a73;
+}
+.term__dim {
+  color: #8d88a8;
+}
+.summary__h {
+  margin: var(--s3) 0;
+  font: 700 var(--fs-xl) var(--font-pixel);
+}
+.misses {
+  display: grid;
+  gap: var(--s3);
+}
+.miss p {
+  margin: 0 0 var(--s2);
+}
+.miss__q {
+  font-weight: 700;
+}
+.miss__why {
+  color: var(--text-mute);
+}
+.row--start {
+  justify-content: flex-start;
+}

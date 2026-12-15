@@ -1,3 +1,4 @@
+import { MODULES } from '../content'
 import type { Module } from '../content/types'
 import type { AppState } from './state'
 
@@ -85,3 +86,13 @@ export function lessonProgress(s: AppState, m: Module): number {
 
 /** Unit tests for a module unlock once its lesson is complete. */
 export const testsUnlocked = lessonDone
+
+/** The next module worth testing: unlocked but not green, else the next lesson to read. */
+export function nextModule(s: AppState, after: string): { id: string; test: boolean } | null {
+  const start = MODULES.findIndex((m) => m.id === after)
+  const order = [...MODULES.slice(start + 1), ...MODULES.slice(0, start)]
+  const t = order.find((m) => testsUnlocked(s, m.id) && !isGreen(moduleStatus(s, m.id)))
+  if (t) return { id: t.id, test: true }
+  const l = order.find((m) => !testsUnlocked(s, m.id))
+  return l ? { id: l.id, test: false } : null
+}

@@ -1,16 +1,23 @@
 import { useState } from 'react'
-import { navigate } from '../../app/router'
+import { href, navigate } from '../../app/router'
 import { moduleById, unitPool } from '../../content'
+import { nextModule } from '../../core/progress'
 import { recordAnswer, recordRun } from '../../core/answers'
 import { store } from '../../core/store'
 import { startRun, runResult, type Run } from '../../quiz/engine'
 import { RunScreen } from '../../quiz/RunScreen'
-import { Button, Card } from '../../ui'
+import { RunSummary } from '../../quiz/RunSummary'
+import { Button } from '../../ui'
 
-export const RUN_SIZE = 10
+const RUN_SIZE = 10
 
 /** A 10-question unit-test run for one module. */
 export function UnitTest({ id }: { id: string }) {
+  const [attempt, setAttempt] = useState(0)
+  return <UnitTestRun key={attempt} id={id} onRetry={() => setAttempt((a) => a + 1)} />
+}
+
+function UnitTestRun({ id, onRetry }: { id: string; onRetry: () => void }) {
   const m = moduleById(id)!
   const [run] = useState(() => {
     const r = startRun('unit', unitPool(id), { module: id })
@@ -19,16 +26,28 @@ export function UnitTest({ id }: { id: string }) {
   const [finished, setFinished] = useState<Run | null>(null)
 
   if (finished) {
-    const r = runResult(finished)
+    const nx = nextModule(store.get(), id)
     return (
-      <Card tone="lg" className="placeholder">
-        <h1>
-          {r.right} / {r.total} passed
-        </h1>
-        <div className="row">
-          <Button onClick={() => navigate('test')}>Back to tests</Button>
-        </div>
-      </Card>
+      <RunSummary
+        run={finished}
+        title={m.title}
+        actions={
+          <>
+            <Button onClick={onRetry}>Retry</Button>
+            {nx && (
+              <a
+                className="btn btn--secondary"
+                href={nx.test ? href('test', nx.id) : href('learn', nx.id)}
+              >
+                {nx.test ? 'Next module' : 'Read next lesson'}: {moduleById(nx.id)?.title}
+              </a>
+            )}
+            <a className="btn btn--secondary" href={href('test')}>
+              All tests
+            </a>
+          </>
+        }
+      />
     )
   }
   return (
