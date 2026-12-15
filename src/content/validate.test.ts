@@ -73,3 +73,19 @@ describe('Quant bank', () => {
     }
   })
 })
+
+describe('Analytical content', () => {
+  it('has 5 lessons and 40+ questions including puzzle sets', () => {
+    const mods = MODULES.filter((m) => m.section === 'analytical')
+    expect(mods.map((m) => m.id)).toEqual([
+      'arrangement',
+      'critical',
+      'series',
+      'logic',
+      'direction',
+    ])
+    const qs = BANK.filter((q) => mods.some((m) => m.id === q.module))
+    expect(qs.length).toBeGreaterThanOrEqual(40)
+    expect(qs.filter((q) => q.passage).length).toBeGreaterThanOrEqual(6)
+  })
+})
