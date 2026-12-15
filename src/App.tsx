@@ -4,6 +4,7 @@ import { useRoute } from './app/router'
 import { NotFound } from './screens/NotFound'
 import { Placeholder } from './screens/Placeholder'
 import { ModuleMap } from './screens/learn/ModuleMap'
+import { Lesson } from './screens/learn/Lesson'
 import { store, useStore } from './core/store'
 import { applyTheme } from './lib/theme'
 import { ToastProvider, useToast } from './ui'
@@ -77,7 +78,11 @@ function Root() {
       {route.name === 'not-found' ? (
         <NotFound />
       ) : route.name === 'learn' ? (
-        <ModuleMap />
+        route.params[0] ? (
+          <Lesson key={route.params[0]} id={route.params[0]} />
+        ) : (
+          <ModuleMap />
+        )
       ) : (
         <Placeholder {...SCREENS[route.name]} />
       )}
