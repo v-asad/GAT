@@ -24,7 +24,7 @@ describe('exam UI', () => {
     fireEvent.click(screen.getByRole('button', { name: /submit now/i }))
     expect(store.get().mock).toBeNull()
     expect(store.get().mocks).toHaveLength(1)
-    expect(screen.getByRole('heading', { name: /score/i })).toBeInTheDocument()
+    expect(screen.getByRole('progressbar', { name: /proctor's hp/i })).toBeInTheDocument()
   })
   it('survives a reload and auto-submits at zero', () => {
     vi.useFakeTimers({ toFake: ['Date', 'setInterval', 'clearInterval'] })

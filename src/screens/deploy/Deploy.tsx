@@ -4,6 +4,9 @@ import { store, useStore } from '../../core/store'
 import { Duck } from '../../pixel/Duck'
 import { Button, Card } from '../../ui'
 import { Exam } from './Exam'
+import { BossFight } from './BossFight'
+import { Proctor } from '../../pixel/Proctor'
+import { RELEASE_GATE_SCORE } from '../../core/levels'
 import './deploy.css'
 
 /** Deploy to prod: start a mock, take it, then see the result. */
@@ -21,11 +24,20 @@ export function Deploy() {
         <h1>Deploy to prod</h1>
         <p>Exam conditions: one timer, no feedback until you submit, flag and jump freely.</p>
       </header>
-      {last && (
-        <Card tone="lg" className="deploy__last">
-          <h2>
-            Score {last.score}% · {last.right}/{last.total}
-          </h2>
+      {last ? (
+        <div className="deploy__last">
+          <BossFight result={last} />
+        </div>
+      ) : (
+        <Card tone="lg" className="deploy__boss">
+          <Proctor size={112} />
+          <div>
+            <h2>Boss: The Proctor</h2>
+            <p>
+              Every correct answer is a hit. Score {RELEASE_GATE_SCORE}% on a full deploy to defeat
+              him and unlock v1.0.
+            </p>
+          </div>
         </Card>
       )}
       <div className="deploy__options">
