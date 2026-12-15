@@ -44,3 +44,20 @@ describe('content validation', () => {
     expect(validateContent(MODULES, BANK)).toEqual([])
   })
 })
+
+describe('shipped modules', () => {
+  it('has the 10 Quant modules', () => {
+    expect(MODULES.filter((m) => m.section === 'quant').map((m) => m.id)).toEqual([
+      'percent',
+      'ratio',
+      'algebra',
+      'work',
+      'speed',
+      'geometry',
+      'numbers',
+      'stats',
+      'probability',
+      'data',
+    ])
+  })
+})
