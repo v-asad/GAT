@@ -7,6 +7,8 @@ import { LevelUp } from './fx/LevelUp'
 import { XpFloats } from './fx/XpFloats'
 import { DuckBuddy } from './fx/DuckBuddy'
 import { QuestToaster } from './screens/home/QuestPanel'
+import { StickerWatcher } from './screens/stickers/StickerWatcher'
+import { Stickers } from './screens/stickers/Stickers'
 import { useRoute } from './app/router'
 import { NotFound } from './screens/NotFound'
 import { Placeholder } from './screens/Placeholder'
@@ -101,6 +103,8 @@ function Root() {
         ) : (
           <TestHub />
         )
+      ) : route.name === 'stickers' ? (
+        <Stickers />
       ) : route.name === 'deploy' ? (
         <Deploy />
       ) : route.name === 'bugs' ? (
@@ -124,6 +128,7 @@ export default function App() {
       <LevelUp />
       <DuckBuddy />
       <QuestToaster />
+      <StickerWatcher />
     </ToastProvider>
   )
 }
