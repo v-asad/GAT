@@ -1,4 +1,6 @@
 import { questionById } from '../content'
+import { recordAnswer } from './answers'
+import { bugAnswer } from './bugs'
 import { scoreMock, type MockResult } from './mock'
 import { addXp } from './rewards'
 import type { AppState } from './state'
@@ -27,5 +29,23 @@ export function finishMock(
     mocks: [...s.mocks, result].slice(-30),
     bestMock: result.kind === 'full' ? Math.max(s.bestMock, result.score) : s.bestMock,
   }
-  return { state: addXp(next, xp), result }
+  return { state: addXp(feedBack(next, result, now), xp), result }
+}
+
+/**
+ * Mock answers count toward stats. Every miss (blank included) files a bug and knocks its
+ * module down to flaky until the next unit-test run.
+ */
+export function feedBack(s: AppState, r: MockResult, now = Date.now()): AppState {
+  let out = s
+  for (const it of r.items) {
+    const q = questionById(it.qid) ?? s.aiBank.find((x) => x.id === it.qid)
+    if (!q) continue
+    out = recordAnswer(out, q, it.correct, now)
+    if (!it.correct) {
+      out = bugAnswer(out, q, false, false, now).state
+      out = { ...out, flakyAt: { ...out.flakyAt, [q.module]: now } }
+    }
+  }
+  return out
 }

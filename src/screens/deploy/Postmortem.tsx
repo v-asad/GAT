@@ -113,9 +113,7 @@ export function Postmortem({ result: r }: { result: MockResult }) {
                   <span className="chip chip--fail">
                     you: {x.picked === null ? 'blank' : q.options[x.picked]}
                   </span>{' '}
-                  <span className="chip chip--pass">
-                    answer: {q.options[q.answer]}
-                  </span>
+                  <span className="chip chip--pass">answer: {q.options[q.answer]}</span>
                 </p>
                 <p className="miss__why">{q.explain}</p>
               </div>

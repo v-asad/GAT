@@ -10,6 +10,7 @@ describe('exam UI', () => {
     expect(fmtClock(65_000)).toBe('1:05')
   })
   it('answers, flags, jumps via the palette and warns about blanks before submitting', () => {
+    store.set((s) => ({ ...s, forceDeploy: true }))
     render(<Deploy />)
     fireEvent.click(screen.getByRole('button', { name: /start canary/i }))
     expect(screen.getByText('Q1 / 50')).toBeInTheDocument()
@@ -29,6 +30,7 @@ describe('exam UI', () => {
   it('survives a reload and auto-submits at zero', () => {
     vi.useFakeTimers({ toFake: ['Date', 'setInterval', 'clearInterval'] })
     try {
+      store.set((s) => ({ ...s, forceDeploy: true }))
       render(<Deploy />)
       fireEvent.click(screen.getByRole('button', { name: /start canary/i }))
       const saved = JSON.parse(localStorage.getItem('gat.state')!)
