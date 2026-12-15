@@ -3,6 +3,7 @@ import { recordAnswer } from './answers'
 import { bugAnswer, type BugEvent } from './bugs'
 import { touchSession } from './leitner'
 import { climb } from './picker'
+import { questEvent } from './quests'
 import { isGreen, moduleStatus } from './progress'
 import type { AppState } from './state'
 import { XP, xpFor } from './xp'
@@ -32,13 +33,17 @@ export function answerReward(
   const recorded = addXp(recordAnswer(s, q, correct, now), xp)
   const { state: bugged, event } = bugAnswer(recorded, q, correct, hinted, now)
   const bounty = event.bounty ? xpFor({ type: 'bug' }) : 0
+  let out: AppState = {
+    ...addXp(bugged, bounty),
+    combo,
+    bestCombo: Math.max(s.bestCombo, combo),
+    ladder: { ...bugged.ladder, [q.module]: climb(bugged.ladder[q.module], correct) },
+  }
+  const day = new Date(now)
+  out = questEvent(out, { type: 'answer', module: q.module, correct, ms, combo }, day)
+  if (event.squashed) out = questEvent(out, { type: 'squash' }, day)
   return {
-    state: {
-      ...addXp(bugged, bounty),
-      combo,
-      bestCombo: Math.max(s.bestCombo, combo),
-      ladder: { ...bugged.ladder, [q.module]: climb(bugged.ladder[q.module], correct) },
-    },
+    state: out,
     gain: {
       xp: xp + bounty,
       bug: event,
@@ -64,5 +69,6 @@ export function statusReward(before: AppState, after: AppState, moduleId: string
 /** Pays a one-off reward and remembers it so it is never paid twice. */
 export function payOnce(s: AppState, key: string, xp: number): AppState {
   if (s.paid[key]) return s
-  return { ...addXp(s, xp), paid: { ...s.paid, [key]: Date.now() } }
+  const paid = { ...addXp(s, xp), paid: { ...s.paid, [key]: Date.now() } }
+  return key.startsWith('green:') ? questEvent(paid, { type: 'green' }) : paid
 }
