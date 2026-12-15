@@ -1,6 +1,8 @@
 import { useEffect } from 'react'
 import { Shell } from './app/Shell'
 import { levelFor } from './core/levels'
+import { LevelUp } from './fx/LevelUp'
+import { XpFloats } from './fx/XpFloats'
 import { useRoute } from './app/router'
 import { NotFound } from './screens/NotFound'
 import { Placeholder } from './screens/Placeholder'
@@ -98,6 +100,8 @@ export default function App() {
   return (
     <ToastProvider>
       <Root />
+      <XpFloats />
+      <LevelUp />
     </ToastProvider>
   )
 }
