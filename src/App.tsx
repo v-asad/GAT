@@ -15,6 +15,7 @@ import { UnitTest } from './screens/test/UnitTest'
 import { Integration } from './screens/test/Integration'
 import { Bugs } from './screens/bugs/Bugs'
 import { Squash } from './screens/bugs/Squash'
+import { Deploy } from './screens/deploy/Deploy'
 import { store, useStore } from './core/store'
 import { applyTheme } from './lib/theme'
 import { ToastProvider, useToast } from './ui'
@@ -96,6 +97,8 @@ function Root() {
         ) : (
           <TestHub />
         )
+      ) : route.name === 'deploy' ? (
+        <Deploy />
       ) : route.name === 'bugs' ? (
         route.params[0] === 'squash' ? (
           <Squash />
