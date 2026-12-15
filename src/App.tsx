@@ -4,6 +4,7 @@ import { levelFor } from './core/levels'
 import { touchSession } from './core/leitner'
 import { LevelUp } from './fx/LevelUp'
 import { XpFloats } from './fx/XpFloats'
+import { DuckBuddy } from './fx/DuckBuddy'
 import { useRoute } from './app/router'
 import { NotFound } from './screens/NotFound'
 import { Placeholder } from './screens/Placeholder'
@@ -118,6 +119,7 @@ export default function App() {
       <Root />
       <XpFloats />
       <LevelUp />
+      <DuckBuddy />
     </ToastProvider>
   )
 }
