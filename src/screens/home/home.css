@@ -141,13 +141,98 @@
   padding-left: 1.2em;
   line-height: 1.7;
 }
-.home__plan h2 {
+.home {
+  display: grid;
+  gap: var(--s5);
+}
+.hero {
   display: flex;
-  align-items: baseline;
-  gap: var(--s3);
-  margin: var(--s5) 0 var(--s3);
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s4);
+  background:
+    linear-gradient(transparent 0 0), color-mix(in srgb, var(--primary) 8%, var(--surface));
+}
+.hero__text {
+  flex: 1;
+  min-width: 220px;
+}
+.hero__text h1 {
+  margin: 0;
+  font: 700 var(--fs-2xl) / 1.05 var(--font-pixel);
+}
+.hero__kicker {
+  margin: 0 0 4px;
+  font: 700 var(--fs-xs) var(--font-mono);
+  color: var(--text-mute);
+}
+.hero__cd {
+  margin: var(--s2) 0 0;
+  font: 600 var(--fs-md) var(--font-mono);
+}
+.hero__cd b {
+  font: 700 26px var(--font-pixel);
+  color: var(--primary);
+}
+.hero__go {
+  white-space: normal;
+  text-align: left;
+}
+.hero__clear {
+  margin: 0;
+  font-weight: 700;
+}
+.queue h2 {
+  margin: 0 0 var(--s3);
   font: 700 var(--fs-xl) var(--font-pixel);
 }
-.home__plan h2 a {
+.queue ol {
+  display: grid;
+  gap: var(--s2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: q;
+}
+.queue li a {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: var(--s3);
+  padding: var(--s3);
+  border: var(--bw) solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+  box-shadow: var(--shadow-sm);
+  counter-increment: q;
+}
+.queue li a::before {
+  content: counter(q);
+  grid-row: span 2;
+  align-self: center;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border: var(--bw-sm) solid var(--line);
+  background: var(--xp);
+  color: var(--on-accent);
+  font: 700 var(--fs-sm) var(--font-pixel);
+}
+.queue li:first-child a {
+  border-left-width: 10px;
+  border-left-color: var(--xp);
+}
+.queue li a span {
+  font: 600 var(--fs-xs) var(--font-mono);
+  color: var(--text-mute);
+}
+.queue li a:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: var(--shadow);
+}
+.queue__plan {
+  display: inline-block;
+  margin-top: var(--s3);
   font: 600 var(--fs-sm) var(--font-mono);
 }
