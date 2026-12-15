@@ -3,6 +3,7 @@ import { Shell, type LevelInfo } from './app/Shell'
 import { useRoute } from './app/router'
 import { NotFound } from './screens/NotFound'
 import { Placeholder } from './screens/Placeholder'
+import { ModuleMap } from './screens/learn/ModuleMap'
 import { store, useStore } from './core/store'
 import { applyTheme } from './lib/theme'
 import { ToastProvider, useToast } from './ui'
@@ -73,7 +74,13 @@ function Root() {
   }, [toast])
   return (
     <Shell route={route} level={level(xp)}>
-      {route.name === 'not-found' ? <NotFound /> : <Placeholder {...SCREENS[route.name]} />}
+      {route.name === 'not-found' ? (
+        <NotFound />
+      ) : route.name === 'learn' ? (
+        <ModuleMap />
+      ) : (
+        <Placeholder {...SCREENS[route.name]} />
+      )}
     </Shell>
   )
 }
