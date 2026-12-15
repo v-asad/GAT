@@ -1,0 +1,110 @@
+import { useCallback, useEffect, useState, type ReactNode } from 'react'
+import { questionById } from '../content'
+import type { Question } from '../content/types'
+import { Button, Chip, Modal, ProgressBar } from '../ui'
+import { advance, answerCurrent, isOver, type Run } from './engine'
+import { QuestionView } from './QuestionView'
+
+const DIFF = { 1: 'easy', 2: 'medium', 3: 'hard' } as const
+
+interface Props {
+  title: string
+  initial: Run
+  /** Called once per answer, after it is recorded in the run. */
+  onAnswer?: (q: Question, correct: boolean, ms: number) => void
+  onFinish: (run: Run) => void
+  onQuit: (run: Run) => void
+  /** Extra header content, e.g. the combo meter. */
+  aside?: ReactNode
+  /** Extra content under the explanation, e.g. XP earned. */
+  below?: ReactNode
+}
+
+/** Plays a run one question at a time with instant feedback. Keys: A–D or 1–4, Enter for next. */
+export function RunScreen({ title, initial, onAnswer, onFinish, onQuit, aside, below }: Props) {
+  const [run, setRun] = useState(initial)
+  const [quitting, setQuitting] = useState(false)
+  const item = run.items[run.i]
+  const q = item ? questionById(item.qid) : undefined
+  const answered = item?.picked != null
+
+  const next = useCallback(() => {
+    const r = advance(run)
+    setRun(r)
+    if (isOver(r)) onFinish(r)
+  }, [run, onFinish])
+
+  useEffect(() => {
+    if (!answered || quitting) return
+    const on = (e: KeyboardEvent) => {
+      if (e.key === 'Enter') {
+        e.preventDefault()
+        next()
+      }
+    }
+    window.addEventListener('keydown', on)
+    return () => window.removeEventListener('keydown', on)
+  }, [answered, next, quitting])
+
+  const pick = useCallback(
+    (p: number) => {
+      if (!q || answered) return
+      const r = answerCurrent(run, q, p)
+      setRun(r)
+      const it = r.items[r.i]
+      onAnswer?.(q, !!it.correct, it.ms ?? 0)
+    },
+    [q, answered, run, onAnswer],
+  )
+
+  if (!item || !q) return null
+  const done = run.items.filter((x) => x.picked !== null).length
+  return (
+    <div className="run">
+      <header className="run__head">
+        <div className="run__title">
+          <h1>{title}</h1>
+          <Chip>{DIFF[q.diff]}</Chip>
+          {aside}
+        </div>
+        <ProgressBar
+          value={done}
+          max={run.items.length}
+          label="Run progress"
+          text={`${run.i + 1} / ${run.items.length}`}
+          color="var(--review)"
+        />
+      </header>
+      <QuestionView
+        key={item.qid}
+        question={q}
+        order={item.order}
+        picked={item.picked === -1 ? null : item.picked}
+        onPick={pick}
+        keys={!quitting}
+      />
+      {answered && below}
+      <footer className="run__foot">
+        <Button variant="secondary" size="sm" onClick={() => setQuitting(true)}>
+          Quit run
+        </Button>
+        {answered && (
+          <Button onClick={next} autoFocus>
+            {run.i + 1 === run.items.length ? 'See results' : 'Next'} <kbd>⏎</kbd>
+          </Button>
+        )}
+      </footer>
+      <Modal open={quitting} title="Quit this run?" onClose={() => setQuitting(false)}>
+        <p>Answers so far still count toward your stats. The run itself will not be scored.</p>
+        <div className="row">
+          <Button variant="secondary" onClick={() => setQuitting(false)}>
+            Keep going
+          </Button>
+          <Button variant="danger" onClick={() => onQuit(run)}>
+            Quit
+          </Button>
+        </div>
+      </Modal>
+    </div>
+  )
+}

@@ -92,3 +92,38 @@
 .qv__explain[data-correct='true'] {
   border-left-color: var(--pass);
 }
+.run {
+  display: grid;
+  gap: var(--s4);
+  max-width: 760px;
+}
+.run__head {
+  display: grid;
+  gap: var(--s3);
+}
+.run__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s3);
+}
+.run__title h1 {
+  margin: 0;
+  font: 700 var(--fs-xl) var(--font-pixel);
+}
+.run__foot {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s3);
+}
+.run__foot kbd {
+  font: 600 12px var(--font-mono);
+  opacity: 0.8;
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s3);
+  justify-content: flex-end;
+  margin-top: var(--s4);
+}
