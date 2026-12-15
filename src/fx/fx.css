@@ -1,0 +1,67 @@
+.fx-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+}
+.xp-float {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  padding: 2px 8px;
+  background: var(--xp);
+  color: var(--on-accent);
+  border: var(--bw-sm) solid var(--line);
+  box-shadow: var(--shadow-sm);
+  font: 700 20px var(--font-pixel);
+  animation: xp-rise 1s steps(8) forwards;
+}
+@keyframes xp-rise {
+  to {
+    transform: translate(-50%, -260%);
+    opacity: 0;
+  }
+}
+.confetti {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.confetti i {
+  position: absolute;
+  top: -12px;
+  border: 1px solid var(--line);
+  animation-name: confetti-fall;
+  animation-timing-function: steps(10);
+  animation-fill-mode: forwards;
+}
+@keyframes confetti-fall {
+  to {
+    transform: translate(var(--dx), 340px) rotate(270deg);
+    opacity: 0;
+  }
+}
+.levelup {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: var(--s2);
+  text-align: center;
+  min-height: 280px;
+}
+.levelup p {
+  margin: 0;
+}
+.levelup__v {
+  font: 700 56px / 1 var(--font-pixel);
+  color: var(--primary);
+  text-shadow: 3px 3px 0 var(--line);
+}
+.levelup__t {
+  font: 700 var(--fs-lg) var(--font-mono);
+}
+@media (prefers-reduced-motion: reduce) {
+  .xp-float {
+    display: none;
+  }
+}

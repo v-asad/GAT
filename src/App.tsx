@@ -1,5 +1,8 @@
 import { useEffect } from 'react'
-import { Shell, type LevelInfo } from './app/Shell'
+import { Shell } from './app/Shell'
+import { levelFor } from './core/levels'
+import { LevelUp } from './fx/LevelUp'
+import { XpFloats } from './fx/XpFloats'
 import { useRoute } from './app/router'
 import { NotFound } from './screens/NotFound'
 import { Placeholder } from './screens/Placeholder'
@@ -11,15 +14,6 @@ import { UnitTest } from './screens/test/UnitTest'
 import { store, useStore } from './core/store'
 import { applyTheme } from './lib/theme'
 import { ToastProvider, useToast } from './ui'
-
-// Level thresholds arrive with the XP engine (v0.4.0); XP already persists.
-const level = (xp: number): LevelInfo => ({
-  version: '0.1',
-  title: 'Intern',
-  xp,
-  base: 0,
-  next: 300,
-})
 
 const SCREENS = {
   home: {
@@ -69,6 +63,7 @@ const SCREENS = {
 function Root() {
   const route = useRoute()
   const xp = useStore((s) => s.xp)
+  const bestMock = useStore((s) => s.bestMock)
   const theme = useStore((s) => s.settings.theme)
   const toast = useToast()
   useEffect(() => applyTheme(theme), [theme])
@@ -77,7 +72,7 @@ function Root() {
       toast({ text: 'Saved data was unreadable, so it was backed up and reset.', ms: 6000 })
   }, [toast])
   return (
-    <Shell route={route} level={level(xp)}>
+    <Shell route={route} level={levelFor(xp, bestMock)}>
       {route.name === 'not-found' ? (
         <NotFound />
       ) : route.name === 'learn' ? (
@@ -105,6 +100,8 @@ export default function App() {
   return (
     <ToastProvider>
       <Root />
+      <XpFloats />
+      <LevelUp />
     </ToastProvider>
   )
 }

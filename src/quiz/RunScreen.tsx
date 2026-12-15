@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState, type ReactNode } from 'react'
 import { questionById } from '../content'
 import type { Question } from '../content/types'
 import { Button, Chip, Modal, ProgressBar } from '../ui'
-import { advance, answerCurrent, isOver, type Run } from './engine'
+import { advance, answerCurrent, isOver, skipCurrent, type Run } from './engine'
 import { QuestionView } from './QuestionView'
 
 const DIFF = { 1: 'easy', 2: 'medium', 3: 'hard' } as const
@@ -11,7 +11,7 @@ interface Props {
   title: string
   initial: Run
   /** Called once per answer, after it is recorded in the run. */
-  onAnswer?: (q: Question, correct: boolean, ms: number) => void
+  onAnswer?: (q: Question, correct: boolean, ms: number, hinted: boolean) => void
   onFinish: (run: Run) => void
   onQuit: (run: Run) => void
   /** Extra header content, e.g. the combo meter. */
@@ -24,6 +24,8 @@ interface Props {
 export function RunScreen({ title, initial, onAnswer, onFinish, onQuit, aside, below }: Props) {
   const [run, setRun] = useState(initial)
   const [quitting, setQuitting] = useState(false)
+  /** Hidden wrong option per question id, when a hint was used. */
+  const [hints, setHints] = useState<Record<string, number>>({})
   const item = run.items[run.i]
   const q = item ? questionById(item.qid) : undefined
   const answered = item?.picked != null
@@ -52,10 +54,22 @@ export function RunScreen({ title, initial, onAnswer, onFinish, onQuit, aside, b
       const r = answerCurrent(run, q, p)
       setRun(r)
       const it = r.items[r.i]
-      onAnswer?.(q, !!it.correct, it.ms ?? 0)
+      onAnswer?.(q, !!it.correct, it.ms ?? 0, q.id in hints)
     },
-    [q, answered, run, onAnswer],
+    [q, answered, run, onAnswer, hints],
   )
+
+  const skip = () => {
+    if (!q || answered) return
+    const r = skipCurrent(run)
+    setRun(r)
+    onAnswer?.(q, false, r.items[r.i].ms ?? 0, q.id in hints)
+  }
+  const hint = () => {
+    if (!q || answered || q.id in hints) return
+    const wrong = item.order.filter((o) => o !== q.answer)
+    setHints({ ...hints, [q.id]: wrong[wrong.length - 1] })
+  }
 
   if (!item || !q) return null
   const done = run.items.filter((x) => x.picked !== null).length
@@ -82,12 +96,29 @@ export function RunScreen({ title, initial, onAnswer, onFinish, onQuit, aside, b
         picked={item.picked === -1 ? null : item.picked}
         onPick={pick}
         keys={!quitting}
+        hidden={q.id in hints ? [hints[q.id]] : []}
       />
       {answered && below}
       <footer className="run__foot">
         <Button variant="secondary" size="sm" onClick={() => setQuitting(true)}>
           Quit run
         </Button>
+        {!answered && (
+          <span className="run__tools">
+            <Button
+              variant="secondary"
+              size="sm"
+              onClick={hint}
+              disabled={q.id in hints}
+              title="Removes one wrong option. Halves the XP for this question."
+            >
+              Hint (½ XP)
+            </Button>
+            <Button variant="secondary" size="sm" onClick={skip}>
+              Skip
+            </Button>
+          </span>
+        )}
         {answered && (
           <Button onClick={next} autoFocus>
             {run.i + 1 === run.items.length ? 'See results' : 'Next'} <kbd>⏎</kbd>
