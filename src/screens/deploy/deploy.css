@@ -348,3 +348,20 @@
   text-decoration: underline;
   cursor: pointer;
 }
+.gate {
+  display: grid;
+  gap: var(--s3);
+  margin-bottom: var(--s4);
+  border-left: 10px solid var(--xp);
+}
+.gate h2 {
+  margin: 0;
+  font: 700 var(--fs-xl) var(--font-pixel);
+}
+.gate p {
+  margin: 0;
+}
+.gate__note {
+  font: 600 var(--fs-sm) var(--font-mono);
+  color: var(--text-mute);
+}

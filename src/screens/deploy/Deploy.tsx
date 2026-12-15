@@ -2,7 +2,9 @@ import { useState } from 'react'
 import { buildMock, MOCK_SPEC, type MockKind } from '../../core/mock'
 import { store, useStore } from '../../core/store'
 import { Duck } from '../../pixel/Duck'
-import { Button, Card } from '../../ui'
+import { Button, Card, ProgressBar } from '../../ui'
+import { deployGate } from '../../core/gate'
+import { href } from '../../app/router'
 import { Exam } from './Exam'
 import { BossFight } from './BossFight'
 import { Postmortem } from './Postmortem'
@@ -18,6 +20,7 @@ export function Deploy() {
   const [viewId, setViewId] = useState<string | null>(null)
   const start = (kind: MockKind) => store.set((s) => ({ ...s, mock: buildMock(s, kind) }))
 
+  const gate = deployGate(useStore((s) => s))
   if (mock) return <Exam mock={mock} onSubmitted={setLastId} />
   const last = mocks.find((m) => m.id === (viewId ?? lastId))
   return (
@@ -43,7 +46,44 @@ export function Deploy() {
           </div>
         </Card>
       )}
-      <div className="deploy__options">
+      {!gate.open && (
+        <Card className="gate">
+          <h2>🔒 Deploy is gated</h2>
+          <p>
+            Prod opens when <b>{gate.needed} modules are green</b> (passing or LTS) — you have{' '}
+            <b>
+              {gate.green}/{gate.needed}
+            </b>
+            . It also opens automatically on the eve of your exam
+            {gate.days !== null ? ` (${gate.days} days away)` : ''}.
+          </p>
+          <ProgressBar
+            value={gate.green}
+            max={gate.needed}
+            label="Green modules"
+            color="var(--pass)"
+          />
+          <div className="row row--start">
+            <a className="btn" href={href('test')}>
+              Turn builds green
+            </a>
+            <Button
+              variant="secondary"
+              onClick={() => store.set((s) => ({ ...s, forceDeploy: true }))}
+            >
+              git push --force (deploy anyway)
+            </Button>
+          </div>
+        </Card>
+      )}
+      {gate.open && gate.reason !== 'green' && (
+        <p className="gate__note">
+          {gate.reason === 'eve'
+            ? 'Exam eve: deploy is open whatever your build status.'
+            : `Force-deployed with ${gate.green}/${gate.needed} green modules. Misses still flow back as bugs.`}
+        </p>
+      )}
+      <div className="deploy__options" hidden={!gate.open}>
         {(Object.keys(MOCK_SPEC) as MockKind[]).map((k) => (
           <Card key={k} className="deploy__opt">
             <Duck mood={k === 'full' ? 'sweat' : 'idle'} size={56} />
