@@ -2,12 +2,14 @@ import { href } from '../../app/router'
 import { moduleById } from '../../content'
 import { completeLesson } from '../../core/lessons'
 import { addXp } from '../../core/rewards'
+import { questEvent } from '../../core/quests'
 import { xpFor } from '../../core/xp'
 import { store, useStore } from '../../core/store'
 import { Duck } from '../../pixel/Duck'
 import { Card, useToast } from '../../ui'
 import { NotFound } from '../NotFound'
 import { LessonPlayer } from './LessonPlayer'
+import { duckBus } from '../../fx/bus'
 import { QuickChecks } from './QuickChecks'
 
 export function Lesson({ id }: { id: string }) {
@@ -26,8 +28,11 @@ export function Lesson({ id }: { id: string }) {
               const was = store.get().lessons[m.id]?.done
               if (was) return
               const xp = xpFor({ type: 'lesson' })
-              store.set((s) => addXp(completeLesson(s, m.id), xp))
+              store.set((s) =>
+                questEvent(addXp(completeLesson(s, m.id), xp), { type: 'lesson', module: m.id }),
+              )
               toast({ text: `Docs read. Unit tests unlocked: ${m.title}`, xp })
+              duckBus.emit({ type: 'unlock' })
             }}
           />
           {done && (

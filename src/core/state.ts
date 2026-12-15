@@ -1,6 +1,8 @@
 import type { Theme } from '../lib/theme'
 import type { Bug } from './bugs'
 import type { Ladder } from './picker'
+import type { Streak } from './streak'
+import type { QuestBoard } from './quests'
 import type { ActiveMock, MockResult } from './mock'
 import type { Question, Section } from '../content/types'
 
@@ -85,6 +87,12 @@ export interface AppState {
   flakyAt: Record<string, number>
   /** Learner chose to deploy before the gate opened. */
   forceDeploy: boolean
+  /** Daily uptime streak. */
+  streak: Streak
+  /** Today's quests; replaced after local midnight. */
+  quests: QuestBoard | null
+  /** Unlocked stickers, by id → epoch ms. */
+  stickers: Record<string, number>
 }
 
 export function defaultState(now: Date = new Date()): AppState {
@@ -117,6 +125,9 @@ export function defaultState(now: Date = new Date()): AppState {
     aiBank: [],
     flakyAt: {},
     forceDeploy: false,
+    streak: { days: 0, best: 0, last: null },
+    quests: null,
+    stickers: {},
   }
 }
 

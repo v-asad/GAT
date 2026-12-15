@@ -4,6 +4,7 @@ import { useStore } from '../core/store'
 import { Duck } from '../pixel/Duck'
 import { Button, Modal } from '../ui'
 import { Confetti } from './Confetti'
+import { duckBus } from './bus'
 
 /** Shows a release-notes style modal with confetti whenever the learner reaches a new version. */
 export function LevelUp() {
@@ -13,7 +14,11 @@ export function LevelUp() {
   const prev = useRef(level)
   const [shown, setShown] = useState<Level | null>(null)
   useEffect(() => {
-    if (level > prev.current) setShown(levelFor(xp, bestMock))
+    if (level > prev.current) {
+      const l = levelFor(xp, bestMock)
+      setShown(l)
+      duckBus.emit({ type: 'levelup', version: l.version })
+    }
     prev.current = level
   }, [level, xp, bestMock])
   return (

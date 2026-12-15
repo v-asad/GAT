@@ -10,6 +10,7 @@ import { startRun, runResult, type Run, type RunKind } from '../../quiz/engine'
 import { RunScreen } from '../../quiz/RunScreen'
 import { RunSummary } from '../../quiz/RunSummary'
 import { useToast } from '../../ui'
+import { duckBus } from '../../fx/bus'
 
 interface Props {
   kind: RunKind
@@ -63,8 +64,14 @@ function Flow({
       title={title}
       initial={run}
       onAnswer={(q, correct, ms, hinted) => {
+        const prevCombo = store.get().combo
         const { state, gain } = answerReward(store.get(), q, correct, ms, Date.now(), hinted)
         store.replace(state)
+        if (gain.bug?.squashed) duckBus.emit({ type: 'squash' })
+        else if (!correct) duckBus.emit({ type: prevCombo >= 3 ? 'combo-break' : 'wrong' })
+        else if ([3, 6, 10].includes(state.combo) || (state.combo > 10 && state.combo % 5 === 0))
+          duckBus.emit({ type: 'combo', n: state.combo })
+        else duckBus.emit({ type: 'correct' })
         if (gain.bug?.filed) toast({ text: 'Bug filed. Squash it in the backlog.', ms: 1800 })
         if (gain.bug?.squashed)
           toast({ text: 'Bug squashed!', xp: gain.bug.bounty ? 25 : undefined, ms: 2500 })

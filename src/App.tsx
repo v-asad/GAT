@@ -2,8 +2,15 @@ import { useEffect } from 'react'
 import { Shell } from './app/Shell'
 import { levelFor } from './core/levels'
 import { touchSession } from './core/leitner'
+import { uptime } from './core/streak'
 import { LevelUp } from './fx/LevelUp'
 import { XpFloats } from './fx/XpFloats'
+import { DuckBuddy } from './fx/DuckBuddy'
+import { SoundFx } from './fx/SoundFx'
+import { Settings } from './screens/Settings'
+import { QuestToaster } from './screens/home/QuestPanel'
+import { StickerWatcher } from './screens/stickers/StickerWatcher'
+import { Stickers } from './screens/stickers/Stickers'
 import { useRoute } from './app/router'
 import { NotFound } from './screens/NotFound'
 import { Placeholder } from './screens/Placeholder'
@@ -69,6 +76,7 @@ function Root() {
   const route = useRoute()
   const xp = useStore((s) => s.xp)
   const bestMock = useStore((s) => s.bestMock)
+  const days = useStore((s) => uptime(s))
   const theme = useStore((s) => s.settings.theme)
   const toast = useToast()
   useEffect(() => applyTheme(theme), [theme])
@@ -78,7 +86,7 @@ function Root() {
       toast({ text: 'Saved data was unreadable, so it was backed up and reset.', ms: 6000 })
   }, [toast])
   return (
-    <Shell route={route} level={levelFor(xp, bestMock)}>
+    <Shell route={route} level={levelFor(xp, bestMock)} uptime={days}>
       {route.name === 'not-found' ? (
         <NotFound />
       ) : route.name === 'learn' ? (
@@ -97,6 +105,10 @@ function Root() {
         ) : (
           <TestHub />
         )
+      ) : route.name === 'settings' ? (
+        <Settings />
+      ) : route.name === 'stickers' ? (
+        <Stickers />
       ) : route.name === 'deploy' ? (
         <Deploy />
       ) : route.name === 'bugs' ? (
@@ -118,6 +130,10 @@ export default function App() {
       <Root />
       <XpFloats />
       <LevelUp />
+      <DuckBuddy />
+      <SoundFx />
+      <QuestToaster />
+      <StickerWatcher />
     </ToastProvider>
   )
 }

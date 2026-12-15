@@ -7,6 +7,7 @@ import { fmtClock } from '../../lib/clock'
 import { useNow } from '../../lib/useNow'
 import { QuestionView } from '../../quiz/QuestionView'
 import { Button, Chip, Modal } from '../../ui'
+import { duckBus } from '../../fx/bus'
 import './deploy.css'
 
 const SECTION = { verbal: 'Verbal', quant: 'Quantitative', analytical: 'Analytical' } as const
@@ -37,6 +38,11 @@ export function Exam({
     if (left <= 0) submit(true)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [left <= 0])
+
+  const low = left > 0 && left < 5 * 60_000
+  useEffect(() => {
+    if (low) duckBus.emit({ type: 'timer', minutesLeft: 5 })
+  }, [low])
 
   const blanks = mock.items.filter((x) => x.picked === null).length
   const flagged = mock.items.filter((x) => x.flagged).length
