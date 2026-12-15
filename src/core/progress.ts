@@ -63,6 +63,8 @@ export function moduleStatus(s: AppState, moduleId: string): BuildStatus {
   const acc = run.total ? run.right / run.total : 0
   if (acc < FAIL_RATE) return 'failing'
   if (acc < PASS_RATE) return 'flaky'
+  // a mock miss after the last unit run knocks a green module down to flaky
+  if ((s.flakyAt[moduleId] ?? 0) > run.at) return 'flaky'
   const st = s.modStats[moduleId]
   if (st && st.n >= LTS_MIN_ANSWERS && st.right / st.n >= LTS_RATE) return 'lts'
   return 'passing'
