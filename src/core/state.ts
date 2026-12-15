@@ -52,6 +52,9 @@ export interface AppState {
   modStats: Record<string, { n: number; right: number }>
   /** Finished runs, newest last. */
   runs: RunRecord[]
+  /** Correct answers in a row, across runs. */
+  combo: number
+  bestCombo: number
 }
 
 export function defaultState(now: Date = new Date()): AppState {
@@ -64,6 +67,8 @@ export function defaultState(now: Date = new Date()): AppState {
     history: {},
     modStats: {},
     runs: [],
+    combo: 0,
+    bestCombo: 0,
   }
 }
 

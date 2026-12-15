@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { xpFor } from './xp'
+import { comboMultiplier, xpFor } from './xp'
 
 describe('xpFor', () => {
   it('pays base XP by difficulty plus a speed bonus under 60s', () => {
@@ -22,5 +22,16 @@ describe('xpFor', () => {
     expect(xpFor({ type: 'mock', score: 72 })).toBe(360)
     expect(xpFor({ type: 'mock', score: 71.6 })).toBe(360)
     expect(xpFor({ type: 'mock', score: -3 })).toBe(0)
+  })
+})
+
+describe('combo multipliers', () => {
+  it('steps up at 3, 6 and 10 in a row', () => {
+    expect([1, 2, 3, 5, 6, 9, 10, 25].map(comboMultiplier)).toEqual([1, 1, 1.5, 1.5, 2, 2, 3, 3])
+  })
+  it('applies to answer XP', () => {
+    expect(xpFor({ type: 'answer', diff: 1, correct: true, ms: 1000, combo: 3 })).toBe(23)
+    expect(xpFor({ type: 'answer', diff: 2, correct: true, ms: 90_000, combo: 6 })).toBe(40)
+    expect(xpFor({ type: 'answer', diff: 3, correct: true, ms: 1000, combo: 10 })).toBe(105)
   })
 })

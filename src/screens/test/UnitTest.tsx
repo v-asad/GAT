@@ -3,8 +3,9 @@ import { href, navigate } from '../../app/router'
 import { moduleById, unitPool } from '../../content'
 import { nextModule } from '../../core/progress'
 import { recordRun } from '../../core/answers'
-import { answerReward } from '../../core/rewards'
-import { store } from '../../core/store'
+import { answerReward, breakCombo } from '../../core/rewards'
+import { store, useStore } from '../../core/store'
+import { ComboMeter } from '../../quiz/ComboMeter'
 import { startRun, runResult, type Run } from '../../quiz/engine'
 import { RunScreen } from '../../quiz/RunScreen'
 import { RunSummary } from '../../quiz/RunSummary'
@@ -19,6 +20,7 @@ export function UnitTest({ id }: { id: string }) {
 }
 
 function UnitTestRun({ id, onRetry }: { id: string; onRetry: () => void }) {
+  const combo = useStore((s) => s.combo)
   const m = moduleById(id)!
   const [run] = useState(() => {
     const r = startRun('unit', unitPool(id), { module: id })
@@ -71,7 +73,11 @@ function UnitTestRun({ id, onRetry }: { id: string; onRetry: () => void }) {
         )
         setFinished(r)
       }}
-      onQuit={() => navigate('test')}
+      aside={<ComboMeter combo={combo} />}
+      onQuit={() => {
+        store.set(breakCombo)
+        navigate('test')
+      }}
     />
   )
 }
