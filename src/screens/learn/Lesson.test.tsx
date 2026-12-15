@@ -32,3 +32,19 @@ describe('Lesson player', () => {
     expect(screen.getByRole('heading', { name: /404/ })).toBeInTheDocument()
   })
 })
+
+describe('Quick checks', () => {
+  it('gives instant feedback and completes the lesson after the checks', () => {
+    store.set((s) => ({ ...s, lessons: { ratio: { card: 4, done: false } } }))
+    render(<Lesson id="ratio" />)
+    fireEvent.click(screen.getByRole('button', { name: /Rs 500/ }))
+    expect(screen.getByRole('status')).toHaveTextContent(/correct/i)
+    fireEvent.click(screen.getByRole('button', { name: /next check/i }))
+    fireEvent.click(screen.getByRole('button', { name: /2 : 5/ }))
+    expect(screen.getByRole('status')).toHaveTextContent(/not quite/i)
+    expect(store.get().lessons.ratio.done).toBe(false)
+    fireEvent.click(screen.getByRole('button', { name: /complete lesson/i }))
+    expect(store.get().lessons.ratio.done).toBe(true)
+    expect(screen.getByRole('link', { name: /run tests/i })).toBeInTheDocument()
+  })
+})

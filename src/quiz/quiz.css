@@ -1,0 +1,94 @@
+.qv {
+  display: grid;
+  gap: var(--s4);
+}
+.qv__passage {
+  padding: var(--s3) var(--s4);
+  border: var(--bw-sm) dashed var(--line);
+  background: var(--zone);
+  white-space: pre-line;
+  line-height: 1.55;
+}
+.qv__q {
+  margin: 0;
+  font: 600 19px / 1.45 var(--font-body);
+}
+.qv__opts {
+  display: grid;
+  gap: var(--s3);
+}
+.opt {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  min-height: 52px;
+  padding: var(--s2) var(--s3);
+  border: var(--bw) solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  font: 500 var(--fs-md) / 1.35 var(--font-body);
+  text-align: left;
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease-step);
+}
+.opt:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: var(--shadow);
+}
+.opt:disabled {
+  cursor: default;
+}
+.opt__key {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border: var(--bw-sm) solid var(--line);
+  background: var(--zone);
+  font: 700 var(--fs-md) var(--font-pixel);
+}
+.opt[data-state='picked'] {
+  background: color-mix(in srgb, var(--primary) 16%, var(--surface));
+}
+.opt[data-state='picked'] .opt__key {
+  background: var(--primary);
+  color: #fff;
+}
+.opt[data-state='right'] {
+  background: var(--pass);
+  color: var(--on-accent);
+}
+.opt[data-state='wrong'] {
+  background: var(--fail);
+  color: var(--on-accent);
+  animation: shake 0.3s steps(3);
+}
+.opt[data-state='dim'] {
+  opacity: 0.55;
+}
+@keyframes shake {
+  33% {
+    transform: translateX(-4px);
+  }
+  66% {
+    transform: translateX(4px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .opt[data-state='wrong'] {
+    animation: none;
+  }
+}
+.qv__explain {
+  padding: var(--s3) var(--s4);
+  border: var(--bw) solid var(--line);
+  border-left-width: 10px;
+  border-left-color: var(--fail);
+  background: var(--surface);
+  line-height: 1.55;
+}
+.qv__explain[data-correct='true'] {
+  border-left-color: var(--pass);
+}

@@ -156,3 +156,19 @@
   margin-left: auto;
   font: 700 var(--fs-sm) var(--font-mono);
 }
+.checks {
+  min-height: 0;
+  justify-items: stretch;
+}
+.checks > .chip {
+  justify-self: start;
+}
+.lesson__done {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s3);
+}
+.lesson__done .btn {
+  margin-left: auto;
+}
