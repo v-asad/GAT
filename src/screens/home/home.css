@@ -30,3 +30,59 @@
   font: 600 var(--fs-xs) var(--font-mono);
   color: var(--text-mute);
 }
+.ready h2 {
+  margin: 0;
+  font: 700 var(--fs-lg) var(--font-pixel);
+}
+.ready__score {
+  margin: var(--s2) 0;
+  font: 700 56px / 1 var(--font-pixel);
+  color: var(--primary);
+}
+.ready__score small {
+  font-size: var(--fs-lg);
+  color: var(--text-mute);
+}
+.ready__track {
+  position: relative;
+  height: 16px;
+  border: var(--bw-sm) solid var(--line);
+  background: var(--zone);
+}
+.ready__range {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: color-mix(in srgb, var(--primary) 35%, transparent);
+}
+.ready__dot {
+  position: absolute;
+  top: -5px;
+  width: 6px;
+  height: 22px;
+  margin-left: -3px;
+  background: var(--line);
+}
+.ready__range-text {
+  margin: var(--s2) 0;
+  font: 600 var(--fs-xs) var(--font-mono);
+  color: var(--text-mute);
+}
+.ready__secs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-sm);
+}
+.ready__secs small {
+  color: var(--text-mute);
+}
+.home__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--s4);
+  align-items: start;
+}
