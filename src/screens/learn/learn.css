@@ -75,3 +75,84 @@
   font: 600 var(--fs-xs) var(--font-mono);
   color: var(--text-mute);
 }
+
+.lesson {
+  display: grid;
+  gap: var(--s4);
+  max-width: 720px;
+}
+.lesson__head h1 {
+  margin: var(--s1) 0 0;
+  font: 700 var(--fs-2xl) / 1.05 var(--font-pixel);
+}
+.lesson__back {
+  font: 600 var(--fs-sm) var(--font-mono);
+  color: var(--text-mute);
+}
+.dots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.dot {
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: var(--bw-sm) solid var(--line);
+  background: var(--surface);
+  cursor: pointer;
+}
+.dot[data-done='true'] {
+  background: var(--learn);
+}
+.dot[aria-selected='true'] {
+  background: var(--xp);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+.lcard {
+  display: grid;
+  gap: var(--s3);
+  justify-items: start;
+  min-height: 280px;
+  align-content: start;
+  touch-action: pan-y;
+  user-select: none;
+  animation: card-in var(--dur) var(--ease-step);
+}
+.lcard[data-kind='trap'] {
+  background: color-mix(in srgb, var(--fail) 10%, var(--surface));
+}
+.lcard[data-kind='shortcut'] {
+  background: color-mix(in srgb, var(--xp) 14%, var(--surface));
+}
+.lcard h2 {
+  margin: 0;
+  font: 700 var(--fs-xl) / 1.15 var(--font-body);
+}
+@keyframes card-in {
+  from {
+    transform: translateX(16px);
+    opacity: 0;
+  }
+}
+.prose {
+  font-size: 17px;
+  line-height: 1.6;
+}
+.prose p,
+.prose ul {
+  margin: 0 0 var(--s3);
+}
+.prose li {
+  margin-bottom: 4px;
+}
+.lesson__nav {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+}
+.lesson__count {
+  margin-left: auto;
+  font: 700 var(--fs-sm) var(--font-mono);
+}
