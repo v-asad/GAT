@@ -172,3 +172,9 @@
 .lesson__done .btn {
   margin-left: auto;
 }
+.mod__acc {
+  font: 700 var(--fs-xs) var(--font-mono);
+}
+.mod[data-status='lts'] .mod__top .chip::before {
+  content: '★';
+}

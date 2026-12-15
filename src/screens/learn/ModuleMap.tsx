@@ -4,6 +4,7 @@ import { href } from '../../app/router'
 import {
   lessonDone,
   lessonProgress,
+  moduleAccuracy,
   moduleStatus,
   STATUS_LABEL,
   STATUS_TONE,
@@ -46,6 +47,7 @@ export function ModuleMap() {
                       <Chip tone={STATUS_TONE[st]}>{STATUS_LABEL[st]}</Chip>
                     </div>
                     <p className="mod__blurb">{m.blurb}</p>
+                    <Accuracy value={moduleAccuracy(state, m.id)} />
                     <ProgressBar
                       value={Math.round(lessonProgress(state, m) * 100)}
                       max={100}
@@ -74,4 +76,9 @@ export function ModuleMap() {
       })}
     </div>
   )
+}
+
+function Accuracy({ value }: { value: number | null }) {
+  if (value === null) return null
+  return <span className="mod__acc">accuracy {Math.round(value * 100)}%</span>
 }
