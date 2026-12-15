@@ -8,6 +8,7 @@ import { Duck } from '../../pixel/Duck'
 import { Card, useToast } from '../../ui'
 import { NotFound } from '../NotFound'
 import { LessonPlayer } from './LessonPlayer'
+import { duckBus } from '../../fx/bus'
 import { QuickChecks } from './QuickChecks'
 
 export function Lesson({ id }: { id: string }) {
@@ -28,6 +29,7 @@ export function Lesson({ id }: { id: string }) {
               const xp = xpFor({ type: 'lesson' })
               store.set((s) => addXp(completeLesson(s, m.id), xp))
               toast({ text: `Docs read. Unit tests unlocked: ${m.title}`, xp })
+              duckBus.emit({ type: 'unlock' })
             }}
           />
           {done && (
