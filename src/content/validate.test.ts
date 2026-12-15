@@ -89,3 +89,13 @@ describe('Analytical content', () => {
     expect(qs.filter((q) => q.passage).length).toBeGreaterThanOrEqual(6)
   })
 })
+
+describe('Verbal content', () => {
+  it('has 5 lessons and 40+ questions including passages', () => {
+    const mods = MODULES.filter((m) => m.section === 'verbal')
+    expect(mods.map((m) => m.id)).toEqual(['analogies', 'vocab', 'sentence', 'grammar', 'reading'])
+    const qs = BANK.filter((q) => mods.some((m) => m.id === q.module))
+    expect(qs.length).toBeGreaterThanOrEqual(40)
+    expect(qs.filter((q) => q.passage).length).toBeGreaterThanOrEqual(8)
+  })
+})

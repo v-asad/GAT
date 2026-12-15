@@ -1,10 +1,11 @@
 import { ANALYTICAL, BANK_ANALYTICAL } from './analytical'
 import { BANK_QUANT } from './bank-quant'
 import { QUANT } from './quant'
+import { BANK_VERBAL, VERBAL } from './verbal'
 import type { Module, Question, Section } from './types'
 
-export const MODULES: Module[] = [...QUANT, ...ANALYTICAL]
-export const BANK: Question[] = [...BANK_QUANT, ...BANK_ANALYTICAL]
+export const MODULES: Module[] = [...QUANT, ...ANALYTICAL, ...VERBAL]
+export const BANK: Question[] = [...BANK_QUANT, ...BANK_ANALYTICAL, ...BANK_VERBAL]
 
 export const moduleById = (id: string) => MODULES.find((m) => m.id === id)
 export const modulesIn = (s: Section) => MODULES.filter((m) => m.section === s)
