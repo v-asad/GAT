@@ -265,3 +265,11 @@
     display: none;
   }
 }
+.opt[data-hidden] {
+  opacity: 0.35;
+  text-decoration: line-through;
+}
+.run__tools {
+  display: flex;
+  gap: var(--s2);
+}

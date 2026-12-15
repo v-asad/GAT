@@ -35,3 +35,18 @@ describe('combo multipliers', () => {
     expect(xpFor({ type: 'answer', diff: 3, correct: true, ms: 1000, combo: 10 })).toBe(105)
   })
 })
+
+describe('anti-farming', () => {
+  it('pays 25% for a repeat within 24 hours', () => {
+    expect(xpFor({ type: 'answer', diff: 2, correct: true, ms: 1000, repeat: true })).toBe(6)
+  })
+  it('halves XP after a hint', () => {
+    expect(xpFor({ type: 'answer', diff: 3, correct: true, ms: 1000, hinted: true })).toBe(18)
+    expect(
+      xpFor({ type: 'answer', diff: 3, correct: true, ms: 1000, hinted: true, repeat: true }),
+    ).toBe(4)
+  })
+  it('still never subtracts for wrong answers', () => {
+    expect(xpFor({ type: 'answer', diff: 3, correct: false, ms: 1, hinted: true })).toBe(0)
+  })
+})

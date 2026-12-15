@@ -11,6 +11,11 @@ export const XP = {
   lts: 200,
   quest: 75,
   mockPerPoint: 5,
+  /** Answering the same question again within this window pays only repeatRate. */
+  repeatWindowMs: 24 * 60 * 60 * 1000,
+  repeatRate: 0.25,
+  /** Using a hint before answering halves the XP. */
+  hintRate: 0.5,
   /** [answers in a row, multiplier], highest first. */
   combo: [
     [10, 3],
@@ -33,6 +38,10 @@ export type XpEvent =
       ms: number
       /** Correct answers in a row, including this one. */
       combo?: number
+      /** Answered this question within the last 24 hours. */
+      repeat?: boolean
+      /** Used a hint before answering. */
+      hinted?: boolean
     }
   | { type: 'bug' }
   | { type: 'lesson' }
@@ -47,7 +56,8 @@ export function xpFor(e: XpEvent): number {
     case 'answer': {
       if (!e.correct) return 0
       const raw = XP.base[e.diff] + (e.ms < XP.speedLimitMs ? XP.speedBonus : 0)
-      return Math.round(raw * comboMultiplier(e.combo ?? 1))
+      const decay = (e.repeat ? XP.repeatRate : 1) * (e.hinted ? XP.hintRate : 1)
+      return Math.round(raw * comboMultiplier(e.combo ?? 1) * decay)
     }
     case 'bug':
       return XP.bug

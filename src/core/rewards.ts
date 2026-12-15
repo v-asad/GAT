@@ -2,7 +2,7 @@ import type { Question } from '../content/types'
 import { recordAnswer } from './answers'
 import { isGreen, moduleStatus } from './progress'
 import type { AppState } from './state'
-import { xpFor } from './xp'
+import { XP, xpFor } from './xp'
 
 export interface Gain {
   xp: number
@@ -18,13 +18,19 @@ export function answerReward(
   correct: boolean,
   ms: number,
   now = Date.now(),
+  hinted = false,
 ): { state: AppState; gain: Gain } {
   const combo = correct ? s.combo + 1 : 0
-  const xp = xpFor({ type: 'answer', diff: q.diff, correct, ms, combo })
+  const last = s.history[q.id]?.last
+  const repeat = !!last && now - last < XP.repeatWindowMs
+  const xp = xpFor({ type: 'answer', diff: q.diff, correct, ms, combo, repeat, hinted })
   const next = addXp(recordAnswer(s, q, correct, now), xp)
   return {
     state: { ...next, combo, bestCombo: Math.max(s.bestCombo, combo) },
-    gain: { xp, reason: correct ? (ms < 60_000 ? 'correct + speed bonus' : 'correct') : 'miss' },
+    gain: {
+      xp,
+      reason: !correct ? 'miss' : repeat ? 'repeat (25%)' : hinted ? 'hinted (50%)' : 'correct',
+    },
   }
 }
 
