@@ -95,6 +95,8 @@ export interface AppState {
   stickers: Record<string, number>
   /** First-run setup finished or skipped. */
   onboarded: boolean
+  /** Plan blocks ticked off by hand, by block id. */
+  planTicks: Record<string, boolean>
 }
 
 export function defaultState(now: Date = new Date()): AppState {
@@ -131,6 +133,7 @@ export function defaultState(now: Date = new Date()): AppState {
     quests: null,
     stickers: {},
     onboarded: false,
+    planTicks: {},
   }
 }
 
