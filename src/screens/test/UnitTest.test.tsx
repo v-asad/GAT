@@ -24,7 +24,11 @@ describe('UnitTest run', () => {
       expect(screen.getByRole('status')).toBeInTheDocument()
       fireEvent.keyDown(window, { key: 'Enter' })
     }
-    expect(screen.getByRole('heading', { name: '5 / 10 passed' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Build flaky' })).toBeInTheDocument()
+    expect(screen.getByText(/5 failed, 5 passed, 10 total/)).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Review these' })).toBeInTheDocument()
+    expect(document.querySelectorAll('.miss')).toHaveLength(5)
+    expect(screen.getByRole('link', { name: /read next lesson: ratio/i })).toBeInTheDocument()
     const s = store.get()
     expect(s.modStats.percent).toEqual({ n: 10, right: 5 })
     expect(s.runs).toHaveLength(1)
@@ -38,5 +42,18 @@ describe('UnitTest run', () => {
     fireEvent.click(screen.getByRole('button', { name: /keep going/i }))
     expect(store.get().runs).toHaveLength(0)
     expect(store.get().modStats.percent.n).toBe(1)
+  })
+})
+
+describe('Run summary', () => {
+  it('retries with a fresh run', () => {
+    render(<UnitTest id="percent" />)
+    for (let i = 0; i < 10; i++) {
+      answer(true)
+      fireEvent.keyDown(window, { key: 'Enter' })
+    }
+    expect(screen.getByRole('heading', { name: 'Build passing' })).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Retry' }))
+    expect(screen.getByText('1 / 10')).toBeInTheDocument()
   })
 })
