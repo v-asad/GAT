@@ -1,5 +1,6 @@
 import type { Question } from '../content/types'
 import { recordAnswer } from './answers'
+import { isGreen, moduleStatus } from './progress'
 import type { AppState } from './state'
 import { xpFor } from './xp'
 
@@ -29,3 +30,20 @@ export function answerReward(
 
 /** A skipped question breaks the combo. */
 export const breakCombo = (s: AppState): AppState => (s.combo ? { ...s, combo: 0 } : s)
+
+/** XP for a module turning green or reaching LTS for the first time, given state before/after. */
+export function statusReward(before: AppState, after: AppState, moduleId: string): Gain | null {
+  const was = moduleStatus(before, moduleId)
+  const now = moduleStatus(after, moduleId)
+  if (now === 'lts' && was !== 'lts' && !after.paid[`lts:${moduleId}`])
+    return { xp: xpFor({ type: 'lts' }), reason: 'LTS release' }
+  if (isGreen(now) && !isGreen(was) && !after.paid[`green:${moduleId}`])
+    return { xp: xpFor({ type: 'module-green' }), reason: 'build passing' }
+  return null
+}
+
+/** Pays a one-off reward and remembers it so it is never paid twice. */
+export function payOnce(s: AppState, key: string, xp: number): AppState {
+  if (s.paid[key]) return s
+  return { ...addXp(s, xp), paid: { ...s.paid, [key]: Date.now() } }
+}

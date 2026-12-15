@@ -55,6 +55,10 @@ export interface AppState {
   /** Correct answers in a row, across runs. */
   combo: number
   bestCombo: number
+  /** Best mock exam score, 0–100. Gates level v1.0. */
+  bestMock: number
+  /** One-off rewards already paid, by key (e.g. green:percent). */
+  paid: Record<string, number>
 }
 
 export function defaultState(now: Date = new Date()): AppState {
@@ -69,6 +73,8 @@ export function defaultState(now: Date = new Date()): AppState {
     runs: [],
     combo: 0,
     bestCombo: 0,
+    bestMock: 0,
+    paid: {},
   }
 }
 

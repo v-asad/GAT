@@ -16,13 +16,7 @@ const NAV: { name: RouteName; label: string }[] = [
   { name: 'settings', label: 'Settings' },
 ]
 
-export interface LevelInfo {
-  version: string
-  title: string
-  xp: number
-  next: number
-  base: number
-}
+import type { Level } from '../core/levels'
 
 export function Shell({
   route,
@@ -30,7 +24,7 @@ export function Shell({
   children,
 }: {
   route: Route
-  level: LevelInfo
+  level: Level
   children: ReactNode
 }) {
   return (
@@ -40,7 +34,14 @@ export function Shell({
           <Duck size={36} />
           <span>GAT</span>
         </a>
-        <div className="level">
+        <div
+          className="level"
+          title={
+            level.gated
+              ? 'v1.0 is a release gate: score 85+ on a mock exam to ship it'
+              : `${Math.max(0, level.next - level.xp).toLocaleString()} XP to the next version`
+          }
+        >
           <span className="level__ver">v{level.version}</span>
           <ProgressBar
             value={level.xp - level.base}
@@ -50,6 +51,7 @@ export function Shell({
           />
           <span className="level__title">
             {level.title} · {level.xp.toLocaleString()} XP
+            {level.gated && ' · v1.0 gated: mock 85+'}
           </span>
         </div>
       </header>
