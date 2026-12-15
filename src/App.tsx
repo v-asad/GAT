@@ -13,6 +13,8 @@ import { TestHub } from './screens/test/TestHub'
 import { TestGate } from './screens/test/TestGate'
 import { UnitTest } from './screens/test/UnitTest'
 import { Integration } from './screens/test/Integration'
+import { Bugs } from './screens/bugs/Bugs'
+import { Squash } from './screens/bugs/Squash'
 import { store, useStore } from './core/store'
 import { applyTheme } from './lib/theme'
 import { ToastProvider, useToast } from './ui'
@@ -93,6 +95,12 @@ function Root() {
           </TestGate>
         ) : (
           <TestHub />
+        )
+      ) : route.name === 'bugs' ? (
+        route.params[0] === 'squash' ? (
+          <Squash />
+        ) : (
+          <Bugs />
         )
       ) : (
         <Placeholder {...SCREENS[route.name]} />

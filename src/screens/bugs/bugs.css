@@ -1,0 +1,59 @@
+.bugs__hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s4);
+  margin-bottom: var(--s5);
+}
+.bugs__stats {
+  display: flex;
+  gap: var(--s4);
+  font: 600 var(--fs-sm) var(--font-mono);
+}
+.bugs__stats b {
+  display: block;
+  font: 700 32px / 1 var(--font-pixel);
+}
+.bugs__hero .btn {
+  margin-left: auto;
+}
+.bugs__zero {
+  margin: 0 0 0 auto;
+  font: 700 var(--fs-md) var(--font-pixel);
+}
+.bugs__mod h2 {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  font: 700 var(--fs-lg) var(--font-pixel);
+}
+.buglist {
+  display: grid;
+  gap: var(--s2);
+  margin: 0 0 var(--s5);
+  padding: 0;
+  list-style: none;
+}
+.bug {
+  display: grid;
+  gap: 6px;
+  padding: var(--s3);
+  border: var(--bw) solid var(--line);
+  border-left: 8px solid var(--text-mute);
+  background: var(--surface);
+}
+.bug[data-due='true'] {
+  border-left-color: var(--fail);
+}
+.bug__id {
+  font: 600 var(--fs-xs) var(--font-mono);
+  color: var(--text-mute);
+}
+.bug__q {
+  font-weight: 600;
+}
+.bug__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
