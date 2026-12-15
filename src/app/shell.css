@@ -138,3 +138,20 @@
   max-width: 60ch;
   margin: 0;
 }
+.skip {
+  position: absolute;
+  z-index: 100;
+  top: -60px;
+  left: var(--s3);
+  padding: var(--s2) var(--s3);
+  background: var(--xp);
+  color: var(--on-accent);
+  border: var(--bw) solid var(--line);
+  font-weight: 700;
+}
+.skip:focus {
+  top: var(--s3);
+}
+.main:focus {
+  outline: none;
+}
