@@ -30,3 +30,18 @@
     flex-wrap: wrap;
   }
 }
+.suite--int {
+  margin-bottom: var(--s5);
+  border-left-width: 10px;
+  border-left-color: var(--xp);
+}
+.suite__name small {
+  display: block;
+  font: 500 var(--fs-xs) var(--font-mono);
+  color: var(--text-mute);
+}
+.mix {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+}

@@ -12,6 +12,7 @@ import { Lesson } from './screens/learn/Lesson'
 import { TestHub } from './screens/test/TestHub'
 import { TestGate } from './screens/test/TestGate'
 import { UnitTest } from './screens/test/UnitTest'
+import { Integration } from './screens/test/Integration'
 import { store, useStore } from './core/store'
 import { applyTheme } from './lib/theme'
 import { ToastProvider, useToast } from './ui'
@@ -84,7 +85,9 @@ function Root() {
           <ModuleMap />
         )
       ) : route.name === 'test' ? (
-        route.params[0] ? (
+        route.params[0] === 'integration' ? (
+          <Integration key={route.params.join('/')} />
+        ) : route.params[0] ? (
           <TestGate id={route.params[0]}>
             <UnitTest key={route.params[0]} id={route.params[0]} />
           </TestGate>
