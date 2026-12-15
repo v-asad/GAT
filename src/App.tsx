@@ -9,6 +9,7 @@ import { XpFloats } from './fx/XpFloats'
 import { DuckBuddy } from './fx/DuckBuddy'
 import { SoundFx } from './fx/SoundFx'
 import { SprintRecap } from './fx/SprintTimer'
+import { UpdatePrompt } from './UpdatePrompt'
 import { Settings } from './screens/Settings'
 import { AiSettings } from './ai/AiSettings'
 import { ReportsCard } from './screens/ReportsCard'
@@ -109,6 +110,7 @@ export default function App() {
       <DuckBuddy />
       <SoundFx />
       <SprintRecap />
+      <UpdatePrompt />
       <QuestToaster />
       <StickerWatcher />
     </ToastProvider>

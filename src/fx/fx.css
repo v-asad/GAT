@@ -143,3 +143,19 @@
 .recap p {
   margin: 0;
 }
+.update {
+  position: fixed;
+  top: 70px;
+  left: 50%;
+  z-index: 55;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  padding: var(--s2) var(--s3);
+  background: var(--c-ink);
+  color: #fff;
+  border: var(--bw) solid var(--line);
+  box-shadow: var(--shadow);
+  font-weight: 700;
+}
