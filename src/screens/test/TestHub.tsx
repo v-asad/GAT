@@ -8,6 +8,8 @@ import { Chip } from '../../ui'
 import '../learn/learn.css'
 import './test.css'
 import { QuestPanel } from '../home/QuestPanel'
+import { AiLab } from '../../ai/AiLab'
+import '../settings.css'
 
 /** Lists every module's unit-test suite and whether it is unlocked. */
 export function TestHub() {
@@ -22,6 +24,7 @@ export function TestHub() {
         <QuestPanel />
       </div>
       <IntegrationCard green={greenModules(state).length} />
+      <AiLab />
       {SECTIONS.map((sec) => {
         const mods = modulesIn(sec.id)
         if (!mods.length) return null

@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { Shell } from './app/Shell'
 import { levelFor } from './core/levels'
+import { syncLocalContent } from './content'
 import { touchSession } from './core/leitner'
 import { uptime } from './core/streak'
 import { LevelUp } from './fx/LevelUp'
@@ -40,6 +41,10 @@ function Root() {
   const toast = useToast()
   useEffect(() => applyTheme(theme), [theme])
   useEffect(() => store.set((s) => touchSession(s)), [])
+  const aiBank = useStore((s) => s.aiBank)
+  const reported = useStore((s) => s.reported)
+  // keep the content registry in step with locally stored AI questions and reports
+  syncLocalContent(aiBank, reported)
   useEffect(() => {
     if (store.recovered)
       toast({ text: 'Saved data was unreadable, so it was backed up and reset.', ms: 6000 })
