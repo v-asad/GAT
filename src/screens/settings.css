@@ -87,3 +87,13 @@
   color: var(--fail);
   font-weight: 700;
 }
+.set__warn {
+  margin: 0;
+  padding: var(--s2) var(--s3);
+  border: var(--bw-sm) solid var(--line);
+  background: color-mix(in srgb, var(--xp) 30%, var(--surface));
+  font-size: var(--fs-sm);
+}
+.set code {
+  font: 600 var(--fs-sm) var(--font-mono);
+}
