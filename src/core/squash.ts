@@ -14,6 +14,7 @@ export function buildSquash(s: AppState, now = Date.now(), n = SQUASH_SIZE): Que
     .filter((b) => !dueIds.has(b.qid))
     .sort((a, b) => a.due - b.due)
   return [...due, ...rest]
+    .filter((b) => !s.reported[b.qid])
     .map((b) => questionById(b.qid))
     .filter((q): q is Question => !!q)
     .slice(0, n)

@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { Shell } from './app/Shell'
 import { levelFor } from './core/levels'
+import { syncLocalContent } from './content'
 import { touchSession } from './core/leitner'
 import { uptime } from './core/streak'
 import { LevelUp } from './fx/LevelUp'
@@ -8,7 +9,10 @@ import { XpFloats } from './fx/XpFloats'
 import { DuckBuddy } from './fx/DuckBuddy'
 import { SoundFx } from './fx/SoundFx'
 import { SprintRecap } from './fx/SprintTimer'
+import { UpdatePrompt } from './UpdatePrompt'
 import { Settings } from './screens/Settings'
+import { AiSettings } from './ai/AiSettings'
+import { ReportsCard } from './screens/ReportsCard'
 import { Home } from './screens/home/Home'
 import { Onboarding } from './screens/onboarding/Onboarding'
 import { QuestToaster } from './screens/home/QuestPanel'
@@ -39,6 +43,10 @@ function Root() {
   const toast = useToast()
   useEffect(() => applyTheme(theme), [theme])
   useEffect(() => store.set((s) => touchSession(s)), [])
+  const aiBank = useStore((s) => s.aiBank)
+  const reported = useStore((s) => s.reported)
+  // keep the content registry in step with locally stored AI questions and reports
+  syncLocalContent(aiBank, reported)
   useEffect(() => {
     if (store.recovered)
       toast({ text: 'Saved data was unreadable, so it was backed up and reset.', ms: 6000 })
@@ -68,7 +76,14 @@ function Root() {
           <TestHub />
         )
       ) : route.name === 'settings' ? (
-        <Settings />
+        <Settings
+          extra={
+            <>
+              <AiSettings />
+              <ReportsCard />
+            </>
+          }
+        />
       ) : route.name === 'stickers' ? (
         <Stickers />
       ) : route.name === 'deploy' ? (
@@ -95,6 +110,7 @@ export default function App() {
       <DuckBuddy />
       <SoundFx />
       <SprintRecap />
+      <UpdatePrompt />
       <QuestToaster />
       <StickerWatcher />
     </ToastProvider>

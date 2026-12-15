@@ -48,3 +48,22 @@
 .hub__quests {
   margin-bottom: var(--s5);
 }
+.lab {
+  display: grid;
+  gap: var(--s3);
+  margin-bottom: var(--s5);
+}
+.lab h2 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2);
+  margin: 0;
+  font: 700 var(--fs-lg) var(--font-pixel);
+}
+.lab__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--s3);
+}

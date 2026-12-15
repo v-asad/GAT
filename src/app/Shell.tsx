@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import type { MouseEvent, ReactNode } from 'react'
 import { Duck } from '../pixel/Duck'
 import { Sprite } from '../pixel/Sprite'
 import { ICON_PALETTE, NAV_ICONS } from '../pixel/icons'
@@ -19,6 +19,12 @@ const NAV: { name: RouteName; label: string }[] = [
 
 import type { Level } from '../core/levels'
 
+/** The app routes by hash, so the skip link moves focus instead of navigating. */
+function skipToMain(e: MouseEvent) {
+  e.preventDefault()
+  document.getElementById('main')?.focus()
+}
+
 export function Shell({
   route,
   level,
@@ -33,6 +39,9 @@ export function Shell({
 }) {
   return (
     <div className="shell">
+      <a className="skip" href="#main" onClick={skipToMain}>
+        Skip to content
+      </a>
       <header className="topbar">
         <a className="brand" href={href('home')} aria-label="GAT home">
           <Duck size={36} />
@@ -83,7 +92,7 @@ export function Shell({
           </a>
         ))}
       </nav>
-      <main className="main" id="main">
+      <main className="main" id="main" tabIndex={-1}>
         {children}
       </main>
     </div>

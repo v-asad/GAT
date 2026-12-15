@@ -548,7 +548,7 @@ export const BANK_ANALYTICAL: Question[] = [
     'No dogs are cats. All puppies are dogs. Which must be true?',
     ['Some puppies are cats', 'No puppies are cats', 'All cats are puppies', 'Some cats are dogs'],
     1,
-    'Puppies sit inside dogs, and dogs are entirely apart from cats.',
+    'Draw it: the puppy circle sits inside the dog circle, and the dog circle is entirely separate from cats.',
   ),
   log(
     'q5',

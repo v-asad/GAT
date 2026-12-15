@@ -495,7 +495,7 @@ export const BANK_VERBAL: Question[] = [
       'Each students has a book.',
     ],
     1,
-    '"Each" is the singular subject and needs a plural noun after "of the": each of the students has.',
+    '"Each" is the singular subject, so the verb is "has"; after "each of the" the noun stays plural: each of the students has.',
   ),
   gra(
     'q7',

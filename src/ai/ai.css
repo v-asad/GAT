@@ -1,0 +1,23 @@
+.ask {
+  display: grid;
+  gap: var(--s2);
+}
+.ask__btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+}
+.ask__reply {
+  display: flex;
+  align-items: start;
+  gap: var(--s3);
+  padding: var(--s3);
+  border: var(--bw) solid var(--line);
+  border-left: 10px solid var(--learn);
+  background: var(--surface);
+}
+.ask__reply p {
+  margin: 0;
+  white-space: pre-wrap;
+  line-height: 1.55;
+}
