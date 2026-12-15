@@ -9,6 +9,7 @@ import { DuckBuddy } from './fx/DuckBuddy'
 import { SoundFx } from './fx/SoundFx'
 import { SprintRecap } from './fx/SprintTimer'
 import { Settings } from './screens/Settings'
+import { AiSettings } from './ai/AiSettings'
 import { Home } from './screens/home/Home'
 import { Onboarding } from './screens/onboarding/Onboarding'
 import { QuestToaster } from './screens/home/QuestPanel'
@@ -68,7 +69,7 @@ function Root() {
           <TestHub />
         )
       ) : route.name === 'settings' ? (
-        <Settings />
+        <Settings extra={<AiSettings />} />
       ) : route.name === 'stickers' ? (
         <Stickers />
       ) : route.name === 'deploy' ? (
