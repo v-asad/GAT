@@ -1,5 +1,6 @@
 import type { Question } from '../content/types'
 import type { AppState, RunRecord } from './state'
+import { markSprint } from './streak'
 
 /** Records one answer in the question history and the module tally. */
 export function recordAnswer(
@@ -26,7 +27,7 @@ export function recordAnswer(
   }
 }
 
-/** Keeps the last 200 runs. */
+/** Keeps the last 200 runs. A finished run counts as today's sprint for the uptime streak. */
 export function recordRun(s: AppState, r: RunRecord): AppState {
-  return { ...s, runs: [...s.runs, r].slice(-200) }
+  return markSprint({ ...s, runs: [...s.runs, r].slice(-200) }, new Date(r.at))
 }

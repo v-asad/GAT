@@ -26,8 +26,20 @@
   text-decoration: none;
   font: 700 26px var(--font-pixel);
 }
-.level {
+.uptime {
   margin-left: auto;
+  padding: 4px 8px;
+  border: var(--bw-sm) solid var(--line);
+  background: var(--surface);
+  color: var(--text-mute);
+  font: 700 var(--fs-sm) var(--font-pixel);
+  box-shadow: var(--shadow-sm);
+}
+.uptime[data-on='true'] {
+  background: var(--pass);
+  color: var(--on-accent);
+}
+.level {
   display: grid;
   grid-template-columns: auto minmax(90px, 220px);
   align-items: center;

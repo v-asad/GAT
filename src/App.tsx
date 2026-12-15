@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { Shell } from './app/Shell'
 import { levelFor } from './core/levels'
 import { touchSession } from './core/leitner'
+import { uptime } from './core/streak'
 import { LevelUp } from './fx/LevelUp'
 import { XpFloats } from './fx/XpFloats'
 import { DuckBuddy } from './fx/DuckBuddy'
@@ -70,6 +71,7 @@ function Root() {
   const route = useRoute()
   const xp = useStore((s) => s.xp)
   const bestMock = useStore((s) => s.bestMock)
+  const days = useStore((s) => uptime(s))
   const theme = useStore((s) => s.settings.theme)
   const toast = useToast()
   useEffect(() => applyTheme(theme), [theme])
@@ -79,7 +81,7 @@ function Root() {
       toast({ text: 'Saved data was unreadable, so it was backed up and reset.', ms: 6000 })
   }, [toast])
   return (
-    <Shell route={route} level={levelFor(xp, bestMock)}>
+    <Shell route={route} level={levelFor(xp, bestMock)} uptime={days}>
       {route.name === 'not-found' ? (
         <NotFound />
       ) : route.name === 'learn' ? (
