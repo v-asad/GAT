@@ -97,3 +97,17 @@
 .set code {
   font: 600 var(--fs-sm) var(--font-mono);
 }
+.reports {
+  display: grid;
+  gap: var(--s2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.reports li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+  font-size: var(--fs-sm);
+}

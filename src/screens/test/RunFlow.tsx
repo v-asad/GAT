@@ -11,6 +11,7 @@ import { RunScreen } from '../../quiz/RunScreen'
 import { RunSummary } from '../../quiz/RunSummary'
 import { useToast } from '../../ui'
 import { duckBus } from '../../fx/bus'
+import { reportQuestion } from '../../core/report'
 
 interface Props {
   kind: RunKind
@@ -101,6 +102,14 @@ function Flow({
         setFinished(r)
       }}
       aside={<ComboMeter combo={combo} />}
+      onReport={(q) => {
+        const { state, refund } = reportQuestion(store.get(), q.id)
+        store.replace(state)
+        toast({
+          text: 'Reported. Hidden from future runs.',
+          xp: refund || undefined,
+        })
+      }}
       onQuit={() => {
         store.set(breakCombo)
         navigate(back)

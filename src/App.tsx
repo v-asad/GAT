@@ -11,6 +11,7 @@ import { SoundFx } from './fx/SoundFx'
 import { SprintRecap } from './fx/SprintTimer'
 import { Settings } from './screens/Settings'
 import { AiSettings } from './ai/AiSettings'
+import { ReportsCard } from './screens/ReportsCard'
 import { Home } from './screens/home/Home'
 import { Onboarding } from './screens/onboarding/Onboarding'
 import { QuestToaster } from './screens/home/QuestPanel'
@@ -74,7 +75,14 @@ function Root() {
           <TestHub />
         )
       ) : route.name === 'settings' ? (
-        <Settings extra={<AiSettings />} />
+        <Settings
+          extra={
+            <>
+              <AiSettings />
+              <ReportsCard />
+            </>
+          }
+        />
       ) : route.name === 'stickers' ? (
         <Stickers />
       ) : route.name === 'deploy' ? (
