@@ -1,0 +1,77 @@
+.screen-head {
+  margin-bottom: var(--s5);
+}
+.screen-head h1 {
+  margin: 0 0 var(--s2);
+  font: 700 var(--fs-2xl) / 1.05 var(--font-pixel);
+}
+.screen-head p {
+  margin: 0;
+  max-width: 62ch;
+  color: var(--text-mute);
+}
+.map__section {
+  margin-bottom: var(--s6);
+}
+.map__sechead {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  margin-bottom: var(--s3);
+}
+.map__sechead h2 {
+  margin: 0;
+  font: 700 var(--fs-xl) var(--font-pixel);
+}
+.map__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: var(--s4);
+}
+.mod {
+  display: grid;
+  gap: var(--s3);
+  align-content: start;
+  border-left-width: 10px;
+}
+.mod[data-status='reading'] {
+  border-left-color: var(--learn);
+}
+.mod[data-status='untested'] {
+  border-left-color: var(--review);
+}
+.mod[data-status='failing'] {
+  border-left-color: var(--fail);
+}
+.mod[data-status='flaky'] {
+  border-left-color: var(--xp);
+}
+.mod[data-status='passing'],
+.mod[data-status='lts'] {
+  border-left-color: var(--pass);
+}
+.mod__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: var(--s2);
+}
+.mod h3 {
+  margin: 0;
+  font: 700 var(--fs-lg) / 1.2 var(--font-body);
+}
+.mod__blurb {
+  margin: 0;
+  color: var(--text-mute);
+  font-size: var(--fs-sm);
+}
+.mod__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2);
+}
+.mod__lock {
+  font: 600 var(--fs-xs) var(--font-mono);
+  color: var(--text-mute);
+}
