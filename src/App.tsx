@@ -7,6 +7,7 @@ import { ModuleMap } from './screens/learn/ModuleMap'
 import { Lesson } from './screens/learn/Lesson'
 import { TestHub } from './screens/test/TestHub'
 import { TestGate } from './screens/test/TestGate'
+import { UnitTest } from './screens/test/UnitTest'
 import { store, useStore } from './core/store'
 import { applyTheme } from './lib/theme'
 import { ToastProvider, useToast } from './ui'
@@ -88,7 +89,7 @@ function Root() {
       ) : route.name === 'test' ? (
         route.params[0] ? (
           <TestGate id={route.params[0]}>
-            <Placeholder {...SCREENS.test} />
+            <UnitTest key={route.params[0]} id={route.params[0]} />
           </TestGate>
         ) : (
           <TestHub />
