@@ -45,3 +45,6 @@ export function lessonProgress(s: AppState, m: Module): number {
   if (l.done) return 1
   return Math.min(1, l.card / (m.cards.length + 1))
 }
+
+/** Unit tests for a module unlock once its lesson is complete. */
+export const testsUnlocked = lessonDone
