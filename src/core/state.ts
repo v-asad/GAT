@@ -18,6 +18,27 @@ export interface LessonProgress {
   doneAt?: string
 }
 
+export interface QStat {
+  /** Times answered. */
+  n: number
+  right: number
+  /** Consecutive correct answers, reset by a miss. */
+  streak: number
+  /** Last answered, epoch ms. */
+  last: number
+  lastRight: boolean
+}
+
+export interface RunRecord {
+  id: string
+  kind: string
+  module?: string
+  at: number
+  total: number
+  right: number
+  ms: number
+}
+
 export interface AppState {
   schema: number
   createdAt: string
@@ -25,6 +46,12 @@ export interface AppState {
   xp: number
   /** Lesson progress by module id. */
   lessons: Record<string, LessonProgress>
+  /** Answer history by question id. */
+  history: Record<string, QStat>
+  /** Answer tallies by module id. */
+  modStats: Record<string, { n: number; right: number }>
+  /** Finished runs, newest last. */
+  runs: RunRecord[]
 }
 
 export function defaultState(now: Date = new Date()): AppState {
@@ -34,6 +61,9 @@ export function defaultState(now: Date = new Date()): AppState {
     settings: { theme: 'system', sound: false, examDate: null, gatType: 'A' },
     xp: 0,
     lessons: {},
+    history: {},
+    modStats: {},
+    runs: [],
   }
 }
 
