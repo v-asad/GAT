@@ -58,7 +58,9 @@ function UnitTestRun({ id, onRetry }: { id: string; onRetry: () => void }) {
     <RunScreen
       title={`${m.title} · unit tests`}
       initial={run}
-      onAnswer={(q, correct, ms) => store.set((s) => answerReward(s, q, correct, ms).state)}
+      onAnswer={(q, correct, ms, hinted) =>
+        store.set((s) => answerReward(s, q, correct, ms, Date.now(), hinted).state)
+      }
       onFinish={(r) => {
         const res = runResult(r)
         const before = store.get()

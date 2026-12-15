@@ -15,6 +15,8 @@ interface Props {
   reveal?: boolean
   /** Bind A–D and 1–4 keys. */
   keys?: boolean
+  /** Option indexes removed by a hint. */
+  hidden?: number[]
 }
 
 export function QuestionView({
@@ -24,6 +26,7 @@ export function QuestionView({
   onPick,
   reveal = true,
   keys = true,
+  hidden = [],
 }: Props) {
   const locked = reveal && picked !== null
   useEffect(() => {
@@ -34,14 +37,14 @@ export function QuestionView({
       const k = e.key.toUpperCase()
       let i = LETTERS.indexOf(k as (typeof LETTERS)[number])
       if (i < 0 && /^[1-4]$/.test(k)) i = Number(k) - 1
-      if (i >= 0) {
+      if (i >= 0 && !hidden.includes(order[i])) {
         e.preventDefault()
         onPick(order[i])
       }
     }
     window.addEventListener('keydown', on)
     return () => window.removeEventListener('keydown', on)
-  }, [keys, locked, onPick, order])
+  }, [keys, locked, onPick, order, hidden])
 
   const correct = picked === q.answer
   return (
@@ -68,7 +71,8 @@ export function QuestionView({
               className="opt"
               data-state={state}
               aria-pressed={picked === oi}
-              disabled={locked}
+              disabled={locked || (hidden.includes(oi) && picked === null)}
+              data-hidden={hidden.includes(oi) || undefined}
               onClick={() => onPick(oi)}
             >
               <span className="opt__key">{LETTERS[pos]}</span>

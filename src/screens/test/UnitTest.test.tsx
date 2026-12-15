@@ -68,3 +68,16 @@ describe('XP from unit tests', () => {
     expect(store.get().xp).toBeGreaterThanOrEqual(15)
   })
 })
+
+describe('hints', () => {
+  it('removes one wrong option and halves the XP', () => {
+    render(<UnitTest id="percent" />)
+    fireEvent.click(screen.getByRole('button', { name: /hint/i }))
+    expect(document.querySelectorAll('.opt[data-hidden]')).toHaveLength(1)
+    answer(true)
+    const xp = store.get().xp
+    // base 10–30 (+5 speed) halved
+    expect(xp).toBeGreaterThanOrEqual(8)
+    expect(xp).toBeLessThanOrEqual(18)
+  })
+})
