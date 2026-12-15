@@ -9,6 +9,7 @@ import { DuckBuddy } from './fx/DuckBuddy'
 import { SoundFx } from './fx/SoundFx'
 import { Settings } from './screens/Settings'
 import { Home } from './screens/home/Home'
+import { Onboarding } from './screens/onboarding/Onboarding'
 import { QuestToaster } from './screens/home/QuestPanel'
 import { StickerWatcher } from './screens/stickers/StickerWatcher'
 import { Stickers } from './screens/stickers/Stickers'
@@ -32,6 +33,7 @@ function Root() {
   const xp = useStore((s) => s.xp)
   const bestMock = useStore((s) => s.bestMock)
   const days = useStore((s) => uptime(s))
+  const onboarded = useStore((s) => s.onboarded)
   const theme = useStore((s) => s.settings.theme)
   const toast = useToast()
   useEffect(() => applyTheme(theme), [theme])
@@ -42,7 +44,9 @@ function Root() {
   }, [toast])
   return (
     <Shell route={route} level={levelFor(xp, bestMock)} uptime={days}>
-      {route.name === 'not-found' ? (
+      {!onboarded ? (
+        <Onboarding />
+      ) : route.name === 'not-found' ? (
         <NotFound />
       ) : route.name === 'home' ? (
         <Home />
