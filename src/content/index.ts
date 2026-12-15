@@ -14,10 +14,25 @@ export const questionsFor = (moduleId: string) => BANK.filter((q) => q.module ==
 const ALL = new Map<string, Question>()
 for (const q of [...BANK, ...MODULES.flatMap((m) => m.checks)]) ALL.set(q.id, q)
 
-/** Every hand-written question for a module: the bank plus the lesson's quick checks. */
-export const unitPool = (moduleId: string): Question[] => [
-  ...questionsFor(moduleId),
-  ...(moduleById(moduleId)?.checks ?? []),
-]
+/** AI-generated questions (kept in app state) and reported ids, synced in by the app. */
+let aiQuestions: Question[] = []
+let hidden: Record<string, number> = {}
+export function syncLocalContent(ai: Question[], reported: Record<string, number>) {
+  for (const q of aiQuestions) ALL.delete(q.id)
+  aiQuestions = ai
+  for (const q of ai) ALL.set(q.id, q)
+  hidden = reported
+}
+
+/**
+ * Every usable question for a module: the bank, the lesson's quick checks and any AI questions
+ * that passed the blind re-check, minus reported ones.
+ */
+export const unitPool = (moduleId: string): Question[] =>
+  [
+    ...questionsFor(moduleId),
+    ...(moduleById(moduleId)?.checks ?? []),
+    ...aiQuestions.filter((q) => q.module === moduleId),
+  ].filter((q) => !hidden[q.id])
 
 export const questionById = (id: string): Question | undefined => ALL.get(id)
