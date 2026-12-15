@@ -15,4 +15,5 @@ n=${url##*/}
 gh pr merge "$n" --squash --delete-branch >/dev/null 2>&1
 git checkout -q dev && git pull -q
 sha=$(gh pr view "$n" --json mergeCommit -q .mergeCommit.oid)
-echo "pr=$n sha=$sha url=$url"
+info=$(gh pr view "$n" --json createdAt,mergedAt,headRefName -q '"created=\(.createdAt) merged=\(.mergedAt) branch=\(.headRefName)"')
+echo "pr=$n sha=${sha:0:7} url=$url $info"
