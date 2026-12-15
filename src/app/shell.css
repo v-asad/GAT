@@ -26,8 +26,10 @@
   text-decoration: none;
   font: 700 26px var(--font-pixel);
 }
-.uptime {
+.topbar__sprint {
   margin-left: auto;
+}
+.uptime {
   padding: 4px 8px;
   border: var(--bw-sm) solid var(--line);
   background: var(--surface);

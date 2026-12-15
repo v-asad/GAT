@@ -4,6 +4,7 @@ import { Sprite } from '../pixel/Sprite'
 import { ICON_PALETTE, NAV_ICONS } from '../pixel/icons'
 import { ProgressBar } from '../ui'
 import { href, type Route, type RouteName } from './router'
+import { SprintChip } from '../fx/SprintTimer'
 import './shell.css'
 
 const NAV: { name: RouteName; label: string }[] = [
@@ -37,6 +38,9 @@ export function Shell({
           <Duck size={36} />
           <span>GAT</span>
         </a>
+        <span className="topbar__sprint">
+          <SprintChip />
+        </span>
         <span
           className="uptime"
           data-on={uptime > 0}
