@@ -61,3 +61,15 @@ describe('shipped modules', () => {
     ])
   })
 })
+
+describe('Quant bank', () => {
+  it('has 80+ questions, at least 8 per module, across all three difficulties', () => {
+    const quant = BANK.filter((q) => MODULES.find((m) => m.id === q.module)?.section === 'quant')
+    expect(quant.length).toBeGreaterThanOrEqual(80)
+    for (const m of MODULES.filter((x) => x.section === 'quant')) {
+      const qs = quant.filter((q) => q.module === m.id)
+      expect(qs.length, m.id).toBeGreaterThanOrEqual(8)
+      expect(new Set(qs.map((q) => q.diff)), m.id).toEqual(new Set([1, 2, 3]))
+    }
+  })
+})
