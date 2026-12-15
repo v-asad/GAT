@@ -21,10 +21,13 @@ import type { Level } from '../core/levels'
 export function Shell({
   route,
   level,
+  uptime = 0,
   children,
 }: {
   route: Route
   level: Level
+  /** Daily streak in days. */
+  uptime?: number
   children: ReactNode
 }) {
   return (
@@ -34,6 +37,14 @@ export function Shell({
           <Duck size={36} />
           <span>GAT</span>
         </a>
+        <span
+          className="uptime"
+          data-on={uptime > 0}
+          title={uptime ? `${uptime}-day uptime streak` : 'Finish a run today to start your uptime'}
+          aria-label={`Uptime streak: ${uptime} days`}
+        >
+          ▲ {uptime}d
+        </span>
         <div
           className="level"
           title={
