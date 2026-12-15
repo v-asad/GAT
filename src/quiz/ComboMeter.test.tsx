@@ -44,7 +44,7 @@ describe('repeat decay', () => {
     let s = answerReward(defaultState(), q, true, 1000, now).state
     s = { ...s, combo: 0 }
     const again = answerReward(s, q, true, 1000, now + 60_000)
-    expect(again.gain).toEqual({ xp: 4, reason: 'repeat (25%)' })
+    expect(again.gain).toMatchObject({ xp: 4, reason: 'repeat (25%)' })
     const later = answerReward(s, q, true, 1000, now + 25 * 3600_000)
     expect(later.gain.xp).toBe(15)
   })

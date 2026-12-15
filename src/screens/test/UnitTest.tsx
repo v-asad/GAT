@@ -58,9 +58,13 @@ function UnitTestRun({ id, onRetry }: { id: string; onRetry: () => void }) {
     <RunScreen
       title={`${m.title} · unit tests`}
       initial={run}
-      onAnswer={(q, correct, ms, hinted) =>
-        store.set((s) => answerReward(s, q, correct, ms, Date.now(), hinted).state)
-      }
+      onAnswer={(q, correct, ms, hinted) => {
+        const { state, gain } = answerReward(store.get(), q, correct, ms, Date.now(), hinted)
+        store.replace(state)
+        if (gain.bug?.filed) toast({ text: 'Bug filed. Squash it in the backlog.', ms: 2000 })
+        if (gain.bug?.squashed)
+          toast({ text: 'Bug squashed!', xp: gain.bug.bounty ? 25 : undefined, ms: 2500 })
+      }}
       onFinish={(r) => {
         const res = runResult(r)
         const before = store.get()

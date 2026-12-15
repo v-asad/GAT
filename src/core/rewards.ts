@@ -1,5 +1,6 @@
 import type { Question } from '../content/types'
 import { recordAnswer } from './answers'
+import { bugAnswer, type BugEvent } from './bugs'
 import { isGreen, moduleStatus } from './progress'
 import type { AppState } from './state'
 import { XP, xpFor } from './xp'
@@ -7,6 +8,7 @@ import { XP, xpFor } from './xp'
 export interface Gain {
   xp: number
   reason: string
+  bug?: BugEvent
 }
 
 export const addXp = (s: AppState, n: number): AppState => (n > 0 ? { ...s, xp: s.xp + n } : s)
@@ -24,11 +26,14 @@ export function answerReward(
   const last = s.history[q.id]?.last
   const repeat = !!last && now - last < XP.repeatWindowMs
   const xp = xpFor({ type: 'answer', diff: q.diff, correct, ms, combo, repeat, hinted })
-  const next = addXp(recordAnswer(s, q, correct, now), xp)
+  const recorded = addXp(recordAnswer(s, q, correct, now), xp)
+  const { state: bugged, event } = bugAnswer(recorded, q, correct, hinted, now)
+  const bounty = event.bounty ? xpFor({ type: 'bug' }) : 0
   return {
-    state: { ...next, combo, bestCombo: Math.max(s.bestCombo, combo) },
+    state: { ...addXp(bugged, bounty), combo, bestCombo: Math.max(s.bestCombo, combo) },
     gain: {
-      xp,
+      xp: xp + bounty,
+      bug: event,
       reason: !correct ? 'miss' : repeat ? 'repeat (25%)' : hinted ? 'hinted (50%)' : 'correct',
     },
   }
