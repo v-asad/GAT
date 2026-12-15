@@ -93,6 +93,8 @@ export interface AppState {
   quests: QuestBoard | null
   /** Unlocked stickers, by id → epoch ms. */
   stickers: Record<string, number>
+  /** First-run setup finished or skipped. */
+  onboarded: boolean
 }
 
 export function defaultState(now: Date = new Date()): AppState {
@@ -128,6 +130,7 @@ export function defaultState(now: Date = new Date()): AppState {
     streak: { days: 0, best: 0, last: null },
     quests: null,
     stickers: {},
+    onboarded: false,
   }
 }
 
