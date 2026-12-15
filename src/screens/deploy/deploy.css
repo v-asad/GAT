@@ -144,3 +144,68 @@
 .deploy__last {
   margin-bottom: var(--s4);
 }
+.boss {
+  display: grid;
+  gap: var(--s3);
+  padding: var(--s4);
+  border: var(--bw) solid var(--line);
+  background: repeating-linear-gradient(0deg, transparent 0 7px, #ffffff0d 7px 8px), var(--c-night);
+  color: #fff;
+  box-shadow: var(--shadow-lg);
+}
+.boss__arena {
+  display: flex;
+  align-items: end;
+  justify-content: space-around;
+  gap: var(--s3);
+}
+.boss__fighter {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+}
+.boss__fighter[data-hit='true'] {
+  animation: hit 0.12s steps(2) infinite;
+}
+@keyframes hit {
+  50% {
+    transform: translateX(3px);
+    filter: brightness(1.6);
+  }
+}
+.boss__name {
+  font: 700 var(--fs-sm) var(--font-pixel);
+}
+.boss__vs {
+  font: 700 32px var(--font-pixel);
+  color: var(--c-sun);
+  text-shadow: 3px 3px 0 #000;
+}
+.boss__hits {
+  margin: 0;
+  font: 600 var(--fs-md) var(--font-mono);
+}
+.boss__hits b {
+  font: 700 28px var(--font-pixel);
+  color: var(--c-sun);
+}
+@media (prefers-reduced-motion: reduce) {
+  .boss__fighter[data-hit='true'] {
+    animation: none;
+  }
+}
+.deploy__boss {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s4);
+  margin-bottom: var(--s4);
+}
+.deploy__boss h2 {
+  margin: 0 0 var(--s2);
+  font: 700 var(--fs-xl) var(--font-pixel);
+}
+.deploy__boss p {
+  margin: 0;
+  max-width: 50ch;
+}
