@@ -103,3 +103,43 @@
     animation: none;
   }
 }
+.sprint-chip {
+  min-height: 34px;
+  padding: 0 10px;
+  border: var(--bw-sm) solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  font: 700 var(--fs-sm) var(--font-pixel);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+}
+.sprint-chip[data-phase='focus'] {
+  background: var(--fail);
+  color: var(--on-accent);
+}
+.sprint-chip[data-phase='break'] {
+  background: var(--review);
+  color: var(--on-accent);
+}
+.recap {
+  display: grid;
+  justify-items: center;
+  gap: var(--s3);
+  text-align: center;
+}
+.recap ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--s4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.recap b {
+  display: block;
+  font: 700 26px var(--font-pixel);
+}
+.recap p {
+  margin: 0;
+}

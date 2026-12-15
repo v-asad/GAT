@@ -7,6 +7,7 @@ import { LevelUp } from './fx/LevelUp'
 import { XpFloats } from './fx/XpFloats'
 import { DuckBuddy } from './fx/DuckBuddy'
 import { SoundFx } from './fx/SoundFx'
+import { SprintRecap } from './fx/SprintTimer'
 import { Settings } from './screens/Settings'
 import { Home } from './screens/home/Home'
 import { Onboarding } from './screens/onboarding/Onboarding'
@@ -93,6 +94,7 @@ export default function App() {
       <LevelUp />
       <DuckBuddy />
       <SoundFx />
+      <SprintRecap />
       <QuestToaster />
       <StickerWatcher />
     </ToastProvider>

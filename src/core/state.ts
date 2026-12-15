@@ -2,6 +2,7 @@ import type { Theme } from '../lib/theme'
 import type { Bug } from './bugs'
 import type { Ladder } from './picker'
 import type { Streak } from './streak'
+import { idleSprint, type SprintState } from './sprint'
 import type { QuestBoard } from './quests'
 import type { ActiveMock, MockResult } from './mock'
 import type { Question, Section } from '../content/types'
@@ -97,6 +98,8 @@ export interface AppState {
   onboarded: boolean
   /** Plan blocks ticked off by hand, by block id. */
   planTicks: Record<string, boolean>
+  /** Focus sprint timer. */
+  sprint: SprintState
 }
 
 export function defaultState(now: Date = new Date()): AppState {
@@ -134,6 +137,7 @@ export function defaultState(now: Date = new Date()): AppState {
     stickers: {},
     onboarded: false,
     planTicks: {},
+    sprint: idleSprint(),
   }
 }
 
