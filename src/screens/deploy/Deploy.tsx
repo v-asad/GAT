@@ -5,6 +5,7 @@ import { Duck } from '../../pixel/Duck'
 import { Button, Card } from '../../ui'
 import { Exam } from './Exam'
 import { BossFight } from './BossFight'
+import { Postmortem } from './Postmortem'
 import { Proctor } from '../../pixel/Proctor'
 import { RELEASE_GATE_SCORE } from '../../core/levels'
 import './deploy.css'
@@ -14,10 +15,11 @@ export function Deploy() {
   const mock = useStore((s) => s.mock)
   const mocks = useStore((s) => s.mocks)
   const [lastId, setLastId] = useState<string | null>(null)
+  const [viewId, setViewId] = useState<string | null>(null)
   const start = (kind: MockKind) => store.set((s) => ({ ...s, mock: buildMock(s, kind) }))
 
   if (mock) return <Exam mock={mock} onSubmitted={setLastId} />
-  const last = mocks.find((m) => m.id === lastId)
+  const last = mocks.find((m) => m.id === (viewId ?? lastId))
   return (
     <div className="deploy">
       <header className="screen-head">
@@ -27,6 +29,7 @@ export function Deploy() {
       {last ? (
         <div className="deploy__last">
           <BossFight result={last} />
+          <Postmortem result={last} />
         </div>
       ) : (
         <Card tone="lg" className="deploy__boss">
@@ -52,6 +55,20 @@ export function Deploy() {
           </Card>
         ))}
       </div>
+      {mocks.length > 0 && (
+        <section className="deploy__history" aria-labelledby="hist-h">
+          <h2 id="hist-h">Deploy history</h2>
+          <ul>
+            {[...mocks].reverse().map((m) => (
+              <li key={m.id}>
+                <button type="button" className="linkish" onClick={() => setViewId(m.id)}>
+                  {new Date(m.at).toLocaleString()} · {m.kind} · <b>{m.score}%</b>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </div>
   )
 }
