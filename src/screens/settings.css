@@ -50,3 +50,40 @@
 .toggle input:checked::after {
   left: 26px;
 }
+.field {
+  display: grid;
+  gap: 4px;
+  font-weight: 600;
+  font-size: var(--fs-sm);
+}
+.field input,
+.field select {
+  min-height: var(--tap);
+  padding: 0 var(--s3);
+  border: var(--bw) solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  font: 500 var(--fs-md) var(--font-body);
+}
+.field--inline {
+  grid-template-columns: 140px 110px;
+  align-items: center;
+}
+.weights {
+  display: grid;
+  gap: var(--s2);
+  margin: 0;
+  padding: var(--s3);
+  border: var(--bw-sm) dashed var(--line);
+}
+.weights legend {
+  padding: 0 var(--s2);
+  font-weight: 700;
+}
+.weights .btn {
+  justify-self: start;
+}
+.set__help[data-bad='true'] {
+  color: var(--fail);
+  font-weight: 700;
+}
