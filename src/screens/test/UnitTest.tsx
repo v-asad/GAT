@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { href, navigate } from '../../app/router'
 import { moduleById, unitPool } from '../../content'
+import { pickQuestions } from '../../core/picker'
 import { nextModule } from '../../core/progress'
 import { recordRun } from '../../core/answers'
 import { answerReward, breakCombo, payOnce, statusReward } from '../../core/rewards'
@@ -24,8 +25,9 @@ function UnitTestRun({ id, onRetry }: { id: string; onRetry: () => void }) {
   const toast = useToast()
   const m = moduleById(id)!
   const [run] = useState(() => {
-    const r = startRun('unit', unitPool(id), { module: id })
-    return { ...r, items: r.items.slice(0, RUN_SIZE) }
+    const picked = pickQuestions(unitPool(id), RUN_SIZE, store.get())
+    // keep the adaptive order: due bugs and unseen questions first
+    return startRun('unit', picked, { module: id, shuffleQuestions: false })
   })
   const [finished, setFinished] = useState<Run | null>(null)
 

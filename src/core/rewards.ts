@@ -2,6 +2,7 @@ import type { Question } from '../content/types'
 import { recordAnswer } from './answers'
 import { bugAnswer, type BugEvent } from './bugs'
 import { touchSession } from './leitner'
+import { climb } from './picker'
 import { isGreen, moduleStatus } from './progress'
 import type { AppState } from './state'
 import { XP, xpFor } from './xp'
@@ -32,7 +33,12 @@ export function answerReward(
   const { state: bugged, event } = bugAnswer(recorded, q, correct, hinted, now)
   const bounty = event.bounty ? xpFor({ type: 'bug' }) : 0
   return {
-    state: { ...addXp(bugged, bounty), combo, bestCombo: Math.max(s.bestCombo, combo) },
+    state: {
+      ...addXp(bugged, bounty),
+      combo,
+      bestCombo: Math.max(s.bestCombo, combo),
+      ladder: { ...bugged.ladder, [q.module]: climb(bugged.ladder[q.module], correct) },
+    },
     gain: {
       xp: xp + bounty,
       bug: event,
