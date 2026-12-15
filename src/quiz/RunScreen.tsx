@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState, type ReactNode } from 'react'
 import { questionById } from '../content'
 import type { Question } from '../content/types'
 import { Button, Chip, Modal, ProgressBar } from '../ui'
-import { advance, answerCurrent, isOver, type Run } from './engine'
+import { advance, answerCurrent, isOver, skipCurrent, type Run } from './engine'
 import { QuestionView } from './QuestionView'
 
 const DIFF = { 1: 'easy', 2: 'medium', 3: 'hard' } as const
@@ -57,6 +57,13 @@ export function RunScreen({ title, initial, onAnswer, onFinish, onQuit, aside, b
     [q, answered, run, onAnswer],
   )
 
+  const skip = () => {
+    if (!q || answered) return
+    const r = skipCurrent(run)
+    setRun(r)
+    onAnswer?.(q, false, r.items[r.i].ms ?? 0)
+  }
+
   if (!item || !q) return null
   const done = run.items.filter((x) => x.picked !== null).length
   return (
@@ -88,6 +95,11 @@ export function RunScreen({ title, initial, onAnswer, onFinish, onQuit, aside, b
         <Button variant="secondary" size="sm" onClick={() => setQuitting(true)}>
           Quit run
         </Button>
+        {!answered && (
+          <Button variant="secondary" size="sm" onClick={skip}>
+            Skip
+          </Button>
+        )}
         {answered && (
           <Button onClick={next} autoFocus>
             {run.i + 1 === run.items.length ? 'See results' : 'Next'} <kbd>⏎</kbd>

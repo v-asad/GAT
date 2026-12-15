@@ -188,3 +188,80 @@
 .row--start {
   justify-content: flex-start;
 }
+.combo {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border: var(--bw-sm) solid var(--line);
+  background: var(--surface);
+  font: 700 var(--fs-sm) var(--font-pixel);
+  box-shadow: var(--shadow-sm);
+  animation: pop var(--dur) var(--ease-step);
+}
+.combo[data-tier='1.5'] {
+  background: var(--xp);
+  color: var(--on-accent);
+}
+.combo[data-tier='2'] {
+  background: var(--c-orange);
+  color: var(--on-accent);
+}
+.combo[data-tier='3'] {
+  background: var(--fail);
+  color: var(--on-accent);
+  animation:
+    pop var(--dur) var(--ease-step),
+    pulse 0.8s steps(2) infinite;
+}
+.combo--broke {
+  position: relative;
+  background: var(--c-ink);
+  color: #fff;
+  animation: glitch 0.3s steps(2) 3;
+}
+.combo--broke::before,
+.combo--broke::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 3px 10px;
+  overflow: hidden;
+}
+.combo--broke::before {
+  color: var(--c-sky);
+  transform: translate(-2px, 0);
+  clip-path: inset(0 0 55% 0);
+}
+.combo--broke::after {
+  color: var(--fail);
+  transform: translate(2px, 0);
+  clip-path: inset(55% 0 0 0);
+}
+@keyframes pop {
+  50% {
+    transform: scale(1.15);
+  }
+}
+@keyframes pulse {
+  50% {
+    box-shadow: 0 0 0 3px var(--xp);
+  }
+}
+@keyframes glitch {
+  25% {
+    transform: translate(-3px, 1px) skewX(-8deg);
+  }
+  75% {
+    transform: translate(3px, -1px) skewX(8deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .combo,
+  .combo--broke {
+    animation: none;
+  }
+  .combo--broke::before,
+  .combo--broke::after {
+    display: none;
+  }
+}

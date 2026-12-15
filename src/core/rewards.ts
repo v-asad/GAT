@@ -18,9 +18,14 @@ export function answerReward(
   ms: number,
   now = Date.now(),
 ): { state: AppState; gain: Gain } {
-  const xp = xpFor({ type: 'answer', diff: q.diff, correct, ms })
+  const combo = correct ? s.combo + 1 : 0
+  const xp = xpFor({ type: 'answer', diff: q.diff, correct, ms, combo })
+  const next = addXp(recordAnswer(s, q, correct, now), xp)
   return {
-    state: addXp(recordAnswer(s, q, correct, now), xp),
+    state: { ...next, combo, bestCombo: Math.max(s.bestCombo, combo) },
     gain: { xp, reason: correct ? (ms < 60_000 ? 'correct + speed bonus' : 'correct') : 'miss' },
   }
 }
+
+/** A skipped question breaks the combo. */
+export const breakCombo = (s: AppState): AppState => (s.combo ? { ...s, combo: 0 } : s)

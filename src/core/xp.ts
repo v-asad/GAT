@@ -11,7 +11,19 @@ export const XP = {
   lts: 200,
   quest: 75,
   mockPerPoint: 5,
+  /** [answers in a row, multiplier], highest first. */
+  combo: [
+    [10, 3],
+    [6, 2],
+    [3, 1.5],
+  ] as const,
 } as const
+
+/** XP multiplier for a run of `inRow` correct answers (including the current one). */
+export function comboMultiplier(inRow: number): number {
+  for (const [n, m] of XP.combo) if (inRow >= n) return m
+  return 1
+}
 
 export type XpEvent =
   | {
@@ -19,6 +31,8 @@ export type XpEvent =
       diff: Difficulty
       correct: boolean
       ms: number
+      /** Correct answers in a row, including this one. */
+      combo?: number
     }
   | { type: 'bug' }
   | { type: 'lesson' }
@@ -32,7 +46,8 @@ export function xpFor(e: XpEvent): number {
   switch (e.type) {
     case 'answer': {
       if (!e.correct) return 0
-      return XP.base[e.diff] + (e.ms < XP.speedLimitMs ? XP.speedBonus : 0)
+      const raw = XP.base[e.diff] + (e.ms < XP.speedLimitMs ? XP.speedBonus : 0)
+      return Math.round(raw * comboMultiplier(e.combo ?? 1))
     }
     case 'bug':
       return XP.bug
