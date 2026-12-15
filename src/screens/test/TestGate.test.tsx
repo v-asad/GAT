@@ -20,7 +20,7 @@ describe('unit-test unlock', () => {
     )
     expect(screen.getByText('secret runner')).toBeInTheDocument()
     expect(screen.getAllByRole('link', { name: 'Run' })).toHaveLength(1)
-    expect(screen.getAllByRole('link', { name: /read lesson first/i })).toHaveLength(9)
+    expect(screen.getAllByRole('link', { name: /read lesson first/i })).toHaveLength(14)
   })
   it('persists lesson progress in localStorage', () => {
     store.set((s) => ({ ...s, lessons: { algebra: { card: 2, done: false } } }))
