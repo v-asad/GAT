@@ -1,4 +1,6 @@
 import type { Theme } from '../lib/theme'
+import type { Bug } from './bugs'
+import type { Ladder } from './picker'
 
 /** Bump when the shape changes, and add a step to MIGRATIONS. */
 export const SCHEMA_VERSION = 1
@@ -59,6 +61,14 @@ export interface AppState {
   bestMock: number
   /** One-off rewards already paid, by key (e.g. green:percent). */
   paid: Record<string, number>
+  /** Bug backlog by question id. */
+  bugs: Record<string, Bug>
+  /** Study session counter; a new session starts after 30 idle minutes. */
+  session: number
+  /** Last activity, epoch ms. */
+  lastActive: number
+  /** Difficulty ladder per module. */
+  ladder: Record<string, Ladder>
 }
 
 export function defaultState(now: Date = new Date()): AppState {
@@ -75,6 +85,10 @@ export function defaultState(now: Date = new Date()): AppState {
     bestCombo: 0,
     bestMock: 0,
     paid: {},
+    bugs: {},
+    session: 1,
+    lastActive: 0,
+    ladder: {},
   }
 }
 

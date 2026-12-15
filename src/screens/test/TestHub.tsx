@@ -3,6 +3,7 @@ import { modulesIn } from '../../content'
 import { SECTIONS } from '../../content/types'
 import { moduleStatus, STATUS_LABEL, STATUS_TONE, testsUnlocked } from '../../core/progress'
 import { useStore } from '../../core/store'
+import { greenModules, INTEGRATION_MIN_GREEN } from '../../core/integration'
 import { Chip } from '../../ui'
 import '../learn/learn.css'
 import './test.css'
@@ -16,6 +17,7 @@ export function TestHub() {
         <h1>Unit tests</h1>
         <p>10-question runs per module. Score 80% to turn the build green.</p>
       </header>
+      <IntegrationCard green={greenModules(state).length} />
       {SECTIONS.map((sec) => {
         const mods = modulesIn(sec.id)
         if (!mods.length) return null
@@ -48,6 +50,29 @@ export function TestHub() {
           </section>
         )
       })}
+    </div>
+  )
+}
+
+function IntegrationCard({ green }: { green: number }) {
+  const open = green >= INTEGRATION_MIN_GREEN
+  return (
+    <div className="suite suite--int" data-locked={!open}>
+      <span className="suite__name">
+        Integration tests
+        <small>
+          {open
+            ? `15 mixed questions across your ${green} passing modules`
+            : `Unlocks at ${INTEGRATION_MIN_GREEN} passing modules (${green}/${INTEGRATION_MIN_GREEN})`}
+        </small>
+      </span>
+      {open ? (
+        <a className="btn btn--sm btn--xp" href={href('test', 'integration')}>
+          Run mixed
+        </a>
+      ) : (
+        <Chip>🔒 locked</Chip>
+      )}
     </div>
   )
 }

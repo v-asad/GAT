@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { Shell } from './app/Shell'
 import { levelFor } from './core/levels'
+import { touchSession } from './core/leitner'
 import { LevelUp } from './fx/LevelUp'
 import { XpFloats } from './fx/XpFloats'
 import { useRoute } from './app/router'
@@ -11,6 +12,9 @@ import { Lesson } from './screens/learn/Lesson'
 import { TestHub } from './screens/test/TestHub'
 import { TestGate } from './screens/test/TestGate'
 import { UnitTest } from './screens/test/UnitTest'
+import { Integration } from './screens/test/Integration'
+import { Bugs } from './screens/bugs/Bugs'
+import { Squash } from './screens/bugs/Squash'
 import { store, useStore } from './core/store'
 import { applyTheme } from './lib/theme'
 import { ToastProvider, useToast } from './ui'
@@ -67,6 +71,7 @@ function Root() {
   const theme = useStore((s) => s.settings.theme)
   const toast = useToast()
   useEffect(() => applyTheme(theme), [theme])
+  useEffect(() => store.set((s) => touchSession(s)), [])
   useEffect(() => {
     if (store.recovered)
       toast({ text: 'Saved data was unreadable, so it was backed up and reset.', ms: 6000 })
@@ -82,12 +87,20 @@ function Root() {
           <ModuleMap />
         )
       ) : route.name === 'test' ? (
-        route.params[0] ? (
+        route.params[0] === 'integration' ? (
+          <Integration key={route.params.join('/')} />
+        ) : route.params[0] ? (
           <TestGate id={route.params[0]}>
             <UnitTest key={route.params[0]} id={route.params[0]} />
           </TestGate>
         ) : (
           <TestHub />
+        )
+      ) : route.name === 'bugs' ? (
+        route.params[0] === 'squash' ? (
+          <Squash />
+        ) : (
+          <Bugs />
         )
       ) : (
         <Placeholder {...SCREENS[route.name]} />
