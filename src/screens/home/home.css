@@ -30,3 +30,209 @@
   font: 600 var(--fs-xs) var(--font-mono);
   color: var(--text-mute);
 }
+.ready h2 {
+  margin: 0;
+  font: 700 var(--fs-lg) var(--font-pixel);
+}
+.ready__score {
+  margin: var(--s2) 0;
+  font: 700 56px / 1 var(--font-pixel);
+  color: var(--primary);
+}
+.ready__score small {
+  font-size: var(--fs-lg);
+  color: var(--text-mute);
+}
+.ready__track {
+  position: relative;
+  height: 16px;
+  border: var(--bw-sm) solid var(--line);
+  background: var(--zone);
+}
+.ready__range {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: color-mix(in srgb, var(--primary) 35%, transparent);
+}
+.ready__dot {
+  position: absolute;
+  top: -5px;
+  width: 6px;
+  height: 22px;
+  margin-left: -3px;
+  background: var(--line);
+}
+.ready__range-text {
+  margin: var(--s2) 0;
+  font: 600 var(--fs-xs) var(--font-mono);
+  color: var(--text-mute);
+}
+.ready__secs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-sm);
+}
+.ready__secs small {
+  color: var(--text-mute);
+}
+.home__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--s4);
+  align-items: start;
+}
+.plan {
+  display: grid;
+  gap: var(--s3);
+}
+.plan__day h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2);
+  margin: 0 0 var(--s3);
+  font: 700 var(--fs-lg) var(--font-pixel);
+}
+.plan__day h3 small {
+  font: 600 var(--fs-xs) var(--font-mono);
+  color: var(--text-mute);
+}
+.plan__day ul {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.plan__day li {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  min-height: 36px;
+}
+.plan__day li input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--c-lime);
+}
+.plan__day li[data-done='true'] a {
+  text-decoration: line-through;
+  color: var(--text-mute);
+}
+.plan__day a {
+  color: var(--text);
+  font-weight: 600;
+}
+.plan__min {
+  margin-left: auto;
+  font: 600 var(--fs-xs) var(--font-mono);
+  color: var(--text-mute);
+}
+.plan__morning {
+  border-left: 10px solid var(--xp);
+}
+.plan__morning ol {
+  margin: 0;
+  padding-left: 1.2em;
+  line-height: 1.7;
+}
+.home {
+  display: grid;
+  gap: var(--s5);
+}
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s4);
+  background:
+    linear-gradient(transparent 0 0), color-mix(in srgb, var(--primary) 8%, var(--surface));
+}
+.hero__text {
+  flex: 1;
+  min-width: 220px;
+}
+.hero__text h1 {
+  margin: 0;
+  font: 700 var(--fs-2xl) / 1.05 var(--font-pixel);
+}
+.hero__kicker {
+  margin: 0 0 4px;
+  font: 700 var(--fs-xs) var(--font-mono);
+  color: var(--text-mute);
+}
+.hero__cd {
+  margin: var(--s2) 0 0;
+  font: 600 var(--fs-md) var(--font-mono);
+}
+.hero__cd b {
+  font: 700 26px var(--font-pixel);
+  color: var(--primary);
+}
+.hero__go {
+  white-space: normal;
+  text-align: left;
+}
+.hero__clear {
+  margin: 0;
+  font-weight: 700;
+}
+.queue h2 {
+  margin: 0 0 var(--s3);
+  font: 700 var(--fs-xl) var(--font-pixel);
+}
+.queue ol {
+  display: grid;
+  gap: var(--s2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: q;
+}
+.queue li a {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: var(--s3);
+  padding: var(--s3);
+  border: var(--bw) solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+  box-shadow: var(--shadow-sm);
+  counter-increment: q;
+}
+.queue li a::before {
+  content: counter(q);
+  grid-row: span 2;
+  align-self: center;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border: var(--bw-sm) solid var(--line);
+  background: var(--xp);
+  color: var(--on-accent);
+  font: 700 var(--fs-sm) var(--font-pixel);
+}
+.queue li:first-child a {
+  border-left-width: 10px;
+  border-left-color: var(--xp);
+}
+.queue li a span {
+  font: 600 var(--fs-xs) var(--font-mono);
+  color: var(--text-mute);
+}
+.queue li a:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: var(--shadow);
+}
+.queue__plan {
+  display: inline-block;
+  margin-top: var(--s3);
+  font: 600 var(--fs-sm) var(--font-mono);
+}

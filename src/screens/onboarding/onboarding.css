@@ -1,0 +1,39 @@
+.onb {
+  display: grid;
+  justify-items: center;
+  padding-top: var(--s4);
+}
+.onb > .run {
+  width: 100%;
+}
+.onb__card {
+  display: grid;
+  gap: var(--s4);
+  width: min(640px, 100%);
+}
+.guide {
+  display: flex;
+  align-items: start;
+  gap: var(--s3);
+}
+.guide__bubble {
+  position: relative;
+  padding: var(--s3) var(--s4);
+  border: var(--bw) solid var(--line);
+  background: var(--zone);
+  line-height: 1.5;
+}
+.guide__bubble p {
+  margin: 0 0 var(--s2);
+}
+.guide__bubble p:last-child {
+  margin: 0;
+}
+.onb__skip {
+  margin-right: auto;
+}
+@media (max-width: 480px) {
+  .guide {
+    flex-direction: column;
+  }
+}
