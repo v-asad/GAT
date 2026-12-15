@@ -1,0 +1,52 @@
+.settings {
+  display: grid;
+  gap: var(--s4);
+  max-width: 720px;
+}
+.set {
+  display: grid;
+  gap: var(--s3);
+}
+.set h2 {
+  margin: 0;
+  font: 700 var(--fs-lg) var(--font-pixel);
+}
+.set__help {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--text-mute);
+}
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  min-height: var(--tap);
+  font-weight: 600;
+  cursor: pointer;
+}
+.toggle input {
+  appearance: none;
+  position: relative;
+  width: 52px;
+  height: 28px;
+  margin: 0;
+  border: var(--bw) solid var(--line);
+  background: var(--zone);
+  cursor: pointer;
+}
+.toggle input::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  background: var(--line);
+  transition: left var(--dur-fast) var(--ease-step);
+}
+.toggle input:checked {
+  background: var(--pass);
+}
+.toggle input:checked::after {
+  left: 26px;
+}

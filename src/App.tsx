@@ -6,6 +6,8 @@ import { uptime } from './core/streak'
 import { LevelUp } from './fx/LevelUp'
 import { XpFloats } from './fx/XpFloats'
 import { DuckBuddy } from './fx/DuckBuddy'
+import { SoundFx } from './fx/SoundFx'
+import { Settings } from './screens/Settings'
 import { QuestToaster } from './screens/home/QuestPanel'
 import { StickerWatcher } from './screens/stickers/StickerWatcher'
 import { Stickers } from './screens/stickers/Stickers'
@@ -103,6 +105,8 @@ function Root() {
         ) : (
           <TestHub />
         )
+      ) : route.name === 'settings' ? (
+        <Settings />
       ) : route.name === 'stickers' ? (
         <Stickers />
       ) : route.name === 'deploy' ? (
@@ -127,6 +131,7 @@ export default function App() {
       <XpFloats />
       <LevelUp />
       <DuckBuddy />
+      <SoundFx />
       <QuestToaster />
       <StickerWatcher />
     </ToastProvider>
