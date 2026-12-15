@@ -1,0 +1,44 @@
+.lid {
+  position: relative;
+  padding: var(--s5);
+  border: var(--bw) solid var(--line);
+  border-radius: 18px;
+  background: linear-gradient(135deg, #9aa0b5, #c5c9d6 45%, #9aa0b5);
+  box-shadow: var(--shadow-lg);
+}
+.lid__logo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 96px;
+  color: #ffffff55;
+  pointer-events: none;
+}
+.lid__grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: var(--s4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sticker {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  text-align: center;
+  filter: drop-shadow(2px 3px 0 #14121f55);
+}
+.sticker[data-locked='true'] {
+  opacity: 0.75;
+  filter: none;
+}
+.sticker__name {
+  padding: 2px 6px;
+  background: var(--surface);
+  border: var(--bw-sm) solid var(--line);
+  color: var(--text);
+  font: 600 11.5px / 1.3 var(--font-mono);
+}

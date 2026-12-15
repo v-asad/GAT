@@ -91,6 +91,8 @@ export interface AppState {
   streak: Streak
   /** Today's quests; replaced after local midnight. */
   quests: QuestBoard | null
+  /** Unlocked stickers, by id → epoch ms. */
+  stickers: Record<string, number>
 }
 
 export function defaultState(now: Date = new Date()): AppState {
@@ -125,6 +127,7 @@ export function defaultState(now: Date = new Date()): AppState {
     forceDeploy: false,
     streak: { days: 0, best: 0, last: null },
     quests: null,
+    stickers: {},
   }
 }
 
