@@ -19,10 +19,21 @@ interface Props {
   aside?: ReactNode
   /** Extra content under the explanation, e.g. XP earned. */
   below?: ReactNode
+  /** Reports the current question as broken. Unanswered reported questions are skipped. */
+  onReport?: (q: Question) => void
 }
 
 /** Plays a run one question at a time with instant feedback. Keys: A–D or 1–4, Enter for next. */
-export function RunScreen({ title, initial, onAnswer, onFinish, onQuit, aside, below }: Props) {
+export function RunScreen({
+  title,
+  initial,
+  onAnswer,
+  onFinish,
+  onQuit,
+  aside,
+  below,
+  onReport,
+}: Props) {
   const [run, setRun] = useState(initial)
   const [quitting, setQuitting] = useState(false)
   /** Hint used per question id: the hidden wrong option, or -1 for an "ask the duck" hint. */
@@ -72,6 +83,12 @@ export function RunScreen({ title, initial, onAnswer, onFinish, onQuit, aside, b
     setHints({ ...hints, [q.id]: wrong[wrong.length - 1] })
   }
 
+  const report = () => {
+    if (!q || !onReport) return
+    onReport(q)
+    if (!answered) next()
+  }
+
   if (!item || !q) return null
   const done = run.items.filter((x) => x.picked !== null).length
   return (
@@ -108,9 +125,21 @@ export function RunScreen({ title, initial, onAnswer, onFinish, onQuit, aside, b
       />
       {answered && below}
       <footer className="run__foot">
-        <Button variant="secondary" size="sm" onClick={() => setQuitting(true)}>
-          Quit run
-        </Button>
+        <span className="run__tools">
+          <Button variant="secondary" size="sm" onClick={() => setQuitting(true)}>
+            Quit run
+          </Button>
+          {onReport && (
+            <Button
+              variant="secondary"
+              size="sm"
+              title="Wrong answer, typo or unclear? Hide it and get back any XP it cost you."
+              onClick={report}
+            >
+              ⚑ Report
+            </Button>
+          )}
+        </span>
         {!answered && (
           <span className="run__tools">
             <Button
