@@ -2,6 +2,7 @@ import { useState } from 'react'
 import type { Module } from '../../content/types'
 import { QuestionView } from '../../quiz/QuestionView'
 import { Button, Card, Chip } from '../../ui'
+import { AskDuck } from '../../ai/AskDuck'
 
 /** 2–3 questions at the end of a lesson with instant feedback. Calls onDone(correctCount). */
 export function QuickChecks({
@@ -31,6 +32,7 @@ export function QuickChecks({
           if (p === q.answer) setRight((r) => r + 1)
         }}
       />
+      <AskDuck key={`ask-${q.id}`} question={q} answered={picked !== null} />
       {picked !== null &&
         (last ? (
           <Button variant="pass" onClick={() => onDone(right)}>

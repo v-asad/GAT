@@ -4,6 +4,7 @@ import type { Question } from '../content/types'
 import { Button, Chip, Modal, ProgressBar } from '../ui'
 import { advance, answerCurrent, isOver, skipCurrent, type Run } from './engine'
 import { QuestionView } from './QuestionView'
+import { AskDuck } from '../ai/AskDuck'
 
 const DIFF = { 1: 'easy', 2: 'medium', 3: 'hard' } as const
 
@@ -24,7 +25,7 @@ interface Props {
 export function RunScreen({ title, initial, onAnswer, onFinish, onQuit, aside, below }: Props) {
   const [run, setRun] = useState(initial)
   const [quitting, setQuitting] = useState(false)
-  /** Hidden wrong option per question id, when a hint was used. */
+  /** Hint used per question id: the hidden wrong option, or -1 for an "ask the duck" hint. */
   const [hints, setHints] = useState<Record<string, number>>({})
   const item = run.items[run.i]
   const q = item ? questionById(item.qid) : undefined
@@ -66,7 +67,7 @@ export function RunScreen({ title, initial, onAnswer, onFinish, onQuit, aside, b
     onAnswer?.(q, false, r.items[r.i].ms ?? 0, q.id in hints)
   }
   const hint = () => {
-    if (!q || answered || q.id in hints) return
+    if (!q || answered || (hints[q.id] ?? -1) >= 0) return
     const wrong = item.order.filter((o) => o !== q.answer)
     setHints({ ...hints, [q.id]: wrong[wrong.length - 1] })
   }
@@ -96,7 +97,14 @@ export function RunScreen({ title, initial, onAnswer, onFinish, onQuit, aside, b
         picked={item.picked === -1 ? null : item.picked}
         onPick={pick}
         keys={!quitting}
-        hidden={q.id in hints ? [hints[q.id]] : []}
+        hidden={(hints[q.id] ?? -1) >= 0 ? [hints[q.id]] : []}
+      />
+      <AskDuck
+        key={`ask-${item.qid}`}
+        question={q}
+        order={item.order}
+        answered={answered}
+        onHint={() => setHints((h) => (q.id in h ? h : { ...h, [q.id]: -1 }))}
       />
       {answered && below}
       <footer className="run__foot">
@@ -109,7 +117,7 @@ export function RunScreen({ title, initial, onAnswer, onFinish, onQuit, aside, b
               variant="secondary"
               size="sm"
               onClick={hint}
-              disabled={q.id in hints}
+              disabled={(hints[q.id] ?? -1) >= 0}
               title="Removes one wrong option. Halves the XP for this question."
             >
               Hint (½ XP)
