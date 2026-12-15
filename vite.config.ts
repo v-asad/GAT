@@ -9,5 +9,11 @@ export default defineConfig({
     environment: 'jsdom',
     setupFiles: ['./src/test/setup.ts'],
     css: false,
+    coverage: {
+      provider: 'v8',
+      // Reward rules must stay fully covered.
+      include: ['src/core/xp.ts'],
+      thresholds: { lines: 100, functions: 100, branches: 100, statements: 100 },
+    },
   },
 })

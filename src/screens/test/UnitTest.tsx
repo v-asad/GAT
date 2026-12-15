@@ -2,7 +2,8 @@ import { useState } from 'react'
 import { href, navigate } from '../../app/router'
 import { moduleById, unitPool } from '../../content'
 import { nextModule } from '../../core/progress'
-import { recordAnswer, recordRun } from '../../core/answers'
+import { recordRun } from '../../core/answers'
+import { answerReward } from '../../core/rewards'
 import { store } from '../../core/store'
 import { startRun, runResult, type Run } from '../../quiz/engine'
 import { RunScreen } from '../../quiz/RunScreen'
@@ -54,7 +55,7 @@ function UnitTestRun({ id, onRetry }: { id: string; onRetry: () => void }) {
     <RunScreen
       title={`${m.title} · unit tests`}
       initial={run}
-      onAnswer={(q, correct) => store.set((s) => recordAnswer(s, q, correct))}
+      onAnswer={(q, correct, ms) => store.set((s) => answerReward(s, q, correct, ms).state)}
       onFinish={(r) => {
         const res = runResult(r)
         store.set((s) =>
