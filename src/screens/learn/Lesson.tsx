@@ -1,6 +1,8 @@
 import { href } from '../../app/router'
 import { moduleById } from '../../content'
 import { completeLesson } from '../../core/lessons'
+import { addXp } from '../../core/rewards'
+import { xpFor } from '../../core/xp'
 import { store, useStore } from '../../core/store'
 import { Duck } from '../../pixel/Duck'
 import { Card, useToast } from '../../ui'
@@ -22,8 +24,10 @@ export function Lesson({ id }: { id: string }) {
             module={m}
             onDone={() => {
               const was = store.get().lessons[m.id]?.done
-              store.set((s) => completeLesson(s, m.id))
-              if (!was) toast({ text: `Unit tests unlocked: ${m.title}` })
+              if (was) return
+              const xp = xpFor({ type: 'lesson' })
+              store.set((s) => addXp(completeLesson(s, m.id), xp))
+              toast({ text: `Docs read. Unit tests unlocked: ${m.title}`, xp })
             }}
           />
           {done && (
