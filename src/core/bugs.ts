@@ -1,4 +1,5 @@
 import type { Question } from '../content/types'
+import { reschedule } from './leitner'
 import type { AppState } from './state'
 
 /** Clean (correct, unhinted) answers in a row needed to squash a bug. */
@@ -46,28 +47,34 @@ export function bugAnswer(
 ): { state: AppState; event: BugEvent } {
   const b = s.bugs[q.id]
   if (!correct) {
-    const bug: Bug = {
-      qid: q.id,
-      module: q.module,
-      createdAt: b?.createdAt ?? now,
-      misses: (b?.misses ?? 0) + 1,
-      clean: 0,
-      box: 0,
-      due: now,
-      session: s.session,
-    }
+    const bug = reschedule(
+      {
+        qid: q.id,
+        module: q.module,
+        createdAt: b?.createdAt ?? now,
+        misses: (b?.misses ?? 0) + 1,
+        clean: 0,
+        box: 0,
+        due: now,
+        session: s.session,
+      },
+      false,
+      now,
+      s.session,
+    )
     return { state: { ...s, bugs: { ...s.bugs, [q.id]: bug } }, event: { filed: !b || !isOpen(b) } }
   }
   if (!b || !isOpen(b)) return { state: s, event: {} }
   const clean = hinted ? b.clean : b.clean + 1
+  const moved = reschedule(b, !hinted, now, s.session)
   if (clean < SQUASH_AFTER)
-    return { state: { ...s, bugs: { ...s.bugs, [q.id]: { ...b, clean } } }, event: {} }
+    return { state: { ...s, bugs: { ...s.bugs, [q.id]: { ...moved, clean } } }, event: {} }
   const key = `bug:${q.id}`
   const bounty = !s.paid[key]
   return {
     state: {
       ...s,
-      bugs: { ...s.bugs, [q.id]: { ...b, clean, squashedAt: now } },
+      bugs: { ...s.bugs, [q.id]: { ...moved, clean, squashedAt: now } },
       paid: bounty ? { ...s.paid, [key]: now } : s.paid,
     },
     event: { squashed: true, bounty },

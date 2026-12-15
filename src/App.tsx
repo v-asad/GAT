@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { Shell } from './app/Shell'
 import { levelFor } from './core/levels'
+import { touchSession } from './core/leitner'
 import { LevelUp } from './fx/LevelUp'
 import { XpFloats } from './fx/XpFloats'
 import { useRoute } from './app/router'
@@ -67,6 +68,7 @@ function Root() {
   const theme = useStore((s) => s.settings.theme)
   const toast = useToast()
   useEffect(() => applyTheme(theme), [theme])
+  useEffect(() => store.set((s) => touchSession(s)), [])
   useEffect(() => {
     if (store.recovered)
       toast({ text: 'Saved data was unreadable, so it was backed up and reset.', ms: 6000 })

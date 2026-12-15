@@ -1,6 +1,7 @@
 import type { Question } from '../content/types'
 import { recordAnswer } from './answers'
 import { bugAnswer, type BugEvent } from './bugs'
+import { touchSession } from './leitner'
 import { isGreen, moduleStatus } from './progress'
 import type { AppState } from './state'
 import { XP, xpFor } from './xp'
@@ -22,6 +23,7 @@ export function answerReward(
   now = Date.now(),
   hinted = false,
 ): { state: AppState; gain: Gain } {
+  s = touchSession(s, now)
   const combo = correct ? s.combo + 1 : 0
   const last = s.history[q.id]?.last
   const repeat = !!last && now - last < XP.repeatWindowMs
