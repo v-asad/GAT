@@ -126,9 +126,11 @@
 }
 .bar__label {
   position: relative;
-  padding-left: var(--s2);
+  margin-left: 4px;
+  padding: 0 4px;
+  background: var(--surface);
   font: 700 12px/14px var(--font-mono);
-  color: var(--on-accent);
+  color: var(--text);
 }
 .bar--sm {
   height: 12px;
