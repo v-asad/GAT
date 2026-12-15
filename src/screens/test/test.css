@@ -45,3 +45,6 @@
   flex-wrap: wrap;
   gap: var(--s2);
 }
+.hub__quests {
+  margin-bottom: var(--s5);
+}

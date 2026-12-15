@@ -2,6 +2,7 @@ import { questionById } from '../content'
 import { recordAnswer } from './answers'
 import { bugAnswer } from './bugs'
 import { markSprint } from './streak'
+import { questEvent } from './quests'
 import { scoreMock, type MockResult } from './mock'
 import { addXp } from './rewards'
 import type { AppState } from './state'
@@ -30,7 +31,8 @@ export function finishMock(
     mocks: [...s.mocks, result].slice(-30),
     bestMock: result.kind === 'full' ? Math.max(s.bestMock, result.score) : s.bestMock,
   }
-  return { state: markSprint(addXp(feedBack(next, result, now), xp), new Date(now)), result }
+  const fed = markSprint(addXp(feedBack(next, result, now), xp), new Date(now))
+  return { state: questEvent(fed, { type: 'mock' }, new Date(now)), result }
 }
 
 /**

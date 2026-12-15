@@ -6,6 +6,7 @@ import { uptime } from './core/streak'
 import { LevelUp } from './fx/LevelUp'
 import { XpFloats } from './fx/XpFloats'
 import { DuckBuddy } from './fx/DuckBuddy'
+import { QuestToaster } from './screens/home/QuestPanel'
 import { useRoute } from './app/router'
 import { NotFound } from './screens/NotFound'
 import { Placeholder } from './screens/Placeholder'
@@ -122,6 +123,7 @@ export default function App() {
       <XpFloats />
       <LevelUp />
       <DuckBuddy />
+      <QuestToaster />
     </ToastProvider>
   )
 }

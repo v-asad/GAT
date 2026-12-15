@@ -7,6 +7,7 @@ import { greenModules, INTEGRATION_MIN_GREEN } from '../../core/integration'
 import { Chip } from '../../ui'
 import '../learn/learn.css'
 import './test.css'
+import { QuestPanel } from '../home/QuestPanel'
 
 /** Lists every module's unit-test suite and whether it is unlocked. */
 export function TestHub() {
@@ -17,6 +18,9 @@ export function TestHub() {
         <h1>Unit tests</h1>
         <p>10-question runs per module. Score 80% to turn the build green.</p>
       </header>
+      <div className="hub__quests">
+        <QuestPanel />
+      </div>
       <IntegrationCard green={greenModules(state).length} />
       {SECTIONS.map((sec) => {
         const mods = modulesIn(sec.id)
