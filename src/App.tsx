@@ -49,7 +49,7 @@ function Root() {
       ) : route.name === 'not-found' ? (
         <NotFound />
       ) : route.name === 'home' ? (
-        <Home />
+        <Home view={route.params[0]} />
       ) : route.name === 'learn' ? (
         route.params[0] ? (
           <Lesson key={route.params[0]} id={route.params[0]} />
