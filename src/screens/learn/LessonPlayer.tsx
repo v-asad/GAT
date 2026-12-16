@@ -4,6 +4,7 @@ import type { CardKind, Module } from '../../content/types'
 import { setLessonCard } from '../../core/lessons'
 import { store, useStore } from '../../core/store'
 import { Button, Chip } from '../../ui'
+import { useScrollTop } from '../../lib/useScrollTop'
 import { Prose } from './Prose'
 
 const KIND: Record<CardKind, { label: string; tone: 'learn' | 'review' | 'xp' | 'fail' }> = {
@@ -26,6 +27,7 @@ export function LessonPlayer({ module: m, end }: { module: Module; end: ReactNod
   const saved = useStore((s) => s.lessons[m.id]?.card ?? 0)
   const total = m.cards.length + 1 // last step is the quick-check stage
   const idx = Math.min(saved, total - 1)
+  useScrollTop(idx)
   const go = (i: number) => goTo(m.id, total, i)
 
   useEffect(() => {

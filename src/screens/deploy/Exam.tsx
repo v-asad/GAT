@@ -5,6 +5,7 @@ import { finishMock } from '../../core/finishMock'
 import { goTo, pick, timeLeft, toggleFlag, type ActiveMock } from '../../core/mock'
 import { store } from '../../core/store'
 import { fmtClock } from '../../lib/clock'
+import { useScrollTop } from '../../lib/useScrollTop'
 import { useNow } from '../../lib/useNow'
 import { QuestionView } from '../../quiz/QuestionView'
 import { Button, Chip, Modal } from '../../ui'
@@ -20,6 +21,7 @@ export function Exam({
   onSubmitted: (id: string) => void
 }) {
   const now = useNow(1000)
+  useScrollTop(mock.i)
   const [confirm, setConfirm] = useState(false)
   const left = timeLeft(mock, now)
   const item = mock.items[mock.i]

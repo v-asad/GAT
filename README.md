@@ -74,7 +74,7 @@ The key stays in your browser's local storage under its own entry. It is never i
 
 ## Mobile
 
-The layout switches to a bottom tab bar on small screens, and every screen passes automated accessibility checks (axe) on desktop and mobile.
+Phones get a bottom tab bar and quiz buttons that stay within thumb reach, in portrait from 320px wide and sideways, and every screen passes automated accessibility checks (axe) on desktop and mobile.
 
 <img src="docs/screenshots/mobile-home.png" alt="Home on a phone" width="300">
 

@@ -93,11 +93,6 @@
     opacity: 0;
   }
 }
-@media (max-width: 760px) {
-  .buddy {
-    bottom: calc(74px + env(safe-area-inset-bottom, 0px));
-  }
-}
 @media (prefers-reduced-motion: reduce) {
   .buddy {
     animation: none;

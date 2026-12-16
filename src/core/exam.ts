@@ -25,7 +25,7 @@ export const EXAMS: Record<ExamId, ExamProfile> = {
   gat: {
     id: 'gat',
     short: 'GAT',
-    name: 'GAT General (for MS, MPhil and PhD admission)',
+    name: 'GAT General (MS, MPhil, PhD)',
     order: ['verbal', 'quant', 'analytical'],
     weights: { verbal: 40, quant: 40, analytical: 20 },
     total: 100,
@@ -37,7 +37,7 @@ export const EXAMS: Record<ExamId, ExamProfile> = {
   'nat-ie': {
     id: 'nat-ie',
     short: 'NAT',
-    name: 'NAT-IE (pre-engineering, for bachelor’s admission)',
+    name: 'NAT-IE (pre-engineering)',
     order: ['verbal', 'analytical', 'quant', 'physics', 'chemistry', 'maths'],
     weights: { verbal: 20, analytical: 20, quant: 20, physics: 10, chemistry: 10, maths: 10 },
     total: 90,

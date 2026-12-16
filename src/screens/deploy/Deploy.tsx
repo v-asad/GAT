@@ -5,6 +5,7 @@ import { Duck } from '../../pixel/Duck'
 import { Button, Card, ProgressBar } from '../../ui'
 import { examOf } from '../../core/exam'
 import { deployGate } from '../../core/gate'
+import { useScrollTop } from '../../lib/useScrollTop'
 import { href } from '../../app/router'
 import { Exam } from './Exam'
 import { BossFight } from './BossFight'
@@ -19,6 +20,7 @@ export function Deploy() {
   const mocks = useStore((s) => s.mocks)
   const [lastId, setLastId] = useState<string | null>(null)
   const [viewId, setViewId] = useState<string | null>(null)
+  useScrollTop(lastId ?? viewId)
   const start = (kind: MockKind) => store.set((s) => ({ ...s, mock: buildMock(s, kind) }))
 
   const state = useStore((s) => s)

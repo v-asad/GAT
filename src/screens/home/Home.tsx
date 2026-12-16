@@ -1,5 +1,6 @@
 import { href } from '../../app/router'
 import { countdown, todayQueue } from '../../core/queue'
+import { daysToExam } from '../../core/gate'
 import { startSprint } from '../../core/sprint'
 import { store, useStore } from '../../core/store'
 import { levelFor } from '../../core/levels'
@@ -45,7 +46,9 @@ export function Home({ view }: { view?: string }) {
           <h1>Ship your brain to prod</h1>
           {cd ? (
             <p className="hero__cd" aria-live="off">
-              {cd.days === 0 && cd.hours === 0 ? (
+              {daysToExam(state, date) === 1 && cd.days === 0 && cd.hours === 0 ? (
+                <b>Exam tomorrow. Get some sleep.</b>
+              ) : cd.days === 0 && cd.hours === 0 ? (
                 <b>Exam day. You've got this.</b>
               ) : (
                 <>
