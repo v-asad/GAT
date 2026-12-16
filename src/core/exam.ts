@@ -16,6 +16,8 @@ export interface ExamProfile {
   weights: Partial<Record<Section, number>>
   /** Questions in a full paper; section weights add up to this. */
   total: number
+  /** Plan unread lessons by rotating through sections, so every section gets early study time. */
+  rotate?: boolean
   mocks: Record<MockKind, { n: number; minutes: number; label: string }>
 }
 
@@ -39,6 +41,7 @@ export const EXAMS: Record<ExamId, ExamProfile> = {
     order: ['verbal', 'analytical', 'quant', 'physics', 'chemistry', 'maths'],
     weights: { verbal: 20, analytical: 20, quant: 20, physics: 10, chemistry: 10, maths: 10 },
     total: 90,
+    rotate: true,
     mocks: {
       full: { n: 90, minutes: 120, label: 'Full deploy · 90 questions · 120 min' },
       canary: { n: 45, minutes: 60, label: 'Canary · 45 questions · 60 min' },

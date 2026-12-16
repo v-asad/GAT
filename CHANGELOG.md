@@ -2,6 +2,22 @@
 
 All notable changes to this project are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.10.0] — NAT mode
+
+One app for two exams: GAT General and NAT-IE (pre-engineering).
+
+### Added
+
+- Exam profiles. Plans, readiness, quests, the deploy gate and mocks follow the chosen exam, and existing data loads as GAT (#128).
+- Exam picker in onboarding and Settings, with section weights saved per exam (#129).
+- NAT-IE mocks: 90 questions in 120 minutes, and a 45-question canary (#128).
+- Physics (#130), Chemistry (#131) and Maths (#132): 5 lessons and 40 questions each.
+- The NAT study plan rotates through sections, so every subject gets early study time (#133).
+
+### Changed
+
+- Every question was re-solved blind against its answer key. No answers changed; a few questions are worded more tightly (#130).
+
 ## [0.9.0] — AI & ship
 
 The complete product: optional Claude features, offline support, end-to-end tests and an accessibility pass.
@@ -108,6 +124,7 @@ The complete product: optional Claude features, offline support, end-to-end test
 - App shell with a hash router, top bar and mobile tab bar (#63).
 - Versioned local storage with migrations, corrupt-data recovery and JSON export and import (#64).
 
+[0.10.0]: https://github.com/v-asad/GAT/compare/v0.9.0...v0.10.0
 [0.9.0]: https://github.com/v-asad/GAT/compare/v0.8.0...v0.9.0
 [0.8.0]: https://github.com/v-asad/GAT/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/v-asad/GAT/compare/v0.6.0...v0.7.0

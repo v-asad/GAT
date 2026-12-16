@@ -50,6 +50,15 @@ describe('exam profiles', () => {
     const ids = examModules(nat()).map((m) => m.id)
     const planned = new Set(buildPlan(nat()).flatMap((d) => d.blocks.map((b) => b.module)))
     for (const id of ids) expect(planned.has(id), id).toBe(true)
+    // with one day left, the first six lessons cover all six sections
+    const eve = { ...nat(), settings: { ...nat().settings, examDate: '2026-12-17' } }
+    const first = buildPlan(eve, new Date(2026, 11, 16))[0].blocks.filter(
+      (b) => b.kind === 'lesson',
+    )
+    const secs = first
+      .slice(0, 6)
+      .map((b) => examModules(eve).find((m) => m.id === b.module)!.section)
+    expect(secs).toEqual(EXAMS['nat-ie'].order)
     const tested = new Set(buildDiagnostic(nat(), undefined, seeded(3)).map((q) => q.module))
     expect(tested.size).toBe(ids.length)
   })
