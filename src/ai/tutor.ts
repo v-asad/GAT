@@ -13,7 +13,7 @@ export function tutorPrompt(q: Question, mode: TutorMode, order = [0, 1, 2, 3]):
   const answer = `${L[order.indexOf(q.answer)]}) ${q.options[q.answer]}`
   switch (mode) {
     case 'hint':
-      return `A student preparing for the NTS GAT is stuck on this question and has NOT answered yet.\n\n${head}\n\nGive one short hint (2-3 sentences) that points to the method. Do NOT reveal or eliminate options and do NOT state the answer.`
+      return `A student preparing for an NTS exam is stuck on this question and has NOT answered yet.\n\n${head}\n\nGive one short hint (2-3 sentences) that points to the method. Do NOT reveal or eliminate options and do NOT state the answer.`
     case 'fastest':
       return `${head}\n\nThe correct answer is ${answer}. Show the FASTEST way to get it under exam time pressure: a shortcut, estimation or elimination trick. Keep it under 120 words, use short steps.`
     case 'explain':
@@ -36,7 +36,7 @@ export async function askTutor(
       max_tokens: 4000,
       output_config: { effort: 'low' },
       system:
-        'You are Quack, a rubber-duck tutor inside a GAT exam trainer. Be concise, warm and exact. Use plain text and simple maths notation.',
+        'You are Quack, a rubber-duck tutor inside an NTS exam trainer (GAT and NAT). Be concise, warm and exact. Use plain text and simple maths notation.',
       messages: [{ role: 'user', content: tutorPrompt(q, mode, order) }],
     },
     { signal },

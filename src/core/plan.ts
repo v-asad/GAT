@@ -23,7 +23,7 @@ export interface PlanDay {
 export const MORNING_ROUTINE = [
   'Sleep 7+ hours. No new topics tonight.',
   'Breakfast and water. Leave 45 minutes early.',
-  'Pack: admit card, original CNIC, 2 pencils, eraser, sharpener.',
+  'Pack: admit card, original CNIC (or B-form), 2 pencils, eraser, sharpener.',
   'Warm up with 10 quick questions from your bug backlog (no new material).',
   'In the hall: skim, answer the easy ones first, flag and come back. Never leave a blank.',
 ]

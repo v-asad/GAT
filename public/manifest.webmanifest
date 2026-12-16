@@ -1,7 +1,7 @@
 {
   "name": "GAT — Ship It",
   "short_name": "GAT",
-  "description": "A gamified, offline GAT exam trainer: read the docs, pass the unit tests, deploy to prod.",
+  "description": "A gamified, offline GAT and NAT-IE exam trainer: read the docs, pass the unit tests, deploy to prod.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
