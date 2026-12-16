@@ -4,6 +4,7 @@ import type { Question } from '../content/types'
 import { Button, Chip, Modal, ProgressBar } from '../ui'
 import { advance, answerCurrent, isOver, skipCurrent, type Run } from './engine'
 import { QuestionView } from './QuestionView'
+import { useScrollTop } from '../lib/useScrollTop'
 import { AskDuck } from '../ai/AskDuck'
 
 const DIFF = { 1: 'easy', 2: 'medium', 3: 'hard' } as const
@@ -35,6 +36,7 @@ export function RunScreen({
   onReport,
 }: Props) {
   const [run, setRun] = useState(initial)
+  useScrollTop(run.i)
   const [quitting, setQuitting] = useState(false)
   /** Hint used per question id: the hidden wrong option, or -1 for an "ask the duck" hint. */
   const [hints, setHints] = useState<Record<string, number>>({})
@@ -59,6 +61,11 @@ export function RunScreen({
     window.addEventListener('keydown', on)
     return () => window.removeEventListener('keydown', on)
   }, [answered, next, quitting])
+
+  // on small screens the explanation can land below the fold
+  useEffect(() => {
+    if (answered) document.querySelector('.qv__explain')?.scrollIntoView?.({ block: 'nearest' })
+  }, [answered, run.i])
 
   const pick = useCallback(
     (p: number) => {
@@ -127,7 +134,7 @@ export function RunScreen({
       <footer className="run__foot">
         <span className="run__tools">
           <Button variant="secondary" size="sm" onClick={() => setQuitting(true)}>
-            Quit run
+            Quit <span className="desk-only">run</span>
           </Button>
           {onReport && (
             <Button
@@ -149,7 +156,7 @@ export function RunScreen({
               disabled={(hints[q.id] ?? -1) >= 0}
               title="Removes one wrong option. Halves the XP for this question."
             >
-              Hint (½ XP)
+              Hint <span className="hint-cost">(½ XP)</span>
             </Button>
             <Button variant="secondary" size="sm" onClick={skip}>
               Skip

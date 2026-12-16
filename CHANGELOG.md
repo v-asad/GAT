@@ -2,6 +2,20 @@
 
 All notable changes to this project are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.10.1] — Mobile polish
+
+### Changed
+
+- Phone layout reworked on every screen: a compact top bar, 44px tap targets, and quiz, lesson and exam buttons that stay in reach above the tab bar (#136).
+- Phones held sideways get the tab bar and two-column answers (#136).
+
+### Fixed
+
+- Pop-up messages and the duck no longer cover the Next button or the tab bar (#136).
+- New questions, the mock exam and its results open at the top of the page (#136).
+- Progress labels such as "1 / 10" are no longer cut off (#136).
+- Home says "Exam tomorrow", not "Exam day", in the last hour before midnight (#136).
+
 ## [0.10.0] — NAT mode
 
 One app for two exams: GAT General and NAT-IE (pre-engineering).
@@ -124,6 +138,7 @@ The complete product: optional Claude features, offline support, end-to-end test
 - App shell with a hash router, top bar and mobile tab bar (#63).
 - Versioned local storage with migrations, corrupt-data recovery and JSON export and import (#64).
 
+[0.10.1]: https://github.com/v-asad/GAT/compare/v0.10.0...v0.10.1
 [0.10.0]: https://github.com/v-asad/GAT/compare/v0.9.0...v0.10.0
 [0.9.0]: https://github.com/v-asad/GAT/compare/v0.8.0...v0.9.0
 [0.8.0]: https://github.com/v-asad/GAT/compare/v0.7.0...v0.8.0
