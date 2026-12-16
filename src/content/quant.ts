@@ -299,7 +299,7 @@ export const QUANT: Module[] = [
       geo(
         'c2',
         2,
-        'If the radius of a circle is tripled, its area becomes how many times larger?',
+        'If the radius of a circle is tripled, its area becomes how many times the original area?',
         ['3', '6', '9', '27'],
         2,
         'Area scales with r², so 3² = 9 times.',
