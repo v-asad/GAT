@@ -1,16 +1,11 @@
 import { BANK, MODULES } from '../content'
 import type { Question, Section } from '../content/types'
 import { shuffle, type Rng } from '../quiz/engine'
+import { examOf, weightsOf } from './exam'
 import { allocate } from './picker'
 import type { AppState } from './state'
 
 export type MockKind = 'full' | 'canary'
-export const MOCK_SPEC: Record<MockKind, { n: number; minutes: number; label: string }> = {
-  full: { n: 100, minutes: 120, label: 'Full deploy · 100 questions · 120 min' },
-  canary: { n: 50, minutes: 60, label: 'Canary · 50 questions · 60 min' },
-}
-/** Section order in the paper. */
-export const EXAM_ORDER: Section[] = ['verbal', 'quant', 'analytical']
 
 export interface MockItem {
   qid: string
@@ -63,29 +58,33 @@ export function mockPool(s: AppState): Question[] {
  * enough questions) to the others so the paper is always full.
  */
 export function sectionCounts(
-  weights: Record<Section, number>,
+  weights: Partial<Record<Section, number>>,
   n: number,
-  available: Record<Section, number>,
-): Record<Section, number> {
-  const out = { verbal: 0, quant: 0, analytical: 0 } as Record<Section, number>
-  const total = EXAM_ORDER.reduce((t, s) => t + (weights[s] ?? 0), 0) || 1
+  available: Partial<Record<Section, number>>,
+  order: Section[],
+): Partial<Record<Section, number>> {
+  const out: Partial<Record<Section, number>> = {}
+  const have = (s: Section) => available[s] ?? 0
+  const got = (s: Section) => out[s] ?? 0
+  const total = order.reduce((t, s) => t + (weights[s] ?? 0), 0) || 1
   let left = n
-  for (const s of EXAM_ORDER) {
-    out[s] = Math.min(available[s], Math.round((n * (weights[s] ?? 0)) / total))
-    left -= out[s]
+  for (const s of order) {
+    const k = Math.min(have(s), Math.round((n * (weights[s] ?? 0)) / total))
+    out[s] = k
+    left -= k
   }
   // fill rounding gaps and shortfalls from sections that still have questions
   while (left > 0) {
-    const s = EXAM_ORDER.filter((x) => out[x] < available[x]).sort(
-      (a, b) => (weights[b] ?? 0) - (weights[a] ?? 0),
-    )[0]
+    const s = order
+      .filter((x) => got(x) < have(x))
+      .sort((a, b) => (weights[b] ?? 0) - (weights[a] ?? 0))[0]
     if (!s) break
-    out[s]++
+    out[s] = got(s) + 1
     left--
   }
   while (left < 0) {
-    const s = EXAM_ORDER.filter((x) => out[x] > 0).sort((a, b) => out[b] - out[a])[0]
-    out[s]--
+    const s = order.filter((x) => got(x) > 0).sort((a, b) => got(b) - got(a))[0]
+    out[s] = got(s) - 1
     left++
   }
   return out
@@ -129,18 +128,18 @@ export function buildMock(
   now = Date.now(),
   rng: Rng = Math.random,
 ): ActiveMock {
-  const spec = MOCK_SPEC[kind]
+  const { order, mocks } = examOf(s)
+  const spec = mocks[kind]
   const pool = mockPool(s)
-  const bySection = Object.fromEntries(
-    EXAM_ORDER.map((sec) => [sec, pool.filter((q) => sectionOf(q) === sec)]),
-  ) as Record<Section, Question[]>
+  const inSection = (sec: Section) => pool.filter((q) => sectionOf(q) === sec)
   const counts = sectionCounts(
-    s.settings.sections,
+    weightsOf(s),
     spec.n,
-    Object.fromEntries(EXAM_ORDER.map((x) => [x, bySection[x].length])) as Record<Section, number>,
+    Object.fromEntries(order.map((x) => [x, inSection(x).length])),
+    order,
   )
-  const items: MockItem[] = EXAM_ORDER.flatMap((sec) =>
-    pickSection(bySection[sec], counts[sec], s, rng).map((q) => ({
+  const items: MockItem[] = order.flatMap((sec) =>
+    pickSection(inSection(sec), counts[sec] ?? 0, s, rng).map((q) => ({
       qid: q.id,
       section: sec,
       order: shuffle([0, 1, 2, 3], rng),

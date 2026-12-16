@@ -1,4 +1,4 @@
-import { MODULES } from '../content'
+import { examModules } from './exam'
 import { isGreen, moduleStatus } from './progress'
 import type { AppState } from './state'
 
@@ -30,8 +30,8 @@ export interface DeployGate {
 
 /** Deploy opens at 12 green modules, or from the eve of the exam, or when forced. */
 export function deployGate(s: AppState, now: Date = new Date()): DeployGate {
-  const green = MODULES.filter((m) => isGreen(moduleStatus(s, m.id))).length
-  const needed = Math.min(DEPLOY_MIN_GREEN, MODULES.length)
+  const green = examModules(s).filter((m) => isGreen(moduleStatus(s, m.id))).length
+  const needed = Math.min(DEPLOY_MIN_GREEN, examModules(s).length)
   const days = daysToExam(s, now)
   const base = { green, needed, days }
   if (green >= needed) return { ...base, open: true, reason: 'green' }

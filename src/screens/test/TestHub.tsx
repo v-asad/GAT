@@ -2,6 +2,7 @@ import { href } from '../../app/router'
 import { modulesIn } from '../../content'
 import { SECTIONS } from '../../content/types'
 import { moduleStatus, STATUS_LABEL, STATUS_TONE, testsUnlocked } from '../../core/progress'
+import { examOf } from '../../core/exam'
 import { useStore } from '../../core/store'
 import { greenModules, INTEGRATION_MIN_GREEN } from '../../core/integration'
 import { Chip } from '../../ui'
@@ -25,7 +26,7 @@ export function TestHub() {
       </div>
       <IntegrationCard green={greenModules(state).length} />
       <AiLab />
-      {SECTIONS.map((sec) => {
+      {SECTIONS.filter((sec) => examOf(state).order.includes(sec.id)).map((sec) => {
         const mods = modulesIn(sec.id)
         if (!mods.length) return null
         return (

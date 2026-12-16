@@ -1,5 +1,5 @@
-import { MODULES } from '../content'
 import type { Section } from '../content/types'
+import { examModules, examOf, weightsOf } from './exam'
 import type { AppState } from './state'
 
 /** Beta prior: as if each section started with 2 right out of 4 (50%). */
@@ -14,7 +14,7 @@ export interface Readiness {
   high: number
   /** Answers the projection is based on. */
   answers: number
-  sections: Record<Section, { p: number; n: number; weight: number }>
+  sections: Partial<Record<Section, { p: number; n: number; weight: number }>>
 }
 
 /**
@@ -23,21 +23,22 @@ export interface Readiness {
  * narrows as answers accumulate.
  */
 export function readiness(s: AppState): Readiness {
-  const w = s.settings.sections
-  const total = w.verbal + w.quant + w.analytical || 1
-  const sections = {} as Readiness['sections']
+  const w = weightsOf(s)
+  const { order } = examOf(s)
+  const total = order.reduce((t, x) => t + (w[x] ?? 0), 0) || 1
+  const sections: Readiness['sections'] = {}
   let mean = 0
   let variance = 0
   let answers = 0
-  for (const sec of ['verbal', 'quant', 'analytical'] as Section[]) {
+  for (const sec of order) {
     let n = 0
     let right = 0
-    for (const m of MODULES.filter((x) => x.section === sec)) {
+    for (const m of examModules(s).filter((x) => x.section === sec)) {
       n += s.modStats[m.id]?.n ?? 0
       right += s.modStats[m.id]?.right ?? 0
     }
     const p = (right + PRIOR_RIGHT) / (n + PRIOR_N)
-    const weight = w[sec] / total
+    const weight = (w[sec] ?? 0) / total
     sections[sec] = { p, n, weight }
     mean += weight * p
     variance += weight * weight * ((p * (1 - p)) / (n + PRIOR_N))

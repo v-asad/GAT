@@ -9,7 +9,8 @@
     {"v": "0.6.0", "name": "Deploy to prod", "goal": "The mock exam boss fight: exam-faithful timed tests, The Proctor, and the postmortem."},
     {"v": "0.7.0", "name": "Engagement loop", "goal": "Duck reactions, daily quests, uptime streak, stickers, chiptune sounds, and Verbal content."},
     {"v": "0.8.0", "name": "Home & planning", "goal": "Onboarding with diagnostic, the home queue, readiness projection, the 3-day plan, sprints and settings."},
-    {"v": "0.9.0", "name": "AI & ship", "goal": "Claude-powered questions and tutor with a local API key, offline PWA, accessibility, E2E tests and docs. Feature complete."}
+    {"v": "0.9.0", "name": "AI & ship", "goal": "Claude-powered questions and tutor with a local API key, offline PWA, accessibility, E2E tests and docs. Feature complete."},
+    {"v": "0.10.0", "name": "NAT mode", "goal": "One app for two exams: pick GAT General or NAT-IE. Adds the NAT-IE paper and Physics, Chemistry and Maths lessons and questions."}
   ],
   "tasks": [
     {"id": "T01", "r": "0.1.0", "area": "infra", "title": "Scaffold Vite + React + TypeScript project", "desc": "Create the app with Vite, React 18 and strict TypeScript. Add ESLint, Prettier and Vitest with npm scripts.", "ac": ["npm run dev, build, lint, typecheck and test all work", "Strict TypeScript with no errors", "Base path set for GitHub Pages"]},
@@ -74,6 +75,12 @@
     {"id": "T52", "r": "0.9.0", "area": "infra", "title": "Offline PWA", "desc": "Service worker, web manifest and pixel app icons so it installs and works offline.", "ac": ["Installable on phone and desktop", "Works offline after first load", "Updates on new release"]},
     {"id": "T53", "r": "0.9.0", "area": "quality", "title": "Accessibility and mobile pass", "desc": "Keyboard paths, screen-reader labels, contrast and a 360px layout check on every screen.", "ac": ["Every screen keyboard operable", "WCAG AA contrast", "No sideways scroll at 360px"]},
     {"id": "T54", "r": "0.9.0", "area": "quality", "title": "End-to-end tests", "desc": "Playwright tests for the main flows, run in CI.", "ac": ["Learn, test, mock and settings flows covered", "Runs in CI", "Stable (no flaky tests)"]},
-    {"id": "T55", "r": "0.9.0", "area": "docs", "title": "Docs, changelog and content proof-read", "desc": "README, contributing guide, CHANGELOG for every release, and a final proof-read of all content.", "ac": ["README with screenshots and live link", "CHANGELOG covers v0.1 to v0.9", "All content proof-read"]}
+    {"id": "T55", "r": "0.9.0", "area": "docs", "title": "Docs, changelog and content proof-read", "desc": "README, contributing guide, CHANGELOG for every release, and a final proof-read of all content.", "ac": ["README with screenshots and live link", "CHANGELOG covers v0.1 to v0.9", "All content proof-read"]},
+    {"id": "T56", "r": "0.10.0", "area": "core", "title": "Exam profiles: GAT General and NAT-IE", "desc": "Each exam has its own sections, question counts and mock specs. Plans, readiness, quests, gates and mocks follow the chosen exam.", "ac": ["GAT behaviour unchanged", "NAT-IE mock: 90 questions in 120 min, split 20/20/20/10/10/10", "Existing saved data loads without loss"]},
+    {"id": "T57", "r": "0.10.0", "area": "app", "title": "Exam picker in onboarding and Settings", "desc": "Choose the exam on first run or later in Settings. Labels, weights and AI prompts follow it.", "ac": ["Switching keeps XP and progress", "Weights are saved per exam", "GAT type only shown for GAT"]},
+    {"id": "T58", "r": "0.10.0", "area": "content", "title": "NAT-IE Physics: 5 lessons and 40 questions", "desc": "Motion, energy, waves and optics, electricity, heat and modern physics.", "ac": ["5 lessons with quick checks", "40 bank questions", "Every answer independently re-solved"]},
+    {"id": "T59", "r": "0.10.0", "area": "content", "title": "NAT-IE Chemistry: 5 lessons and 40 questions", "desc": "Atoms, stoichiometry and gases, bonding, equilibrium and rates, organic.", "ac": ["5 lessons with quick checks", "40 bank questions", "Every answer independently re-solved"]},
+    {"id": "T60", "r": "0.10.0", "area": "content", "title": "NAT-IE Maths: 5 lessons and 40 questions", "desc": "Algebra, sequences and counting, trigonometry, calculus, analytic geometry.", "ac": ["5 lessons with quick checks", "40 bank questions", "Every answer independently re-solved"]},
+    {"id": "T61", "r": "0.10.0", "area": "quality", "title": "NAT end-to-end tests and docs", "desc": "E2E and accessibility coverage for NAT mode, README, changelog and contributing updates.", "ac": ["NAT onboarding to mock covered by E2E", "Docs describe both exams"]}
   ]
 }

@@ -1,5 +1,6 @@
 import { href } from '../app/router'
 import { moduleById } from '../content'
+import { examOf, type ExamProfile } from './exam'
 import { dueBugs } from './leitner'
 import { blockDone, buildPlan, type Block } from './plan'
 import type { AppState } from './state'
@@ -11,7 +12,7 @@ export interface QueueItem {
   to: string
 }
 
-function blockItem(b: Block): QueueItem {
+function blockItem(b: Block, ex: ExamProfile): QueueItem {
   const t = b.module ? (moduleById(b.module)?.title ?? b.module) : ''
   switch (b.kind) {
     case 'lesson':
@@ -46,14 +47,14 @@ function blockItem(b: Block): QueueItem {
       return {
         key: b.id,
         title: 'Canary mock',
-        detail: '50 questions · 60 min',
+        detail: `${ex.mocks.canary.n} questions · ${ex.mocks.canary.minutes} min`,
         to: href('deploy'),
       }
     case 'full':
       return {
         key: b.id,
         title: 'Full mock',
-        detail: '100 questions · 120 min',
+        detail: `${ex.mocks.full.n} questions · ${ex.mocks.full.minutes} min`,
         to: href('deploy'),
       }
   }
@@ -74,7 +75,7 @@ export function todayQueue(s: AppState, now = new Date()): QueueItem[] {
   for (const b of today.blocks) {
     if (blockDone(s, today.date, b)) continue
     if (due && b.kind === 'squash') continue
-    out.push(blockItem(b))
+    out.push(blockItem(b, examOf(s)))
   }
   return out
 }
