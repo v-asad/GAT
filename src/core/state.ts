@@ -5,6 +5,7 @@ import type { Streak } from './streak'
 import { idleSprint, type SprintState } from './sprint'
 import type { QuestBoard } from './quests'
 import type { ActiveMock, MockResult } from './mock'
+import type { ExamId } from './exam'
 import type { Question, Section } from '../content/types'
 
 /** Bump when the shape changes, and add a step to MIGRATIONS. */
@@ -15,9 +16,13 @@ export interface Settings {
   sound: boolean
   /** Local date, YYYY-MM-DD. */
   examDate: string | null
+  /** Which exam the app trains for. */
+  exam: ExamId
   gatType: 'A' | 'B' | 'C'
-  /** Section weights for the mock paper, in percent. */
-  sections: Record<Section, number>
+  /** GAT section weights for the mock paper, in percent. */
+  sections: Partial<Record<Section, number>>
+  /** Custom questions per section for the other exams. */
+  examSections?: Partial<Record<ExamId, Partial<Record<Section, number>>>>
 }
 
 export interface LessonProgress {
@@ -110,6 +115,7 @@ export function defaultState(now: Date = new Date()): AppState {
       theme: 'system',
       sound: false,
       examDate: null,
+      exam: 'gat',
       gatType: 'A',
       sections: { verbal: 40, quant: 40, analytical: 20 },
     },

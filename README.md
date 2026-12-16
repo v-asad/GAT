@@ -1,6 +1,6 @@
 # GAT — Ship It
 
-A gamified, pixel-art trainer for the NTS GAT-General (Type A) test, built like a software release. You learn each module (**Read the docs**), prove it with quizzes (**Unit tests**), then face the mock exam boss fight (**Deploy to prod**). Every answer earns XP, and every mistake becomes a bug you squash.
+A gamified, pixel-art trainer for two NTS tests, **GAT General** and **NAT-IE** (pre-engineering), built like a software release. You learn each module (**Read the docs**), prove it with quizzes (**Unit tests**), then face the mock exam boss fight (**Deploy to prod**). Every answer earns XP, and every mistake becomes a bug you squash.
 
 **Live app: https://v-asad.github.io/GAT/**
 
@@ -10,17 +10,30 @@ A gamified, pixel-art trainer for the NTS GAT-General (Type A) test, built like 
 
 ![Home: countdown, today's queue and the sprint button](docs/screenshots/home.png)
 
+## Pick your exam
+
+Choose the exam on first run, or later in Settings. Switching keeps your XP and progress.
+
+| Exam        | For                              | Full mock              | Sections                                                                      |
+| ----------- | -------------------------------- | ---------------------- | ----------------------------------------------------------------------------- |
+| GAT General | MS, MPhil and PhD admission      | 100 questions, 120 min | Verbal 40, Quantitative 40, Analytical 20                                     |
+| NAT-IE      | Bachelor's admission (pre-engg.) | 90 questions, 120 min  | Verbal 20, Analytical 20, Quantitative 20, Physics 10, Chemistry 10, Maths 10 |
+
+The section counts are defaults taken from published patterns, not an official NTS feed. Check them against your own test notice and adjust them in Settings if they differ.
+
+![NAT-IE module map](docs/screenshots/nat-learn.png)
+
 ## How it works
 
 ### 1. Read the docs (learn)
 
-Twenty modules across Quantitative (10), Analytical (5) and Verbal (5). Each one is a short card-by-card lesson that ends with quick checks. Finishing a lesson unlocks that module's unit tests.
+Twenty shared modules across Quantitative (10), Analytical (5) and Verbal (5). NAT-IE adds 15 more: 5 each in Physics, Chemistry and Maths. Each one is a short card-by-card lesson that ends with quick checks. Finishing a lesson unlocks that module's unit tests.
 
 ![Module map with build status per module](docs/screenshots/learn.png)
 
 ### 2. Unit tests (quiz)
 
-- 10-question runs per module, picked adaptively from a verified bank of 164 questions. A difficulty ladder per module climbs as you get answers right.
+- 10-question runs per module, picked adaptively from a bank of 284 questions (164 shared, 120 for the NAT-IE subjects), each re-solved blind against its answer key. A difficulty ladder per module climbs as you get answers right.
 - Each module carries a CI-style build status: `untested`, `failing`, `flaky`, `passing` or `LTS`.
 - Integration tests mix every module you have passing.
 - Hints cost half the XP. You can skip, or report a question you think is wrong, and it leaves your pool.
@@ -29,7 +42,7 @@ Twenty modules across Quantitative (10), Analytical (5) and Verbal (5). Each one
 
 ### 3. Deploy to prod (mock exam)
 
-- Full 100-question and quick 50-question mocks, with the exam's section mix and a timer that survives reloads.
+- A full mock and a half-length canary, with the exam's section mix and a timer that survives reloads.
 - A question palette, flagging, and The Proctor boss, whose HP drops with each correct answer at the reveal.
 - A postmortem with per-section scores and a time-per-question chart. Every miss flows back into the bug backlog.
 
@@ -92,7 +105,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the branch and release workflow, and 
 
 ## Roadmap
 
-`docs/roadmap.json` is the source of truth for releases v0.1.0 to v0.9.0 and their 55 tasks.
+`docs/roadmap.json` is the source of truth for releases v0.1.0 to v0.10.0 and their 61 tasks.
 
 ## License
 

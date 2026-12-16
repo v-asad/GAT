@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { levelFor } from './levels'
 
 describe('levels', () => {
@@ -22,8 +22,15 @@ import { payOnce, statusReward } from './rewards'
 import { defaultState } from './state'
 
 describe('one-off module rewards', () => {
+  // the daily board may hold a "turn a module green" quest, which pays its own XP
+  beforeEach(() => void vi.useFakeTimers({ now: new Date(2026, 11, 15, 12) }))
+  afterEach(() => void vi.useRealTimers())
   it('pays 100 XP once when a module first turns green', () => {
-    const before = { ...defaultState(), lessons: { m: { card: 5, done: true } } }
+    const before = {
+      ...defaultState(),
+      quests: { day: '2026-12-15', list: [] },
+      lessons: { m: { card: 5, done: true } },
+    }
     const after = {
       ...before,
       runs: [{ id: 'r', kind: 'unit', module: 'm', at: 1, total: 10, right: 8, ms: 1 }],

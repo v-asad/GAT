@@ -75,6 +75,20 @@ for (const [name, hash, w, h] of [
   await page.screenshot({ path: `docs/screenshots/${name}.png` })
   await page.close()
 }
+// NAT-IE
+const nat = await browser.newPage({ viewport: { width: 1280, height: 860 } })
+await nat.addInitScript((s) => localStorage.setItem('gat.state', JSON.stringify(s)), {
+  ...state,
+  settings: { ...state.settings, exam: 'nat-ie' },
+  lessons: { ...state.lessons, 'phy-motion': { card: 5, done: true } },
+})
+await nat.goto(BASE + '#learn')
+await nat
+  .locator('#sec-physics')
+  .evaluate((el) => window.scrollTo(0, el.getBoundingClientRect().top - 90))
+await nat.waitForTimeout(400)
+await nat.screenshot({ path: 'docs/screenshots/nat-learn.png' })
+await nat.close()
 // a unit test mid-run, answered
 const page = await browser.newPage({ viewport: { width: 1280, height: 860 } })
 await page.addInitScript((s) => localStorage.setItem('gat.state', JSON.stringify(s)), state)

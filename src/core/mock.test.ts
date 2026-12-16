@@ -1,18 +1,20 @@
 import { describe, expect, it } from 'vitest'
 import { questionById } from '../content'
+import type { Section } from '../content/types'
 import { seeded } from '../quiz/engine'
 import { buildMock, goTo, pick, scoreMock, sectionCounts, timeLeft, toggleFlag } from './mock'
 import { defaultState } from './state'
 
 describe('mock engine', () => {
   it('splits sections by weight and moves shortfalls elsewhere', () => {
+    const order = ['verbal', 'quant', 'analytical'] as Section[]
     const w = { verbal: 40, quant: 40, analytical: 20 }
-    expect(sectionCounts(w, 100, { verbal: 99, quant: 99, analytical: 99 })).toEqual({
+    expect(sectionCounts(w, 100, { verbal: 99, quant: 99, analytical: 99 }, order)).toEqual({
       verbal: 40,
       quant: 40,
       analytical: 20,
     })
-    expect(sectionCounts(w, 100, { verbal: 0, quant: 99, analytical: 99 })).toEqual({
+    expect(sectionCounts(w, 100, { verbal: 0, quant: 99, analytical: 99 }, order)).toEqual({
       verbal: 0,
       quant: 80,
       analytical: 20,

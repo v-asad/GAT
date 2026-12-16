@@ -1,3 +1,5 @@
+import { examOf } from '../core/exam'
+import { useStore } from '../core/store'
 import type { MouseEvent, ReactNode } from 'react'
 import { Duck } from '../pixel/Duck'
 import { Sprite } from '../pixel/Sprite'
@@ -37,15 +39,16 @@ export function Shell({
   uptime?: number
   children: ReactNode
 }) {
+  const exam = useStore((s) => examOf(s).short)
   return (
     <div className="shell">
       <a className="skip" href="#main" onClick={skipToMain}>
         Skip to content
       </a>
       <header className="topbar">
-        <a className="brand" href={href('home')} aria-label="GAT home">
+        <a className="brand" href={href('home')} aria-label={`${exam} home`}>
           <Duck size={36} />
-          <span>GAT</span>
+          <span>{exam}</span>
         </a>
         <span className="topbar__sprint">
           <SprintChip />

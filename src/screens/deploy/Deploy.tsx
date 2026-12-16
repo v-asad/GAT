@@ -1,8 +1,9 @@
 import { useState } from 'react'
-import { buildMock, MOCK_SPEC, type MockKind } from '../../core/mock'
+import { buildMock, type MockKind } from '../../core/mock'
 import { store, useStore } from '../../core/store'
 import { Duck } from '../../pixel/Duck'
 import { Button, Card, ProgressBar } from '../../ui'
+import { examOf } from '../../core/exam'
 import { deployGate } from '../../core/gate'
 import { href } from '../../app/router'
 import { Exam } from './Exam'
@@ -20,7 +21,9 @@ export function Deploy() {
   const [viewId, setViewId] = useState<string | null>(null)
   const start = (kind: MockKind) => store.set((s) => ({ ...s, mock: buildMock(s, kind) }))
 
-  const gate = deployGate(useStore((s) => s))
+  const state = useStore((s) => s)
+  const gate = deployGate(state)
+  const specs = examOf(state).mocks
   if (mock) return <Exam mock={mock} onSubmitted={setLastId} />
   const last = mocks.find((m) => m.id === (viewId ?? lastId))
   return (
@@ -84,11 +87,11 @@ export function Deploy() {
         </p>
       )}
       <div className="deploy__options" hidden={!gate.open}>
-        {(Object.keys(MOCK_SPEC) as MockKind[]).map((k) => (
+        {(Object.keys(specs) as MockKind[]).map((k) => (
           <Card key={k} className="deploy__opt">
             <Duck mood={k === 'full' ? 'sweat' : 'idle'} size={56} />
             <h2>{k === 'full' ? 'Full deploy' : 'Canary release'}</h2>
-            <p>{MOCK_SPEC[k].label}</p>
+            <p>{specs[k].label}</p>
             <Button variant={k === 'full' ? 'danger' : 'primary'} onClick={() => start(k)}>
               Start {k === 'full' ? 'full mock' : 'canary'}
             </Button>

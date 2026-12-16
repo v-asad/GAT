@@ -1,3 +1,4 @@
+import { sectionTitle, type Section } from '../../content/types'
 import { href } from '../../app/router'
 import { moduleById, questionById } from '../../content'
 import type { MockResult } from '../../core/mock'
@@ -5,7 +6,6 @@ import { postmortem } from '../../core/postmortem'
 import { Card, Chip, ProgressBar } from '../../ui'
 import { TimeChart } from './TimeChart'
 
-const SECTION = { verbal: 'Verbal', quant: 'Quantitative', analytical: 'Analytical' } as const
 const s = (ms: number) => `${Math.round(ms / 1000)}s`
 
 /** What went wrong in a mock and what to do next. */
@@ -18,18 +18,18 @@ export function Postmortem({ result: r }: { result: MockResult }) {
       <div className="pm__grid">
         <Card className="pm__card">
           <h3>Sections</h3>
-          {(Object.keys(r.sections) as (keyof typeof SECTION)[]).map((sec) => {
+          {(Object.keys(r.sections) as Section[]).map((sec) => {
             const v = r.sections[sec]!
             const pct = Math.round((v.right / v.total) * 100)
             return (
               <div key={sec} className="pm__sec">
                 <span>
-                  {SECTION[sec]} <b>{pct}%</b> · {v.right}/{v.total}
+                  {sectionTitle(sec)} <b>{pct}%</b> · {v.right}/{v.total}
                 </span>
                 <ProgressBar
                   value={v.right}
                   max={v.total}
-                  label={`${SECTION[sec]} score`}
+                  label={`${sectionTitle(sec)} score`}
                   color={pct >= 80 ? 'var(--pass)' : pct >= 50 ? 'var(--xp)' : 'var(--fail)'}
                   small
                 />

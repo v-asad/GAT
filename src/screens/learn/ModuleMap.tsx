@@ -9,6 +9,7 @@ import {
   STATUS_LABEL,
   STATUS_TONE,
 } from '../../core/progress'
+import { examOf } from '../../core/exam'
 import { useStore } from '../../core/store'
 import { Card, Chip, ProgressBar } from '../../ui'
 import './learn.css'
@@ -24,7 +25,7 @@ export function ModuleMap() {
           turn the build green.
         </p>
       </header>
-      {SECTIONS.map((sec) => {
+      {SECTIONS.filter((sec) => examOf(state).order.includes(sec.id)).map((sec) => {
         const mods = modulesIn(sec.id)
         if (!mods.length) return null
         const done = mods.filter((m) => lessonDone(state, m.id)).length

@@ -1,6 +1,7 @@
-import { MODULES, unitPool } from '../content'
+import { unitPool } from '../content'
 import type { Question } from '../content/types'
 import { shuffle, type Rng } from '../quiz/engine'
+import { examModules } from './exam'
 import { allocate, pickQuestions } from './picker'
 import { isGreen, moduleStatus } from './progress'
 import type { AppState } from './state'
@@ -9,7 +10,9 @@ export const INTEGRATION_MIN_GREEN = 2
 export const INTEGRATION_SIZE = 15
 
 export const greenModules = (s: AppState) =>
-  MODULES.filter((m) => isGreen(moduleStatus(s, m.id))).map((m) => m.id)
+  examModules(s)
+    .filter((m) => isGreen(moduleStatus(s, m.id)))
+    .map((m) => m.id)
 
 export const integrationUnlocked = (s: AppState) => greenModules(s).length >= INTEGRATION_MIN_GREEN
 

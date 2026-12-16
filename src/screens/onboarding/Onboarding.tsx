@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { applyDiagnostic, buildDiagnostic, DIAGNOSTIC_SIZE } from '../../core/diagnostic'
+import { applyDiagnostic, buildDiagnostic, diagnosticSize } from '../../core/diagnostic'
 import { answerReward } from '../../core/rewards'
 import { store, useStore } from '../../core/store'
 import { Duck } from '../../pixel/Duck'
@@ -7,6 +7,7 @@ import type { DuckMood } from '../../pixel/duck-data'
 import { startRun, runResult, type Run } from '../../quiz/engine'
 import { RunScreen } from '../../quiz/RunScreen'
 import { Button, Card } from '../../ui'
+import { ExamPicker } from '../ExamPicker'
 import './onboarding.css'
 
 type Step = 'hello' | 'exam' | 'diag-intro' | 'diag' | 'done'
@@ -25,6 +26,7 @@ const finish = () => store.set((s) => ({ ...s, onboarded: true }))
 /** First-run setup: exam date and type, then an optional untimed diagnostic. */
 export function Onboarding() {
   const settings = useStore((s) => s.settings)
+  const size = useStore(diagnosticSize)
   const [step, setStep] = useState<Step>('hello')
   const [diag, setDiag] = useState<Run | null>(null)
   const [result, setResult] = useState<{ right: number; total: number } | null>(null)
@@ -78,7 +80,7 @@ export function Onboarding() {
         {step === 'exam' && (
           <>
             <Guide mood="idle">
-              <p>When is your exam, and which GAT are you taking? I&apos;ll plan around it.</p>
+              <p>When is your exam, and which one are you taking? I&apos;ll plan around it.</p>
             </Guide>
             <label className="field">
               <span>Exam date</span>
@@ -93,22 +95,7 @@ export function Onboarding() {
                 }
               />
             </label>
-            <label className="field">
-              <span>GAT type</span>
-              <select
-                value={settings.gatType}
-                onChange={(e) =>
-                  store.set((s) => ({
-                    ...s,
-                    settings: { ...s.settings, gatType: e.target.value as 'A' | 'B' | 'C' },
-                  }))
-                }
-              >
-                <option value="A">GAT-A (engineering, IT, computing)</option>
-                <option value="B">GAT-B (management, social sciences)</option>
-                <option value="C">GAT-C (business, economics)</option>
-              </select>
-            </label>
+            <ExamPicker />
             <div className="row">
               {skip}
               <Button onClick={() => setStep('diag-intro')}>Next →</Button>
@@ -119,8 +106,8 @@ export function Onboarding() {
           <>
             <Guide mood="cool">
               <p>
-                Want a <b>{DIAGNOSTIC_SIZE}-question diagnostic</b>? It&apos;s untimed and covers
-                every module, so I can start each one at the right difficulty.
+                Want a <b>{size}-question diagnostic</b>? It&apos;s untimed and covers every module,
+                so I can start each one at the right difficulty.
               </p>
               <p>Misses become bugs you can squash later. No pressure.</p>
             </Guide>

@@ -1,11 +1,16 @@
-export type Section = 'quant' | 'analytical' | 'verbal'
+export type Section = 'quant' | 'analytical' | 'verbal' | 'physics' | 'chemistry' | 'maths'
 export type Difficulty = 1 | 2 | 3
 
 export const SECTIONS: { id: Section; title: string }[] = [
   { id: 'quant', title: 'Quantitative' },
   { id: 'analytical', title: 'Analytical' },
   { id: 'verbal', title: 'Verbal' },
+  { id: 'physics', title: 'Physics' },
+  { id: 'chemistry', title: 'Chemistry' },
+  { id: 'maths', title: 'Mathematics' },
 ]
+
+export const sectionTitle = (id: Section): string => SECTIONS.find((s) => s.id === id)?.title ?? id
 
 export type CardKind = 'concept' | 'example' | 'shortcut' | 'trap'
 

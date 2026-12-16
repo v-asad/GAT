@@ -1,4 +1,4 @@
-import { MODULES } from '../content'
+import { examModules } from './exam'
 import type { Module } from '../content/types'
 import type { AppState } from './state'
 
@@ -91,8 +91,9 @@ export const testsUnlocked = lessonDone
 
 /** The next module worth testing: unlocked but not green, else the next lesson to read. */
 export function nextModule(s: AppState, after: string): { id: string; test: boolean } | null {
-  const start = MODULES.findIndex((m) => m.id === after)
-  const order = [...MODULES.slice(start + 1), ...MODULES.slice(0, start)]
+  const mods = examModules(s)
+  const start = mods.findIndex((m) => m.id === after)
+  const order = [...mods.slice(start + 1), ...mods.slice(0, start)]
   const t = order.find((m) => testsUnlocked(s, m.id) && !isGreen(moduleStatus(s, m.id)))
   if (t) return { id: t.id, test: true }
   const l = order.find((m) => !testsUnlocked(s, m.id))

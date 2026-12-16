@@ -1,18 +1,14 @@
 import { useState, type ReactNode } from 'react'
-import type { Section } from '../content/types'
+import { sectionTitle } from '../content/types'
+import { examOf, weightsFor, type ExamProfile } from '../core/exam'
 import { defaultState, type Settings as S } from '../core/state'
 import { exportState, importState } from '../core/storage'
 import { store, useStore } from '../core/store'
 import { play } from '../fx/sound'
 import type { Theme } from '../lib/theme'
 import { Button, Card, Modal, useToast } from '../ui'
+import { ExamPicker } from './ExamPicker'
 import './settings.css'
-
-const SECTIONS: { id: Section; label: string }[] = [
-  { id: 'verbal', label: 'Verbal' },
-  { id: 'quant', label: 'Quantitative' },
-  { id: 'analytical', label: 'Analytical' },
-]
 
 const setSettings = (patch: Partial<S>) =>
   store.set((s) => ({ ...s, settings: { ...s.settings, ...patch } }))
@@ -30,9 +26,8 @@ function download(name: string, text: string) {
 export function Settings({ extra }: { extra?: ReactNode }) {
   const st = useStore((s) => s.settings)
   const toast = useToast()
-  const [weights, setWeights] = useState(st.sections)
+  const exam = useStore(examOf)
   const [resetting, setResetting] = useState(false)
-  const sum = weights.verbal + weights.quant + weights.analytical
   return (
     <div className="settings">
       <header className="screen-head">
@@ -50,46 +45,8 @@ export function Settings({ extra }: { extra?: ReactNode }) {
             onChange={(e) => setSettings({ examDate: e.target.value || null })}
           />
         </label>
-        <label className="field">
-          <span>GAT type</span>
-          <select
-            value={st.gatType}
-            onChange={(e) => setSettings({ gatType: e.target.value as S['gatType'] })}
-          >
-            <option value="A">GAT-A (engineering, IT, computing)</option>
-            <option value="B">GAT-B (management, social sciences)</option>
-            <option value="C">GAT-C (business, economics)</option>
-          </select>
-        </label>
-        <fieldset className="weights">
-          <legend>Section weights for mocks (%)</legend>
-          {SECTIONS.map((sec) => (
-            <label key={sec.id} className="field field--inline">
-              <span>{sec.label}</span>
-              <input
-                type="number"
-                min={0}
-                max={100}
-                step={5}
-                value={weights[sec.id]}
-                onChange={(e) => setWeights({ ...weights, [sec.id]: Number(e.target.value) || 0 })}
-              />
-            </label>
-          ))}
-          <p className="set__help" data-bad={sum !== 100} role="status">
-            Total {sum}%{sum !== 100 && ' — must add up to 100'}
-          </p>
-          <Button
-            size="sm"
-            disabled={sum !== 100}
-            onClick={() => {
-              setSettings({ sections: weights })
-              toast({ text: 'Section weights saved.' })
-            }}
-          >
-            Save weights
-          </Button>
-        </fieldset>
+        <ExamPicker />
+        <Weights key={exam.id} exam={exam} />
       </Card>
 
       <Card className="set">
@@ -185,5 +142,53 @@ export function Settings({ extra }: { extra?: ReactNode }) {
         </div>
       </Modal>
     </div>
+  )
+}
+
+/** Edits the questions per section. Each exam keeps its own saved numbers. */
+function Weights({ exam }: { exam: ExamProfile }) {
+  const toast = useToast()
+  const [weights, setWeights] = useState(() => weightsFor(store.get().settings, exam.id))
+  const sum = exam.order.reduce((t, x) => t + (weights[x] ?? 0), 0)
+  // GAT's paper has 100 questions, so its counts read as percentages
+  const unit = exam.total === 100 ? '%' : ''
+  return (
+    <fieldset className="weights">
+      <legend>
+        {unit ? 'Section weights for mocks (%)' : `Questions per section (out of ${exam.total})`}
+      </legend>
+      {exam.order.map((sec) => (
+        <label key={sec} className="field field--inline">
+          <span>{sectionTitle(sec)}</span>
+          <input
+            type="number"
+            min={0}
+            max={exam.total}
+            step={5}
+            value={weights[sec] ?? 0}
+            onChange={(e) => setWeights({ ...weights, [sec]: Number(e.target.value) || 0 })}
+          />
+        </label>
+      ))}
+      <p className="set__help" data-bad={sum !== exam.total} role="status">
+        Total {sum}
+        {unit}
+        {sum !== exam.total && ` — must add up to ${exam.total}`}
+      </p>
+      <Button
+        size="sm"
+        disabled={sum !== exam.total}
+        onClick={() => {
+          setSettings(
+            exam.id === 'gat'
+              ? { sections: weights }
+              : { examSections: { ...store.get().settings.examSections, [exam.id]: weights } },
+          )
+          toast({ text: 'Section weights saved.' })
+        }}
+      >
+        Save weights
+      </Button>
+    </fieldset>
   )
 }
