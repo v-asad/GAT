@@ -101,7 +101,7 @@ describe('Verbal content', () => {
 })
 
 describe('NAT-IE subjects', () => {
-  it.each(['physics', 'chemistry'])(
+  it.each(['physics', 'chemistry', 'maths'])(
     '%s has 5 lessons and 8 bank questions each, at every difficulty',
     (sec) => {
       const mods = MODULES.filter((m) => m.section === sec)
