@@ -1,6 +1,8 @@
 import { moduleById } from '../content'
 import type { Difficulty, Question } from '../content/types'
 import { validateQuestion } from '../content/validate'
+import { examOf } from '../core/exam'
+import { store } from '../core/store'
 import { base, client } from './claude'
 import type { AiConfig } from './key'
 
@@ -57,12 +59,17 @@ function jsonOf(res: { content: { type: string; text?: string }[]; stop_reason: 
   return JSON.parse(text)
 }
 
-export function generationPrompt(moduleId: string, diff: Difficulty, n: number): string {
+export function generationPrompt(
+  moduleId: string,
+  diff: Difficulty,
+  n: number,
+  exam = 'GAT General',
+): string {
   const m = moduleById(moduleId)
   const lesson = m ? m.cards.map((c) => `${c.title}: ${c.body}`).join('\n\n') : ''
   return [
-    `Write ${n} original multiple-choice questions for Pakistan's NTS GAT (General) exam, module "${m?.title ?? moduleId}" (${m?.blurb ?? ''}).`,
-    `Difficulty: ${DIFF[diff]}. Match real GAT style: concise, one clearly correct answer, plausible distractors built from common mistakes.`,
+    `Write ${n} original multiple-choice questions for Pakistan's NTS ${exam} exam, module "${m?.title ?? moduleId}" (${m?.blurb ?? ''}).`,
+    `Difficulty: ${DIFF[diff]}. Match the real exam's style: concise, one clearly correct answer, plausible distractors built from common mistakes.`,
     'Each question has exactly 4 distinct options and the index (0-3) of the correct one. Vary which index is correct.',
     'The explanation shows the fastest correct method in 1-3 sentences.',
     'Use "passage" only when the question needs shared data or a reading text; otherwise an empty string.',
@@ -78,13 +85,14 @@ export async function draftQuestions(
   diff: Difficulty,
   n: number,
 ): Promise<Draft[]> {
+  const exam = examOf(store.get()).id === 'gat' ? 'GAT General' : 'NAT-IE (pre-engineering)'
   const res = await (
     await client(cfg)
   ).beta.messages.create({
     ...base(cfg),
     max_tokens: 16000,
     output_config: { effort: 'high', format: { type: 'json_schema', schema: GEN_SCHEMA } },
-    messages: [{ role: 'user', content: generationPrompt(moduleId, diff, n) }],
+    messages: [{ role: 'user', content: generationPrompt(moduleId, diff, n, exam) }],
   })
   return (jsonOf(res).questions ?? []) as Draft[]
 }

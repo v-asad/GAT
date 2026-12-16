@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { MODULES } from '../content'
 import type { Difficulty } from '../content/types'
+import { examModules } from '../core/exam'
 import { store, useStore } from '../core/store'
 import { Button, Card, Chip, useToast } from '../ui'
 import { aiError } from './claude'
@@ -12,7 +12,8 @@ export function AiLab() {
   const ai = useAi()
   const toast = useToast()
   const count = useStore((s) => s.aiBank.length)
-  const [mod, setMod] = useState(MODULES[0].id)
+  const mods = useStore(examModules)
+  const [mod, setMod] = useState(mods[0].id)
   const [diff, setDiff] = useState<Difficulty>(2)
   const [n, setN] = useState(5)
   const [busy, setBusy] = useState(false)
@@ -32,7 +33,7 @@ export function AiLab() {
         <label className="field">
           <span>Module</span>
           <select value={mod} onChange={(e) => setMod(e.target.value)}>
-            {MODULES.map((m) => (
+            {mods.map((m) => (
               <option key={m.id} value={m.id}>
                 {m.title}
               </option>

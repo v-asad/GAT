@@ -30,6 +30,22 @@ describe('settings', () => {
     fireEvent.click(screen.getByRole('button', { name: /save weights/i }))
     expect(store.get().settings.sections).toEqual({ verbal: 50, quant: 40, analytical: 10 })
   })
+  it('switches to NAT, keeps progress and saves weights separately', () => {
+    store.set((s) => ({ ...s, xp: 700 }))
+    const gat = store.get().settings.sections
+    r()
+    fireEvent.change(screen.getByLabelText('Exam'), { target: { value: 'nat-ie' } })
+    expect(screen.queryByLabelText('GAT type')).toBeNull()
+    expect(screen.getByText('Total 90')).toBeInTheDocument()
+    fireEvent.change(screen.getByLabelText('Physics'), { target: { value: '15' } })
+    expect(screen.getByRole('button', { name: /save weights/i })).toBeDisabled()
+    fireEvent.change(screen.getByLabelText('Chemistry'), { target: { value: '5' } })
+    fireEvent.click(screen.getByRole('button', { name: /save weights/i }))
+    const s = store.get()
+    expect(s.settings.examSections?.['nat-ie']).toMatchObject({ physics: 15, chemistry: 5 })
+    expect(s.settings.sections).toEqual(gat)
+    expect(s.xp).toBe(700)
+  })
   it('asks before resetting', () => {
     store.set((s) => ({ ...s, xp: 500 }))
     r()
