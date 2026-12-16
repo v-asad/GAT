@@ -104,7 +104,7 @@ export const PHYSICS: Module[] = [
     id: 'phy-waves',
     section: 'physics',
     title: 'Oscillations, waves and optics',
-    blurb: 'Simple harmonic motion, sound, the Doppler effect, interference and lenses.',
+    blurb: 'Simple harmonic motion, wave speed, interference and lenses.',
     cards: [
       {
         kind: 'concept',

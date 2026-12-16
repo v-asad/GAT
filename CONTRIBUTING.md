@@ -45,7 +45,7 @@ npm run e2e        # Playwright end-to-end and accessibility tests
 
 ## Adding content
 
-Lessons and questions live in `src/content/` (`quant.ts`, `bank-quant.ts`, `analytical.ts`, `verbal.ts`).
+Lessons and questions live in `src/content/` (`quant.ts`, `bank-quant.ts`, `analytical.ts`, `verbal.ts`, and `nat-physics.ts`, `nat-chemistry.ts`, `nat-maths.ts` for NAT-IE). Exams are defined in `src/core/exam.ts`: section order, question counts and mock lengths.
 
 - Every question needs four options, exactly one correct answer, a difficulty from 1 to 3 and an explanation that shows the working. Add a hint where one helps.
 - Question ids are `<module>-q<n>` and must stay stable once released, because progress and bugs refer to them.

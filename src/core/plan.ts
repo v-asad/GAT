@@ -1,4 +1,4 @@
-import { examModules } from './exam'
+import { examModules, examOf } from './exam'
 import { daysToExam, localDay } from './gate'
 import { errorWeight } from './picker'
 import { isGreen, lessonDone, moduleStatus } from './progress'
@@ -35,7 +35,15 @@ const addDays = (d: Date, n: number) => new Date(d.getFullYear(), d.getMonth(), 
 /** Modules in study order: unread lessons first, then non-green by error rate. */
 function queue(s: AppState): string[] {
   const mods = examModules(s)
-  const unread = mods.filter((m) => !lessonDone(s, m.id)).map((m) => m.id)
+  const open = mods.filter((m) => !lessonDone(s, m.id))
+  const ex = examOf(s)
+  const bySection = ex.order.map((sec) => open.filter((m) => m.section === sec))
+  const rounds = Math.max(0, ...bySection.map((l) => l.length))
+  const unread = (
+    ex.rotate
+      ? Array.from({ length: rounds }, (_, i) => bySection.flatMap((l) => l[i] ?? [])).flat()
+      : open
+  ).map((m) => m.id)
   const red = mods
     .filter((m) => lessonDone(s, m.id) && !isGreen(moduleStatus(s, m.id)))
     .sort((a, b) => errorWeight(s, b.id) - errorWeight(s, a.id))
