@@ -627,7 +627,7 @@ export const BANK_ANALYTICAL: Question[] = [
   dir(
     'q6',
     3,
-    'X is the father of Y. Y is the sister of Z. Z is the son of W, who is a woman. How is W related to X?',
+    'X is the father of Y. Y is the sister of Z. Z is the son of W, who is a woman. How is W most likely related to X?',
     ['Wife', 'Sister', 'Mother', 'Daughter'],
     0,
     "X is the father of Y and Z. W, a woman, is Z's mother, so she is X's wife.",

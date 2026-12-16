@@ -99,3 +99,15 @@ describe('Verbal content', () => {
     expect(qs.filter((q) => q.passage).length).toBeGreaterThanOrEqual(8)
   })
 })
+
+describe('NAT-IE subjects', () => {
+  it.each(['physics'])('%s has 5 lessons and 8 bank questions each, at every difficulty', (sec) => {
+    const mods = MODULES.filter((m) => m.section === sec)
+    expect(mods).toHaveLength(5)
+    for (const m of mods) {
+      const qs = BANK.filter((q) => q.module === m.id)
+      expect(qs, m.id).toHaveLength(8)
+      expect(new Set(qs.map((q) => q.diff)), m.id).toEqual(new Set([1, 2, 3]))
+    }
+  })
+})

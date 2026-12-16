@@ -399,7 +399,7 @@ export const BANK_VERBAL: Question[] = [
     'q3',
     2,
     'Although the plan seemed ____, it failed because of poor execution.',
-    ['promising', 'hopeless', 'simple', 'flawed'],
+    ['promising', 'hopeless', 'doomed', 'flawed'],
     0,
     '"Although" signals contrast with "failed", so the plan seemed good: promising.',
   ),
