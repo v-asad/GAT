@@ -9,3 +9,6 @@ afterEach(() => {
   localStorage.clear()
   store.replace(defaultState())
 })
+
+// jsdom has no scrolling
+window.scrollTo = () => {}

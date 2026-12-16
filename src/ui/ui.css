@@ -126,6 +126,8 @@
 }
 .bar__label {
   position: relative;
+  display: block;
+  width: fit-content;
   margin-left: 4px;
   padding: 0 4px;
   background: var(--surface);

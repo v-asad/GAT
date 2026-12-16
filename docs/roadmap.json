@@ -10,7 +10,8 @@
     {"v": "0.7.0", "name": "Engagement loop", "goal": "Duck reactions, daily quests, uptime streak, stickers, chiptune sounds, and Verbal content."},
     {"v": "0.8.0", "name": "Home & planning", "goal": "Onboarding with diagnostic, the home queue, readiness projection, the 3-day plan, sprints and settings."},
     {"v": "0.9.0", "name": "AI & ship", "goal": "Claude-powered questions and tutor with a local API key, offline PWA, accessibility, E2E tests and docs. Feature complete."},
-    {"v": "0.10.0", "name": "NAT mode", "goal": "One app for two exams: pick GAT General or NAT-IE. Adds the NAT-IE paper and Physics, Chemistry and Maths lessons and questions."}
+    {"v": "0.10.0", "name": "NAT mode", "goal": "One app for two exams: pick GAT General or NAT-IE. Adds the NAT-IE paper and Physics, Chemistry and Maths lessons and questions."},
+    {"v": "0.10.1", "name": "Mobile polish", "goal": "Every screen reworked for phones, in portrait and sideways."}
   ],
   "tasks": [
     {"id": "T01", "r": "0.1.0", "area": "infra", "title": "Scaffold Vite + React + TypeScript project", "desc": "Create the app with Vite, React 18 and strict TypeScript. Add ESLint, Prettier and Vitest with npm scripts.", "ac": ["npm run dev, build, lint, typecheck and test all work", "Strict TypeScript with no errors", "Base path set for GitHub Pages"]},
@@ -81,6 +82,7 @@
     {"id": "T58", "r": "0.10.0", "area": "content", "title": "NAT-IE Physics: 5 lessons and 40 questions", "desc": "Motion, energy, waves and optics, electricity, heat and modern physics.", "ac": ["5 lessons with quick checks", "40 bank questions", "Every answer independently re-solved"]},
     {"id": "T59", "r": "0.10.0", "area": "content", "title": "NAT-IE Chemistry: 5 lessons and 40 questions", "desc": "Atoms, stoichiometry and gases, bonding, equilibrium and rates, organic.", "ac": ["5 lessons with quick checks", "40 bank questions", "Every answer independently re-solved"]},
     {"id": "T60", "r": "0.10.0", "area": "content", "title": "NAT-IE Maths: 5 lessons and 40 questions", "desc": "Algebra, sequences and counting, trigonometry, calculus, analytic geometry.", "ac": ["5 lessons with quick checks", "40 bank questions", "Every answer independently re-solved"]},
-    {"id": "T61", "r": "0.10.0", "area": "quality", "title": "NAT end-to-end tests and docs", "desc": "E2E and accessibility coverage for NAT mode, README, changelog and contributing updates.", "ac": ["NAT onboarding to mock covered by E2E", "Docs describe both exams"]}
+    {"id": "T61", "r": "0.10.0", "area": "quality", "title": "NAT end-to-end tests and docs", "desc": "E2E and accessibility coverage for NAT mode, README, changelog and contributing updates.", "ac": ["NAT onboarding to mock covered by E2E", "Docs describe both exams"]},
+    {"id": "T62", "r": "0.10.1", "area": "design", "title": "Mobile polish on every screen", "desc": "Fix the phone layout screen by screen.", "ac": ["Nothing covers the quiz or exam buttons", "Exam and results open at the top", "Tap targets are at least 44px on phones", "Works in portrait from 320px and in landscape"]}
   ]
 }

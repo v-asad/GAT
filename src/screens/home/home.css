@@ -116,6 +116,7 @@
   min-height: 36px;
 }
 .plan__day li input {
+  flex: none;
   width: 20px;
   height: 20px;
   accent-color: var(--c-lime);

@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { questionById } from '../content'
 import { Duck } from '../pixel/Duck'
 import { Card } from '../ui'
+import { useScrollTop } from '../lib/useScrollTop'
 import { runResult, type Run } from './engine'
 
 const LETTERS = 'ABCD'
@@ -19,6 +20,7 @@ export function RunSummary({
   actions: ReactNode
   extra?: ReactNode
 }) {
+  useScrollTop(run)
   const r = runResult(run)
   const pct = Math.round(r.accuracy * 100)
   const green = pct >= 80
