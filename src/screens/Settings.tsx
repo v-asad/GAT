@@ -32,7 +32,7 @@ export function Settings({ extra }: { extra?: ReactNode }) {
   const toast = useToast()
   const [weights, setWeights] = useState(st.sections)
   const [resetting, setResetting] = useState(false)
-  const sum = weights.verbal + weights.quant + weights.analytical
+  const sum = Object.values(weights).reduce((a, b) => a + b, 0)
   return (
     <div className="settings">
       <header className="screen-head">

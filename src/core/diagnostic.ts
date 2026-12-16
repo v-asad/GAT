@@ -1,23 +1,28 @@
-import { MODULES, questionById, unitPool } from '../content'
+import { questionById, unitPool } from '../content'
 import type { Difficulty, Question } from '../content/types'
 import { shuffle, type Rng, type Run } from '../quiz/engine'
+import { examModules } from './exam'
 import { allocate } from './picker'
 import type { AppState } from './state'
 
 export const DIAGNOSTIC_SIZE = 30
 
-/** 30 questions spread evenly over every module, medium difficulty first. */
+/** Big enough to reach every module at least once. */
+export const diagnosticSize = (s: AppState) => Math.max(DIAGNOSTIC_SIZE, examModules(s).length)
+
+/** 30+ questions spread evenly over every module, medium difficulty first. */
 export function buildDiagnostic(
   s: AppState,
-  n = DIAGNOSTIC_SIZE,
+  n = diagnosticSize(s),
   rng: Rng = Math.random,
 ): Question[] {
+  const mods = examModules(s)
   const share = allocate(
-    MODULES.map((m) => m.id),
+    mods.map((m) => m.id),
     n,
     s,
   )
-  const picked = MODULES.flatMap((m) => {
+  const picked = mods.flatMap((m) => {
     const pool = shuffle(unitPool(m.id), rng).sort(
       (a, b) => Math.abs(a.diff - 2) - Math.abs(b.diff - 2),
     )

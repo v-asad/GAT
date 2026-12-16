@@ -1,3 +1,4 @@
+import { sectionTitle } from '../../content/types'
 import { useEffect, useState } from 'react'
 import { questionById } from '../../content'
 import { finishMock } from '../../core/finishMock'
@@ -9,8 +10,6 @@ import { QuestionView } from '../../quiz/QuestionView'
 import { Button, Chip, Modal } from '../../ui'
 import { duckBus } from '../../fx/bus'
 import './deploy.css'
-
-const SECTION = { verbal: 'Verbal', quant: 'Quantitative', analytical: 'Analytical' } as const
 
 /** The exam: timer, palette, flagging, jumping and a submit guard. No feedback until submit. */
 export function Exam({
@@ -50,7 +49,7 @@ export function Exam({
   return (
     <div className="exam">
       <header className="exam__bar">
-        <Chip tone="learn">{SECTION[item.section]}</Chip>
+        <Chip tone="learn">{sectionTitle(item.section)}</Chip>
         <span className="exam__pos">
           Q{mock.i + 1} / {mock.items.length}
         </span>

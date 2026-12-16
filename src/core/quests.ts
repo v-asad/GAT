@@ -1,5 +1,6 @@
-import { MODULES, moduleById } from '../content'
+import { moduleById } from '../content'
 import { seeded, shuffle } from '../quiz/engine'
+import { examModules } from './exam'
 import { localDay } from './gate'
 import { errorWeight } from './picker'
 import { lessonDone } from './progress'
@@ -54,7 +55,8 @@ export function questTitle(q: Quest): string {
 
 /** Weakest started module by error rate, else the next unread lesson. */
 function weakQuest(s: AppState): Quest {
-  const started = MODULES.filter((m) => lessonDone(s, m.id))
+  const mods = examModules(s)
+  const started = mods.filter((m) => lessonDone(s, m.id))
   if (started.length) {
     const weakest = [...started].sort((a, b) => errorWeight(s, b.id) - errorWeight(s, a.id))[0]
     return {
@@ -66,7 +68,7 @@ function weakQuest(s: AppState): Quest {
       done: false,
     }
   }
-  const next = MODULES.find((m) => !lessonDone(s, m.id)) ?? MODULES[0]
+  const next = mods.find((m) => !lessonDone(s, m.id)) ?? mods[0]
   return { id: 'q-lesson', kind: 'lesson', module: next.id, target: 1, progress: 0, done: false }
 }
 

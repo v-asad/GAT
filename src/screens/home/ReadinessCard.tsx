@@ -1,8 +1,8 @@
+import { sectionTitle } from '../../content/types'
+import { examOf } from '../../core/exam'
 import { readiness } from '../../core/readiness'
 import { useStore } from '../../core/store'
 import { Card } from '../../ui'
-
-const LABEL = { verbal: 'Verbal', quant: 'Quant', analytical: 'Analytical' } as const
 
 /** Projected score with its 90% range drawn on a 0–100 track. */
 export function ReadinessCard() {
@@ -28,10 +28,10 @@ export function ReadinessCard() {
         {r.answers < 30 && ' (answer more to narrow it)'}
       </p>
       <ul className="ready__secs">
-        {(Object.keys(LABEL) as (keyof typeof LABEL)[]).map((k) => (
+        {examOf(state).order.map((k) => (
           <li key={k}>
-            {LABEL[k]} <b>{Math.round(r.sections[k].p * 100)}%</b>
-            <small> × {Math.round(r.sections[k].weight * 100)}%</small>
+            {sectionTitle(k)} <b>{Math.round(r.sections[k]!.p * 100)}%</b>
+            <small> × {Math.round(r.sections[k]!.weight * 100)}%</small>
           </li>
         ))}
       </ul>
